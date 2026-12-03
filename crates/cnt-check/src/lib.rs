@@ -471,15 +471,14 @@ impl<'a> Checker<'a> {
                 });
                 if !ok {
                     // refuted when the body's every path costs more than the bound
-                    if let (Some(lo), Upper::Max(du)) = (min_const(&cost.lo), du) {
-                        if let Some(d) = max_const(du) {
-                            if lo > d {
-                                let reason = format!(
-                                    "{label}: every path that returns normally costs at least {lo}, more than the declared upper bound {d}"
-                                );
-                                return (Verdict::Refuted { reason }, String::new());
-                            }
-                        }
+                    if let (Some(lo), Upper::Max(du)) = (min_const(&cost.lo), du)
+                        && let Some(d) = max_const(du)
+                        && lo > d
+                    {
+                        let reason = format!(
+                            "{label}: every path that returns normally costs at least {lo}, more than the declared upper bound {d}"
+                        );
+                        return (Verdict::Refuted { reason }, String::new());
                     }
                     reasons.push(format!("{label}: the computed upper bound is not shown to be within the declared one"));
                 }
@@ -502,15 +501,14 @@ impl<'a> Checker<'a> {
                         .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| x.surely_nonneg()))
                 });
                 if !ok {
-                    if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(ds)) {
-                        if let Some(h) = max_const(hs) {
-                            if h < d {
-                                let reason = format!(
-                                    "{label}: every path costs at most {h}, less than the declared lower bound {d}"
-                                );
-                                return (Verdict::Refuted { reason }, String::new());
-                            }
-                        }
+                    if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(ds))
+                        && let Some(h) = max_const(hs)
+                        && h < d
+                    {
+                        let reason = format!(
+                            "{label}: every path costs at most {h}, less than the declared lower bound {d}"
+                        );
+                        return (Verdict::Refuted { reason }, String::new());
                     }
                     reasons.push(format!(
                         "{label}: the computed lower bound is not shown to reach the declared one"

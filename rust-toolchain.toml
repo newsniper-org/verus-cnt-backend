@@ -1,0 +1,5 @@
+[toolchain]
+# the same toolchain as the Verus fork
+channel = "1.100.0"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
