@@ -1,0 +1,948 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::contains",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&core::ops::range::Range<usize>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "x",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "line": 32,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "core::ops::range::impl&%2::contains",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "r"
+              }
+            },
+            {
+              "term": {
+                "var": "x"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+            "line": 35,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::conv",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u32",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "line": 50,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "core::convert::TryFrom::try_from",
+              "resolved": "core::convert::num::impl&%152::try_from"
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "x"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+            "line": 53,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::deque",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "d",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&alloc::collections::vec_deque::VecDeque<u8, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "line": 38,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "core::clone::Clone::clone",
+              "resolved": "alloc::collections::vec_deque::impl&%0::clone"
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "d"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+            "line": 41,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::opts",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "a",
+          "index": 0,
+          "mode": "exec",
+          "typ": "core::option::Option<u8>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "b",
+          "index": 1,
+          "mode": "exec",
+          "typ": "core::option::Option<u8>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "line": 44,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::collections::vec_deque::impl&%0::clone",
+      "kind": "trait_method_impl",
+      "trait_method": "core::clone::Clone::clone",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&alloc::collections::vec_deque::VecDeque<T, A>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "add": [
+                {
+                  "ite": [
+                    {
+                      "eq": [
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::vecdeque::spec_vec_dequeue_len",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    },
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "int": "1"
+                    }
+                  ]
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::clone::seq_clone_allocates",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "v"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::seq::Seq::len",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::view::View::view",
+                                "args": [
+                                  {
+                                    "var": "v"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::clone_is_fip",
+                      "args": []
+                    }
+                  }
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "v"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::seq::Seq::len",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::view::View::view",
+                                "args": [
+                                  {
+                                    "var": "v"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "not": {
+            "app": {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "args": []
+            }
+          }
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vecdeque.rs",
+        "line": 340,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::clone::Clone::clone",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/clone.rs",
+        "line": 10,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::convert::TryFrom::try_from",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/convert.rs",
+        "line": 96,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::convert::num::impl&%152::try_from",
+      "kind": "trait_method_impl",
+      "trait_method": "core::convert::TryFrom::try_from",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "a",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u32",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/convert.rs",
+        "line": 253,
+        "col": 9
+      },
+      "body": null
+    },
+    {
+      "id": "core::ops::range::impl&%2::contains",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&core::ops::range::Range<Idx>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "i",
+          "index": 1,
+          "mode": "exec",
+          "typ": "&U",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "add": [
+                {
+                  "opaque": {
+                    "id": 0,
+                    "free_vars": [
+                      "i",
+                      "r"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/range.rs",
+                      "line": 149,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "opaque": {
+                    "id": 1,
+                    "free_vars": [
+                      "i",
+                      "r"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/range.rs",
+                      "line": 149,
+                      "col": 71
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "app": {
+                          "fun": "vstd::alloc_check::partial_ord_is_fip",
+                          "args": []
+                        }
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::alloc_check::partial_ord_is_fip",
+                          "args": []
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "add": [
+                    {
+                      "opaque": {
+                        "id": 2,
+                        "free_vars": [
+                          "i",
+                          "r"
+                        ],
+                        "site": {
+                          "file": "vstd/std_specs/range.rs",
+                          "line": 155,
+                          "col": 13
+                        }
+                      }
+                    },
+                    {
+                      "opaque": {
+                        "id": 3,
+                        "free_vars": [
+                          "i",
+                          "r"
+                        ],
+                        "site": {
+                          "file": "vstd/std_specs/range.rs",
+                          "line": 155,
+                          "col": 77
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "not": {
+            "and": [
+              {
+                "app": {
+                  "fun": "vstd::alloc_check::partial_ord_is_fip",
+                  "args": []
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::alloc_check::partial_ord_is_fip",
+                  "args": []
+                }
+              }
+            ]
+          }
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/range.rs",
+        "line": 138,
+        "col": 1
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": []
+}

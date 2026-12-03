@@ -1,0 +1,2459 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::Handle::drop",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut test_crate::Handle",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 93,
+        "col": 5
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::Shape::area",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 60,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "test_crate::Twice::allocate",
+      "kind": "trait_method_impl",
+      "trait_method": "core::alloc::Allocator::allocate",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": true,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&test_crate::Twice",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "layout",
+          "index": 1,
+          "mode": "exec",
+          "typ": "core::alloc::layout::Layout",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 114,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "test_crate::Twice::deallocate",
+      "kind": "trait_method_impl",
+      "trait_method": "core::alloc::Allocator::deallocate",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": true,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&test_crate::Twice",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "ptr",
+          "index": 1,
+          "mode": "exec",
+          "typ": "core::ptr::non_null::NonNull<u8>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "layout",
+          "index": 2,
+          "mode": "exec",
+          "typ": "core::alloc::layout::Layout",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 119,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "test_crate::apply",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "f",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&F",
+          "callable": true,
+          "grade": null
+        },
+        {
+          "name": "x",
+          "index": 1,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 71,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "param": "f"
+          },
+          "args": [
+            {
+              "term": {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                    "line": 75,
+                    "col": 5
+                  }
+                }
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "line": 75,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::boxes",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "add": [
+                {
+                  "int": "1"
+                },
+                {
+                  "var": "n"
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 43,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%0::with_capacity",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "n"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 47,
+                "col": 34
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 48,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 48,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "line": 48,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "alloc::boxed::impl&%0::new",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "i"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "line": 54,
+                                "col": 16
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "alloc::vec::impl&%44::push",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "v"
+                                  }
+                                },
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 1,
+                                      "free_vars": [
+                                        "i"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "line": 54,
+                                        "col": 16
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "line": 54,
+                                "col": 9
+                              },
+                              "is_alloc_source": false
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::consume",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 85,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::drop_handle",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "h",
+          "index": 0,
+          "mode": "exec",
+          "typ": "test_crate::Handle",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 103,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "test_crate::consume",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "h"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "line": 103,
+            "col": 41
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::halve",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": true,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "b",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Box<test_crate::Node, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 131,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::make_pair",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 31,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::boxed::impl&%0::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "x"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 34,
+                "col": 6
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::boxed::impl&%0::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "x"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 34,
+                "col": 19
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::push_one",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "x",
+          "index": 1,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "eq": [
+                    {
+                      "app": {
+                        "fun": "vstd::seq::Seq::len",
+                        "args": [
+                          {
+                            "app": {
+                              "fun": "vstd::view::View::view",
+                              "args": [
+                                {
+                                  "opaque": {
+                                    "id": 2,
+                                    "free_vars": [
+                                      "v"
+                                    ],
+                                    "site": {
+                                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                      "line": 38,
+                                      "col": 18
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                        "args": [
+                          {
+                            "opaque": {
+                              "id": 3,
+                              "free_vars": [
+                                "v"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "line": 38,
+                                "col": 76
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "int": "1"
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 37,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "alloc::vec::impl&%44::push",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "opaque": {
+                  "id": 4,
+                  "free_vars": [
+                    "v"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                    "line": 40,
+                    "col": 5
+                  }
+                }
+              }
+            },
+            {
+              "term": {
+                "var": "x"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "line": 40,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::push_one_twice",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<u64, test_crate::Twice>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "x",
+          "index": 1,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "eq": [
+                    {
+                      "app": {
+                        "fun": "vstd::seq::Seq::len",
+                        "args": [
+                          {
+                            "app": {
+                              "fun": "vstd::view::View::view",
+                              "args": [
+                                {
+                                  "opaque": {
+                                    "id": 5,
+                                    "free_vars": [
+                                      "v"
+                                    ],
+                                    "site": {
+                                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                      "line": 123,
+                                      "col": 18
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                        "args": [
+                          {
+                            "opaque": {
+                              "id": 6,
+                              "free_vars": [
+                                "v"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "line": 123,
+                                "col": 54
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "int": "1"
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 122,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "alloc::vec::impl&%44::push",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "opaque": {
+                  "id": 7,
+                  "free_vars": [
+                    "v"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                    "line": 125,
+                    "col": 5
+                  }
+                }
+              }
+            },
+            {
+              "term": {
+                "var": "x"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "line": 125,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::push_spare",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": true,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 137,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "alloc::vec::impl&%44::push",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "opaque": {
+                  "id": 8,
+                  "free_vars": [
+                    "v"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                    "line": 141,
+                    "col": 5
+                  }
+                }
+              }
+            },
+            {
+              "term": {
+                "int": "1"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "line": 141,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::total",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "a",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&S",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "b",
+          "index": 1,
+          "mode": "exec",
+          "typ": "&S",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 63,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::Shape::area",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "a"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 66,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::Shape::area",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "b"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 67,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "if": {
+              "cond": {
+                "and": [
+                  {
+                    "lt": [
+                      {
+                        "var": "x"
+                      },
+                      {
+                        "int": "1000"
+                      }
+                    ]
+                  },
+                  {
+                    "lt": [
+                      {
+                        "var": "y"
+                      },
+                      {
+                        "int": "1000"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "seq": []
+              },
+              "els": {
+                "seq": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::use_apply",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 78,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::use_apply@<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16"
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::apply",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "half"
+                  }
+                },
+                {
+                  "term": {
+                    "int": "7"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "line": 82,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::boxed::impl&%0::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/smart_ptrs.rs",
+        "line": 51,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "alloc::vec::impl&%0::with_capacity",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "capacity",
+          "index": 0,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "eq": [
+                    {
+                      "var": "capacity"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                },
+                {
+                  "int": "1"
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 266,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "alloc::vec::impl&%44::push",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "vec",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<T, A>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "value",
+          "index": 1,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::vec::vec_reserve_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 9,
+                      "free_vars": [
+                        "vec"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/vec.rs",
+                        "line": 370,
+                        "col": 26
+                      }
+                    }
+                  },
+                  {
+                    "int": "1"
+                  }
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::vec_regrows",
+                    "args": [
+                      {
+                        "opaque": {
+                          "id": 10,
+                          "free_vars": [
+                            "vec"
+                          ],
+                          "site": {
+                            "file": "vstd/std_specs/vec.rs",
+                            "line": 374,
+                            "col": 25
+                          }
+                        }
+                      },
+                      {
+                        "int": "1"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "int": "1"
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "app": {
+            "fun": "vstd::std_specs::vec::vec_regrows",
+            "args": [
+              {
+                "opaque": {
+                  "id": 11,
+                  "free_vars": [
+                    "vec"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/vec.rs",
+                    "line": 374,
+                    "col": 25
+                  }
+                }
+              },
+              {
+                "int": "1"
+              }
+            ]
+          }
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 361,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::IntoIterator::into_iter",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 672,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "i",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 680,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "iter",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1368,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::next",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut vstd::std_specs::iter::VerusForLoopWrapper<I>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 12,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1410,
+                        "col": 35
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 13,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 14,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1392,
+        "col": 5
+      },
+      "body": null
+    }
+  ],
+  "closures": [
+    {
+      "id": "test_crate::use_apply@<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16",
+      "params": [
+        {
+          "name": "y",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "line": 81,
+        "col": 16
+      },
+      "body": {
+        "seq": []
+      }
+    }
+  ],
+  "drop_types": [
+    {
+      "datatype": "test_crate::Handle",
+      "drop_glue": null
+    },
+    {
+      "datatype": "test_crate::Node",
+      "drop_glue": null
+    },
+    {
+      "datatype": "test_crate::Twice",
+      "drop_glue": []
+    }
+  ]
+}

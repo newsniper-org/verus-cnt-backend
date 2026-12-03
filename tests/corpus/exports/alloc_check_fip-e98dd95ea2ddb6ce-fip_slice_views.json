@@ -1,0 +1,1629 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::swap_lt",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": true,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "xs",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [u64]",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "i",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "j",
+          "index": 2,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+        "line": 31,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::split_at_mut",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 36,
+                        "col": 40
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "var": "j"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 36,
+                "col": 18
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::mem::swap",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "a",
+                        "i"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 37,
+                        "col": 23
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 37,
+                        "col": 34
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 37,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::views",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": true,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "xs",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [u64]",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "v",
+          "index": 1,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+        "line": 41,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::len",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 45,
+                        "col": 13
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 45,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::vec::vec_index",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 47,
+                        "col": 13
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "int": "0"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 47,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::vec::vec_index_mut",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 5,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 48,
+                        "col": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "int": "0"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 48,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::swap",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 49,
+                        "col": 5
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "term": {
+                    "int": "1"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 49,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::split_last",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 50,
+                        "col": 13
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 50,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::first",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 51,
+                        "col": 13
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 51,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::split_last_mut",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 9,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 52,
+                        "col": 11
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 52,
+                "col": 11
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::split_at_mut_checked",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 10,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 53,
+                        "col": 11
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "int": "1"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 53,
+                "col": 11
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "core::mem::swap",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 11,
+                              "free_vars": [
+                                "p"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                                "line": 53,
+                                "col": 74
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 12,
+                              "free_vars": [
+                                "q"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                                "line": 53,
+                                "col": 85
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 53,
+                        "col": 58
+                      },
+                      "is_alloc_source": false
+                    }
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::get",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 13,
+                      "free_vars": [
+                        "xs"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                        "line": 54,
+                        "col": 11
+                      }
+                    }
+                  }
+                },
+                {
+                  "term": {
+                    "int": "0"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                "line": 54,
+                "col": 11
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "core::mem::swap",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "a",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut T",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "b",
+          "index": 1,
+          "mode": "exec",
+          "typ": "&mut T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/core.rs",
+        "line": 178,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::first",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&[T]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 975,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::get",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&[T]",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "i",
+          "index": 1,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 537,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::len",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&[T]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/slice.rs",
+        "line": 88,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::split_at_mut",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [T]",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "mid",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 1037,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::split_at_mut_checked",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [T]",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "mid",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 1128,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::split_last",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&[T]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 1144,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::split_last_mut",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [T]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 1155,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::swap",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [T]",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "a",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "b",
+          "index": 2,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 803,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_index",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "vec",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&alloc::vec::Vec<T, A>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "i",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 60,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_index_mut",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "vec",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<T, A>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "i",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 78,
+        "col": 1
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": []
+}

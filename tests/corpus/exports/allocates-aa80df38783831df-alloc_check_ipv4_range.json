@@ -1,0 +1,327 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::n",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut core::ops::range::Range<core::net::ip_addr::Ipv4Addr>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_ipv4_range/test.rs",
+        "line": 30,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "core::iter::traits::iterator::Iterator::next",
+              "resolved": "core::iter::range::impl&%6::next"
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "r"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_ipv4_range/test.rs",
+                    "line": 34,
+                    "col": 14
+                  }
+                }
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_ipv4_range/test.rs",
+            "line": 34,
+            "col": 14
+          },
+          "is_alloc_source": false
+        }
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "core::iter::range::impl&%6::next",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::iterator::Iterator::next",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "range",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut core::ops::range::Range<A>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/range.rs",
+        "line": 350,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::iterator::Iterator::next",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 126,
+                        "col": 35
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 127,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 127,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 106,
+        "col": 5
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": []
+}

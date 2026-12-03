@@ -1,0 +1,2391 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::frees",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "var": "n"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 77,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 78,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 78,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 78,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "alloc::boxed::impl&%0::new",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "i"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 81,
+                                "col": 17
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "var": "b"
+                                    }
+                                  ]
+                                }
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::next_direct",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "s",
+          "index": 1,
+          "mode": "exec",
+          "typ": "&[u64]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 69,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::iter",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "s"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 70,
+                "col": 18
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::iterator::Iterator::next",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "it"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 71,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::iterator::Iterator::next",
+                  "resolved": "core::iter::range::impl&%6::next"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "r"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 73,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::range",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 31,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 32,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 32,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 32,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::range_inclusive",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 38,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::ops::range::impl&%7::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "term": {
+                    "var": "n"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 39,
+                "col": 14
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 39,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 39,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 39,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::slice",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "s",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&[u64]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 45,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::iter",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "s"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 47,
+                "col": 14
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 47,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 47,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 47,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::slice_mut",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "s",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [u64]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 62,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::slice::impl&%0::iter_mut",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "s"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 63,
+                        "col": 14
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 63,
+                "col": 14
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 63,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 63,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 63,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::vec_ref",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&alloc::vec::Vec<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+        "line": 55,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "alloc::vec::impl&%19::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 56,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                "line": 56,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                "line": 56,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::boxed::impl&%0::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/smart_ptrs.rs",
+        "line": 51,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "alloc::vec::impl&%19::into_iter",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "vec",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&alloc::vec::Vec<T, A>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 898,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::range::impl&%6::next",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::iterator::Iterator::next",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "range",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut core::ops::range::Range<A>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/range.rs",
+        "line": 350,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::IntoIterator::into_iter",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 672,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "i",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 680,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::iterator::Iterator::next",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 126,
+                        "col": 35
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 127,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 127,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 106,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::ops::range::impl&%7::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "start",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Idx",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "end",
+          "index": 1,
+          "mode": "exec",
+          "typ": "Idx",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/range.rs",
+        "line": 214,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::iter",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "s",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&[T]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 887,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::slice::impl&%0::iter_mut",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "slice",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut [T]",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/slice.rs",
+        "line": 957,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "iter",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1368,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::next",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut vstd::std_specs::iter::VerusForLoopWrapper<I>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1410,
+                        "col": 35
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 5,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1392,
+        "col": 5
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": []
+}

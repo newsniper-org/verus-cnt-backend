@@ -1,0 +1,1474 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::after",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 88,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::arm",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "o",
+          "index": 0,
+          "mode": "exec",
+          "typ": "core::option::Option<u64>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 60,
+        "col": 1
+      },
+      "body": {
+        "match": {
+          "arms": [
+            {
+              "guard": {
+                "bool": true
+              },
+              "body": {
+                "seq": [
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::mk",
+                          "resolved": null
+                        }
+                      },
+                      "args": [],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 62,
+                        "col": 27
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::see",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 0,
+                              "free_vars": [
+                                "tmp"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                "line": 62,
+                                "col": 27
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 62,
+                        "col": 22
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "charge": {
+                      "label": "dealloc",
+                      "amount": {
+                        "app": {
+                          "fun": "vstd::alloc_check::drop_deallocations",
+                          "args": [
+                            {
+                              "var": "tmp"
+                            }
+                          ]
+                        }
+                      },
+                      "origin": "implicit_drop"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "guard": {
+                "bool": true
+              },
+              "body": {
+                "seq": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "test_crate::body_tail",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "var": "n"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 34,
+        "col": 1
+      },
+      "body": {
+        "loop": {
+          "source": "while",
+          "label": "#0",
+          "decreases": true,
+          "iters": null,
+          "inv_mentions_counter": true,
+          "body": {
+            "seq": [
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::mk",
+                      "resolved": null
+                    }
+                  },
+                  "args": [],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 41,
+                    "col": 14
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::see",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "opaque": {
+                          "id": 1,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "line": 41,
+                            "col": 14
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 41,
+                    "col": 9
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "charge": {
+                  "label": "dealloc",
+                  "amount": {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "var": "tmp"
+                        }
+                      ]
+                    }
+                  },
+                  "origin": "implicit_drop"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "test_crate::body_tail_bad",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "var": "n"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 68,
+        "col": 1
+      },
+      "body": {
+        "loop": {
+          "source": "while",
+          "label": "#0",
+          "decreases": true,
+          "iters": null,
+          "inv_mentions_counter": true,
+          "body": {
+            "seq": [
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::mk",
+                      "resolved": null
+                    }
+                  },
+                  "args": [],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 75,
+                    "col": 14
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::see",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "opaque": {
+                          "id": 2,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "line": 75,
+                            "col": 14
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 75,
+                    "col": 9
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "charge": {
+                  "label": "dealloc",
+                  "amount": {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "var": "tmp"
+                        }
+                      ]
+                    }
+                  },
+                  "origin": "implicit_drop"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "test_crate::if_condition_and_branch",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "c",
+          "index": 0,
+          "mode": "exec",
+          "typ": "bool",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "3"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "3"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 55,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::mk",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                "line": 56,
+                "col": 14
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::look",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 56,
+                        "col": 14
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                "line": 56,
+                "col": 8
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "tmp"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "if": {
+              "cond": {
+                "opaque": {
+                  "id": 4,
+                  "free_vars": [
+                    "tmp"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 56,
+                    "col": 8
+                  }
+                }
+              },
+              "then": {
+                "seq": [
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::mk",
+                          "resolved": null
+                        }
+                      },
+                      "args": [],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 56,
+                        "col": 33
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::look",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 5,
+                              "free_vars": [
+                                "tmp"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                "line": 56,
+                                "col": 33
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 56,
+                        "col": 27
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "charge": {
+                      "label": "dealloc",
+                      "amount": {
+                        "app": {
+                          "fun": "vstd::alloc_check::drop_deallocations",
+                          "args": [
+                            {
+                              "var": "tmp"
+                            }
+                          ]
+                        }
+                      },
+                      "origin": "implicit_drop"
+                    }
+                  }
+                ]
+              },
+              "els": null
+            }
+          },
+          {
+            "if": {
+              "cond": {
+                "var": "c"
+              },
+              "then": {
+                "seq": [
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::mk",
+                          "resolved": null
+                        }
+                      },
+                      "args": [],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 57,
+                        "col": 18
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::look",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 6,
+                              "free_vars": [
+                                "tmp"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                "line": 57,
+                                "col": 18
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "line": 57,
+                        "col": 12
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "charge": {
+                      "label": "dealloc",
+                      "amount": {
+                        "app": {
+                          "fun": "vstd::alloc_check::drop_deallocations",
+                          "args": [
+                            {
+                              "var": "tmp"
+                            }
+                          ]
+                        }
+                      },
+                      "origin": "implicit_drop"
+                    }
+                  }
+                ]
+              },
+              "els": {
+                "seq": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::look",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "b",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Box<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 31,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::loop_condition",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "4"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "4"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 45,
+        "col": 1
+      },
+      "body": {
+        "loop": {
+          "source": "while",
+          "label": "#0",
+          "decreases": true,
+          "iters": null,
+          "inv_mentions_counter": true,
+          "body": {
+            "seq": [
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::mk",
+                      "resolved": null
+                    }
+                  },
+                  "args": [],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 47,
+                    "col": 17
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::look",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "opaque": {
+                          "id": 7,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "line": 47,
+                            "col": 17
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 47,
+                    "col": 11
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "charge": {
+                  "label": "dealloc",
+                  "amount": {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "var": "tmp"
+                        }
+                      ]
+                    }
+                  },
+                  "origin": "implicit_drop"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "test_crate::loop_condition_bad",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "3"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "3"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 78,
+        "col": 1
+      },
+      "body": {
+        "loop": {
+          "source": "while",
+          "label": "#0",
+          "decreases": true,
+          "iters": null,
+          "inv_mentions_counter": true,
+          "body": {
+            "seq": [
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::mk",
+                      "resolved": null
+                    }
+                  },
+                  "args": [],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 80,
+                    "col": 17
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::look",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "opaque": {
+                          "id": 8,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "line": 80,
+                            "col": 17
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "line": 80,
+                    "col": 11
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "charge": {
+                  "label": "dealloc",
+                  "amount": {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "var": "tmp"
+                        }
+                      ]
+                    }
+                  },
+                  "origin": "implicit_drop"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "test_crate::mk",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 30,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "alloc::boxed::impl&%0::new",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "int": "1"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+            "line": 30,
+            "col": 42
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::see",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "b",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Box<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "line": 32,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::boxed::impl&%0::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/smart_ptrs.rs",
+        "line": 51,
+        "col": 1
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": []
+}

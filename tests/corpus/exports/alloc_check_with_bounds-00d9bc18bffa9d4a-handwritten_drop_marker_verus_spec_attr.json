@@ -1,0 +1,668 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::alloc_only",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "f",
+          "index": 1,
+          "mode": "exec",
+          "typ": "F",
+          "callable": true,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+        "line": 52,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "param": "f"
+          },
+          "args": [
+            {
+              "term": {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                    "line": 53,
+                    "col": 5
+                  }
+                }
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+            "line": 53,
+            "col": 5
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::caller_copy",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+        "line": 63,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::caller_copy@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs:64:16"
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::test_by",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "x"
+                  }
+                },
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                        "line": 64,
+                        "col": 16
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                "line": 64,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::caller_quiet",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "w",
+          "index": 1,
+          "mode": "exec",
+          "typ": "test_crate::Quiet",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+        "line": 59,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::caller_quiet@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs:60:19"
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::alloc_only",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "x"
+                  }
+                },
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "v",
+                        "w"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                        "line": 60,
+                        "col": 19
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                "line": 60,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::test_by",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "f",
+          "index": 1,
+          "mode": "exec",
+          "typ": "F",
+          "callable": true,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          },
+          {
+            "label": "dealloc",
+            "var": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "call_deallocations": {
+                "param": "f",
+                "args": [
+                  {
+                    "var": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+        "line": 41,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "param": "f"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                        "line": 42,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                "line": 42,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "f"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [],
+  "closures": [
+    {
+      "id": "test_crate::caller_copy@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs:64:16",
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+        "line": 64,
+        "col": 16
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::caller_quiet@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs:60:19",
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [
+        {
+          "name": "w",
+          "callable": false
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+        "line": 60,
+        "col": 19
+      },
+      "body": {
+        "seq": []
+      }
+    }
+  ],
+  "drop_types": [
+    {
+      "datatype": "test_crate::Quiet",
+      "drop_glue": []
+    }
+  ]
+}

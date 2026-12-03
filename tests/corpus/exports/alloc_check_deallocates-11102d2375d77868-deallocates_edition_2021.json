@@ -1,0 +1,4011 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::closure_tail",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 49,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::closure_tail@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs:50:13"
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "f"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 51,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 51,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::consume",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "b",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Box<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 32,
+        "col": 1
+      },
+      "body": {
+        "charge": {
+          "label": "dealloc",
+          "amount": {
+            "app": {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "args": [
+                {
+                  "var": "b"
+                }
+              ]
+            }
+          },
+          "origin": "implicit_drop"
+        }
+      }
+    },
+    {
+      "id": "test_crate::else_if_let",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "w",
+          "index": 1,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "2"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 72,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 73,
+                        "col": 30
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 73,
+                "col": 30
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::consume",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "var": "x"
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 73,
+                        "col": 40
+                      },
+                      "is_alloc_source": false
+                    }
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": [
+                      {
+                        "call": {
+                          "callee": {
+                            "fun": {
+                              "id": "alloc::vec::impl&%1::pop",
+                              "resolved": null
+                            }
+                          },
+                          "args": [
+                            {
+                              "term": {
+                                "opaque": {
+                                  "id": 3,
+                                  "free_vars": [
+                                    "w"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                    "line": 73,
+                                    "col": 84
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 73,
+                            "col": 84
+                          },
+                          "is_alloc_source": false
+                        }
+                      },
+                      {
+                        "match": {
+                          "arms": [
+                            {
+                              "guard": {
+                                "bool": true
+                              },
+                              "body": {
+                                "call": {
+                                  "callee": {
+                                    "fun": {
+                                      "id": "test_crate::consume",
+                                      "resolved": null
+                                    }
+                                  },
+                                  "args": [
+                                    {
+                                      "term": {
+                                        "var": "y"
+                                      }
+                                    }
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                    "line": 73,
+                                    "col": 94
+                                  },
+                                  "is_alloc_source": false
+                                }
+                              }
+                            },
+                            {
+                              "guard": {
+                                "bool": true
+                              },
+                              "body": {
+                                "seq": []
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "charge": {
+                          "label": "dealloc",
+                          "amount": {
+                            "ite": [
+                              {
+                                "and": [
+                                  {
+                                    "var": "drop_flag"
+                                  },
+                                  {
+                                    "opaque": {
+                                      "id": 4,
+                                      "free_vars": [
+                                        "tmp"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                        "line": 73,
+                                        "col": 59
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 5,
+                                        "free_vars": [
+                                          "tmp"
+                                        ],
+                                        "site": {
+                                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                          "line": 73,
+                                          "col": 59
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "int": "0"
+                              }
+                            ]
+                          },
+                          "origin": "implicit_drop"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "and": [
+                      {
+                        "var": "drop_flag"
+                      },
+                      {
+                        "opaque": {
+                          "id": 6,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 72,
+                            "col": 96
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 7,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 72,
+                              "col": 96
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::for_range",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "n",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 89,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_iter_init"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 90,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "VERUS_exec_iter"
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 90,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": null,
+                      "inv_mentions_counter": true,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "var": "VERUS_ghost_iter"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                "line": 90,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_else",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 54,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 55,
+                        "col": 30
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 55,
+                "col": 30
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::consume",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "var": "x"
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 55,
+                        "col": 40
+                      },
+                      "is_alloc_source": false
+                    }
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "and": [
+                      {
+                        "var": "drop_flag"
+                      },
+                      {
+                        "opaque": {
+                          "id": 9,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 54,
+                            "col": 65
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 10,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 54,
+                              "col": 65
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_moves_in_then",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 111,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 11,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 112,
+                        "col": 30
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 112,
+                "col": 30
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "and": [
+                      {
+                        "var": "drop_flag"
+                      },
+                      {
+                        "opaque": {
+                          "id": 12,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 111,
+                            "col": 99
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 13,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 111,
+                              "col": 99
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_no_else",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 58,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 14,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 59,
+                        "col": 30
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 59,
+                "col": 30
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::consume",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "var": "x"
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 59,
+                        "col": 40
+                      },
+                      "is_alloc_source": false
+                    }
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "and": [
+                      {
+                        "var": "drop_flag"
+                      },
+                      {
+                        "opaque": {
+                          "id": 15,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 58,
+                            "col": 68
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 16,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 58,
+                              "col": 68
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_no_move",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<Box<u64, alloc::alloc::Global>, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 107,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 17,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 108,
+                        "col": 22
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 108,
+                "col": 22
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "tmp"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_rest",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "2"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 98,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 18,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 99,
+                        "col": 27
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 99,
+                "col": 27
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::consume",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "var": "x"
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 99,
+                        "col": 37
+                      },
+                      "is_alloc_source": false
+                    }
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "and": [
+                      {
+                        "var": "drop_flag"
+                      },
+                      {
+                        "opaque": {
+                          "id": 19,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 98,
+                            "col": 69
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 20,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 98,
+                              "col": 69
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "opaque": {
+                      "id": 21,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 98,
+                        "col": 69
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 22,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 98,
+                              "col": 69
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_returns",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 67,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 23,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 68,
+                        "col": 30
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 68,
+                "col": 30
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": [
+                      {
+                        "call": {
+                          "callee": {
+                            "fun": {
+                              "id": "test_crate::consume",
+                              "resolved": null
+                            }
+                          },
+                          "args": [
+                            {
+                              "term": {
+                                "var": "x"
+                              }
+                            }
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 68,
+                            "col": 40
+                          },
+                          "is_alloc_source": false
+                        }
+                      },
+                      "return"
+                    ]
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "opaque": {
+                      "id": 24,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 68,
+                        "col": 5
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 25,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 68,
+                              "col": 5
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_returns_rest",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "2"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 102,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 26,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 103,
+                        "col": 27
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 103,
+                "col": 27
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": [
+                      {
+                        "call": {
+                          "callee": {
+                            "fun": {
+                              "id": "test_crate::consume",
+                              "resolved": null
+                            }
+                          },
+                          "args": [
+                            {
+                              "term": {
+                                "var": "x"
+                              }
+                            }
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 103,
+                            "col": 37
+                          },
+                          "is_alloc_source": false
+                        }
+                      },
+                      {
+                        "charge": {
+                          "label": "dealloc",
+                          "amount": {
+                            "ite": [
+                              {
+                                "opaque": {
+                                  "id": 27,
+                                  "free_vars": [
+                                    "tmp"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                    "line": 103,
+                                    "col": 5
+                                  }
+                                }
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 28,
+                                        "free_vars": [
+                                          "tmp"
+                                        ],
+                                        "site": {
+                                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                          "line": 103,
+                                          "col": 5
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {
+                                "int": "0"
+                              }
+                            ]
+                          },
+                          "origin": "implicit_drop"
+                        }
+                      },
+                      "return"
+                    ]
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "opaque": {
+                      "id": 29,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 103,
+                        "col": 5
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 30,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 103,
+                              "col": 5
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "opaque": {
+                      "id": 31,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 103,
+                        "col": 5
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 32,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 103,
+                              "col": 5
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::if_let_value",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, bool), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 62,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::vec::impl&%1::pop",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 33,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 63,
+                        "col": 38
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 63,
+                "col": 38
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "test_crate::consume",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "var": "x"
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 63,
+                        "col": 48
+                      },
+                      "is_alloc_source": false
+                    }
+                  }
+                },
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "seq": []
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "ite": [
+                  {
+                    "and": [
+                      {
+                        "var": "drop_flag"
+                      },
+                      {
+                        "opaque": {
+                          "id": 34,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 63,
+                            "col": 9
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 35,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                              "line": 63,
+                              "col": 9
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::mk",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 31,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "alloc::boxed::impl&%0::new",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "int": "1"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+            "line": 31,
+            "col": 46
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::nested_block",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "2"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 44,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::mk",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 45,
+                "col": 23
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::mk",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 45,
+                "col": 35
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::peek",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 36,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 45,
+                        "col": 35
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 45,
+                "col": 29
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "a"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "tmp"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::peek",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "b",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Box<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 33,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::tail",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "c",
+          "index": 0,
+          "mode": "exec",
+          "typ": "bool",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "1"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 35,
+        "col": 1
+      },
+      "body": {
+        "if": {
+          "cond": {
+            "var": "c"
+          },
+          "then": {
+            "seq": [
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::mk",
+                      "resolved": null
+                    }
+                  },
+                  "args": [],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                    "line": 36,
+                    "col": 18
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "test_crate::peek",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "opaque": {
+                          "id": 37,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 36,
+                            "col": 18
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                    "line": 36,
+                    "col": 12
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "charge": {
+                  "label": "dealloc",
+                  "amount": {
+                    "app": {
+                      "fun": "vstd::alloc_check::drop_deallocations",
+                      "args": [
+                        {
+                          "var": "tmp"
+                        }
+                      ]
+                    }
+                  },
+                  "origin": "implicit_drop"
+                }
+              }
+            ]
+          },
+          "els": {
+            "seq": []
+          }
+        }
+      }
+    },
+    {
+      "id": "test_crate::tail_with_local",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "2"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 39,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::mk",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 40,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::mk",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 41,
+                "col": 11
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::peek",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 38,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 41,
+                        "col": 11
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 41,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "tmp"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "a"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::while_let",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>), alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "200"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "200"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 76,
+        "col": 1
+      },
+      "body": {
+        "loop": {
+          "source": "loop",
+          "label": "#0",
+          "decreases": true,
+          "iters": null,
+          "inv_mentions_counter": true,
+          "body": {
+            "seq": [
+              {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "alloc::vec::impl&%1::pop",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "opaque": {
+                          "id": 39,
+                          "free_vars": [
+                            "v"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 80,
+                            "col": 30
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                    "line": 80,
+                    "col": 30
+                  },
+                  "is_alloc_source": false
+                }
+              },
+              {
+                "match": {
+                  "arms": [
+                    {
+                      "guard": {
+                        "bool": true
+                      },
+                      "body": {
+                        "call": {
+                          "callee": {
+                            "fun": {
+                              "id": "test_crate::consume",
+                              "resolved": null
+                            }
+                          },
+                          "args": [
+                            {
+                              "term": {
+                                "var": "x"
+                              }
+                            }
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 85,
+                            "col": 9
+                          },
+                          "is_alloc_source": false
+                        }
+                      }
+                    },
+                    {
+                      "guard": {
+                        "bool": true
+                      },
+                      "body": {
+                        "seq": [
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "ite": [
+                                  {
+                                    "opaque": {
+                                      "id": 40,
+                                      "free_vars": [
+                                        "tmp"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                        "line": 80,
+                                        "col": 5
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "app": {
+                                      "fun": "vstd::alloc_check::drop_deallocations",
+                                      "args": [
+                                        {
+                                          "opaque": {
+                                            "id": 41,
+                                            "free_vars": [
+                                              "tmp"
+                                            ],
+                                            "site": {
+                                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                              "line": 80,
+                                              "col": 5
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "int": "0"
+                                  }
+                                ]
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "ite": [
+                                  {
+                                    "opaque": {
+                                      "id": 42,
+                                      "free_vars": [
+                                        "tmp"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                        "line": 80,
+                                        "col": 5
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "app": {
+                                      "fun": "vstd::alloc_check::drop_deallocations",
+                                      "args": [
+                                        {
+                                          "opaque": {
+                                            "id": 43,
+                                            "free_vars": [
+                                              "tmp"
+                                            ],
+                                            "site": {
+                                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                              "line": 80,
+                                              "col": 5
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "int": "0"
+                                  }
+                                ]
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          },
+                          {
+                            "break": "#0"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "charge": {
+                  "label": "dealloc",
+                  "amount": {
+                    "ite": [
+                      {
+                        "opaque": {
+                          "id": 44,
+                          "free_vars": [
+                            "tmp"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                            "line": 80,
+                            "col": 5
+                          }
+                        }
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::alloc_check::drop_deallocations",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 45,
+                                "free_vars": [
+                                  "tmp"
+                                ],
+                                "site": {
+                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                                  "line": 80,
+                                  "col": 5
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "int": "0"
+                      }
+                    ]
+                  },
+                  "origin": "implicit_drop"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::boxed::impl&%0::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/smart_ptrs.rs",
+        "line": 51,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "alloc::vec::impl&%1::pop",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "vec",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<T, A>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 379,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::IntoIterator::into_iter",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 672,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "i",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 680,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "iter",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1368,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::next",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut vstd::std_specs::iter::VerusForLoopWrapper<I>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 46,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1410,
+                        "col": 35
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 47,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 48,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1392,
+        "col": 5
+      },
+      "body": null
+    }
+  ],
+  "closures": [
+    {
+      "id": "test_crate::closure_tail@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs:50:13",
+      "params": [],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+        "line": 50,
+        "col": 13
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::mk",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 50,
+                "col": 50
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "test_crate::peek",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "tmp"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                        "line": 50,
+                        "col": 50
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
+                "line": 50,
+                "col": 44
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "tmp"
+                    }
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "drop_types": []
+}

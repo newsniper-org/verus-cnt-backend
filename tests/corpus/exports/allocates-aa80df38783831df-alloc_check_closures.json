@@ -1,0 +1,1603 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "1.0",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "test_crate",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "test_crate::closure_overclaims",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 80,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::closure_overclaims@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:83:13"
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 84,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 84,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::counted",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "2"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 64,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::counted@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:67:13"
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 68,
+                        "col": 13
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 68,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 69,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 69,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::direct",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 39,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::direct@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:42:13"
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 49,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 49,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::mk",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 31,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "test_crate::pure_closure",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "o",
+          "index": 0,
+          "mode": "exec",
+          "typ": "core::option::Option<u8>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 58,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::pure_closure@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:61:11"
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::option::impl&%0::map",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "o"
+                  }
+                },
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 61,
+                        "col": 11
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 61,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::too_many",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 72,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::too_many@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:75:13"
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 5,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 76,
+                        "col": 13
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 76,
+                "col": 13
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 77,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 77,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::unbounded_closure",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "x",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 87,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::unbounded_closure@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:90:13"
+          },
+          {
+            "call": {
+              "callee": {
+                "local": "c"
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 91,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 91,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::via_map",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "o",
+          "index": 0,
+          "mode": "exec",
+          "typ": "core::option::Option<u8>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 52,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "closure": "test_crate::via_map@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:55:11"
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::option::impl&%0::map",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "o"
+                  }
+                },
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                        "line": 55,
+                        "col": 11
+                      }
+                    }
+                  }
+                }
+              ],
+              "site": {
+                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                "line": 55,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "core::option::impl&%0::map",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "a",
+          "index": 0,
+          "mode": "exec",
+          "typ": "core::option::Option<T>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "f",
+          "index": 1,
+          "mode": "exec",
+          "typ": "F",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::option::is_some",
+                    "args": [
+                      {
+                        "var": "a"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "call_allocations": {
+                    "param": "f",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::option::spec_unwrap",
+                          "args": [
+                            {
+                              "var": "a"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "add": [
+                {
+                  "ite": [
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::option::is_some",
+                        "args": [
+                          {
+                            "var": "a"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "call_deallocations": {
+                        "param": "f",
+                        "args": [
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::option::spec_unwrap",
+                              "args": [
+                                {
+                                  "var": "a"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "app": {
+                    "fun": "vstd::alloc_check::drop_deallocations",
+                    "args": [
+                      {
+                        "var": "f"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": [
+          {
+            "label": "alloc",
+            "hi": {
+              "ite": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::option::is_some",
+                    "args": [
+                      {
+                        "var": "a"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "call_allocations": {
+                    "param": "f",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::option::spec_unwrap",
+                          "args": [
+                            {
+                              "var": "a"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          {
+            "label": "dealloc",
+            "hi": {
+              "add": [
+                {
+                  "ite": [
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::option::is_some",
+                        "args": [
+                          {
+                            "var": "a"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "call_deallocations": {
+                        "param": "f",
+                        "args": [
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::option::spec_unwrap",
+                              "args": [
+                                {
+                                  "var": "a"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "app": {
+                    "fun": "vstd::alloc_check::drop_deallocations",
+                    "args": [
+                      {
+                        "var": "f"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "add": [
+                {
+                  "ite": [
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::option::is_some",
+                        "args": [
+                          {
+                            "var": "a"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "call_deallocations": {
+                        "param": "f",
+                        "args": [
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::option::spec_unwrap",
+                              "args": [
+                                {
+                                  "var": "a"
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "app": {
+                    "fun": "vstd::alloc_check::drop_deallocations",
+                    "args": [
+                      {
+                        "var": "f"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/option.rs",
+        "line": 241,
+        "col": 1
+      },
+      "body": null
+    }
+  ],
+  "closures": [
+    {
+      "id": "test_crate::closure_overclaims@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:83:13",
+      "params": [
+        {
+          "name": "y",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 83,
+        "col": 13
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "test_crate::mk",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "y"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+            "line": 83,
+            "col": 55
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::counted@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:67:13",
+      "params": [
+        {
+          "name": "y",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 67,
+        "col": 13
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "test_crate::mk",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "y"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+            "line": 67,
+            "col": 55
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::direct@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:42:13",
+      "params": [
+        {
+          "name": "y",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 42,
+        "col": 13
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "test_crate::mk",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "y"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+            "line": 46,
+            "col": 18
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::pure_closure@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:61:11",
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 61,
+        "col": 11
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::too_many@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:75:13",
+      "params": [
+        {
+          "name": "y",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 75,
+        "col": 13
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "test_crate::mk",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "y"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+            "line": 75,
+            "col": 55
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "test_crate::unbounded_closure@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:90:13",
+      "params": [
+        {
+          "name": "y",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 90,
+        "col": 13
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::via_map@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:55:11",
+      "params": [
+        {
+          "name": "v",
+          "index": 0,
+          "mode": "exec",
+          "typ": "u8",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "captures": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "site": {
+        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+        "line": 55,
+        "col": 11
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "test_crate::mk",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "v"
+              }
+            }
+          ],
+          "site": {
+            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+            "line": 55,
+            "col": 53
+          },
+          "is_alloc_source": false
+        }
+      }
+    }
+  ],
+  "drop_types": []
+}
