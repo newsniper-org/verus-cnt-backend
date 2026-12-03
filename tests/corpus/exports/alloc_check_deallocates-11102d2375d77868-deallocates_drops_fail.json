@@ -200,7 +200,17 @@
                       "fun": "vstd::alloc_check::drop_deallocations",
                       "args": [
                         {
-                          "var": "b"
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "b"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                              "line": 69,
+                              "col": 5
+                            }
+                          }
                         }
                       ]
                     }
@@ -317,7 +327,17 @@
               "amount": {
                 "ite": [
                   {
-                    "var": "drop_flag"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "drop_flag"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                        "line": 37,
+                        "col": 75
+                      }
+                    }
                   },
                   {
                     "app": {
@@ -525,7 +545,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "b"
+                      "opaque": {
+                        "id": 2,
+                        "free_vars": [
+                          "b"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                          "line": 32,
+                          "col": 31
+                        }
+                      }
                     }
                   ]
                 }
@@ -718,7 +748,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "v"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                        "line": 35,
+                        "col": 5
+                      }
+                    }
                   }
                 },
                 {
@@ -743,7 +783,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "v"
+                      "opaque": {
+                        "id": 4,
+                        "free_vars": [
+                          "v"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                          "line": 33,
+                          "col": 29
+                        }
+                      }
                     }
                   ]
                 }
@@ -956,7 +1006,17 @@
                       "args": [
                         {
                           "term": {
-                            "var": "b"
+                            "opaque": {
+                              "id": 5,
+                              "free_vars": [
+                                "b"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                                "line": 42,
+                                "col": 28
+                              }
+                            }
                           }
                         }
                       ],
@@ -988,11 +1048,21 @@
                   {
                     "and": [
                       {
-                        "var": "drop_flag"
+                        "opaque": {
+                          "id": 6,
+                          "free_vars": [
+                            "drop_flag"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                            "line": 40,
+                            "col": 50
+                          }
+                        }
                       },
                       {
                         "opaque": {
-                          "id": 0,
+                          "id": 7,
                           "free_vars": [
                             "o"
                           ],
@@ -1011,7 +1081,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 1,
+                            "id": 8,
                             "free_vars": [
                               "o"
                             ],
@@ -1155,7 +1225,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "b"
+                      "opaque": {
+                        "id": 9,
+                        "free_vars": [
+                          "b"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                          "line": 64,
+                          "col": 5
+                        }
+                      }
                     }
                   ]
                 }
@@ -1171,7 +1251,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "b"
+                      "opaque": {
+                        "id": 10,
+                        "free_vars": [
+                          "b"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                          "line": 62,
+                          "col": 36
+                        }
+                      }
                     }
                   ]
                 }
@@ -1354,7 +1444,17 @@
                   "args": [
                     {
                       "term": {
-                        "var": "i"
+                        "opaque": {
+                          "id": 11,
+                          "free_vars": [
+                            "i"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                            "line": 58,
+                            "col": 26
+                          }
+                        }
                       }
                     }
                   ],
@@ -1374,7 +1474,17 @@
                       "fun": "vstd::alloc_check::drop_deallocations",
                       "args": [
                         {
-                          "var": "b"
+                          "opaque": {
+                            "id": 12,
+                            "free_vars": [
+                              "b"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                              "line": 57,
+                              "col": 5
+                            }
+                          }
                         }
                       ]
                     }
@@ -1483,7 +1593,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "tmp"
+                      "opaque": {
+                        "id": 13,
+                        "free_vars": [
+                          "tmp"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_fail/test.rs",
+                          "line": 67,
+                          "col": 40
+                        }
+                      }
                     }
                   ]
                 }
@@ -1684,7 +1804,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 2,
+                      "id": 14,
                       "free_vars": [
                         "vec"
                       ],
@@ -1714,7 +1834,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 3,
+                          "id": 15,
                           "free_vars": [
                             "vec"
                           ],
@@ -1756,7 +1876,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 4,
+                  "id": 16,
                   "free_vars": [
                     "vec"
                   ],

@@ -802,7 +802,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "i"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "i"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_counted/test.rs",
+                        "line": 54,
+                        "col": 18
+                      }
+                    }
                   }
                 }
               ],

@@ -136,11 +136,21 @@
                   {
                     "and": [
                       {
-                        "var": "drop_flag"
+                        "opaque": {
+                          "id": 0,
+                          "free_vars": [
+                            "drop_flag"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_or_pattern_variants/test.rs",
+                            "line": 31,
+                            "col": 54
+                          }
+                        }
                       },
                       {
                         "opaque": {
-                          "id": 0,
+                          "id": 1,
                           "free_vars": [
                             "e"
                           ],
@@ -159,7 +169,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 1,
+                            "id": 2,
                             "free_vars": [
                               "e"
                             ],
@@ -189,11 +199,21 @@
                   {
                     "and": [
                       {
-                        "var": "drop_flag"
+                        "opaque": {
+                          "id": 3,
+                          "free_vars": [
+                            "drop_flag"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_or_pattern_variants/test.rs",
+                            "line": 31,
+                            "col": 54
+                          }
+                        }
                       },
                       {
                         "opaque": {
-                          "id": 2,
+                          "id": 4,
                           "free_vars": [
                             "e"
                           ],
@@ -212,7 +232,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 3,
+                            "id": 5,
                             "free_vars": [
                               "e"
                             ],

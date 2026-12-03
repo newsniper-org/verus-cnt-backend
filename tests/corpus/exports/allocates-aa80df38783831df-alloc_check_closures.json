@@ -109,7 +109,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "x"
                       ],
@@ -210,7 +210,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 3,
                       "free_vars": [
                         "x"
                       ],
@@ -240,7 +240,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [
                         "a"
                       ],
@@ -341,7 +341,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 6,
                       "free_vars": [
                         "x"
                       ],
@@ -515,7 +515,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 7,
                       "free_vars": [
                         "v"
                       ],
@@ -616,7 +616,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 9,
                       "free_vars": [
                         "x"
                       ],
@@ -646,7 +646,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 10,
                       "free_vars": [
                         "a"
                       ],
@@ -747,7 +747,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 11,
                       "free_vars": [
                         "x"
                       ],
@@ -856,7 +856,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 13,
                       "free_vars": [
                         "v"
                       ],
@@ -1231,7 +1231,17 @@
           "args": [
             {
               "term": {
-                "var": "y"
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "y"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                    "line": 83,
+                    "col": 58
+                  }
+                }
               }
             }
           ],
@@ -1297,7 +1307,17 @@
           "args": [
             {
               "term": {
-                "var": "y"
+                "opaque": {
+                  "id": 2,
+                  "free_vars": [
+                    "y"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                    "line": 67,
+                    "col": 58
+                  }
+                }
               }
             }
           ],
@@ -1363,7 +1383,17 @@
           "args": [
             {
               "term": {
-                "var": "y"
+                "opaque": {
+                  "id": 5,
+                  "free_vars": [
+                    "y"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                    "line": 46,
+                    "col": 21
+                  }
+                }
               }
             }
           ],
@@ -1475,7 +1505,17 @@
           "args": [
             {
               "term": {
-                "var": "y"
+                "opaque": {
+                  "id": 8,
+                  "free_vars": [
+                    "y"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                    "line": 75,
+                    "col": 58
+                  }
+                }
               }
             }
           ],
@@ -1585,7 +1625,17 @@
           "args": [
             {
               "term": {
-                "var": "v"
+                "opaque": {
+                  "id": 12,
+                  "free_vars": [
+                    "v"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
+                    "line": 55,
+                    "col": 56
+                  }
+                }
               }
             }
           ],

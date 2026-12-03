@@ -330,7 +330,17 @@
                           "args": [
                             {
                               "term": {
-                                "var": "residual"
+                                "opaque": {
+                                  "id": 4,
+                                  "free_vars": [
+                                    "residual"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                                    "line": 83,
+                                    "col": 27
+                                  }
+                                }
                               }
                             }
                           ],
@@ -369,7 +379,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 5,
                       "free_vars": [
                         "f"
                       ],
@@ -384,7 +394,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 6,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
@@ -491,7 +501,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 7,
                       "free_vars": [
                         "args"
                       ],
@@ -524,7 +534,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 8,
                       "free_vars": [
                         "args"
                       ],
@@ -557,7 +567,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 9,
                       "free_vars": [
                         "args"
                       ],
@@ -590,7 +600,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 10,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -602,7 +612,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 11,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -626,7 +646,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 10,
+                      "id": 12,
                       "free_vars": [
                         "f"
                       ],
@@ -641,7 +661,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 13,
                       "free_vars": [
                         "args",
                         "self",
@@ -753,7 +773,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 12,
+                      "id": 14,
                       "free_vars": [
                         "args"
                       ],
@@ -786,7 +806,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 13,
+                      "id": 15,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -798,7 +818,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 16,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -822,7 +852,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 14,
+                      "id": 17,
                       "free_vars": [
                         "f"
                       ],
@@ -837,7 +867,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 15,
+                      "id": 18,
                       "free_vars": [
                         "args",
                         "self",
@@ -948,7 +978,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 16,
+                      "id": 19,
                       "free_vars": [
                         "args"
                       ],
@@ -981,7 +1011,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 17,
+                      "id": 20,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -993,7 +1023,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 21,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -1017,7 +1057,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 18,
+                      "id": 22,
                       "free_vars": [
                         "f"
                       ],
@@ -1032,7 +1072,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 19,
+                      "id": 23,
                       "free_vars": [
                         "args",
                         "self",
@@ -1869,7 +1909,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 20,
+                "id": 24,
                 "free_vars": [
                   "e"
                 ],
@@ -1887,7 +1927,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 21,
+                "id": 25,
                 "free_vars": [
                   "e"
                 ],
@@ -1916,7 +1956,7 @@
             },
             {
               "opaque": {
-                "id": 22,
+                "id": 26,
                 "free_vars": [
                   "e"
                 ],

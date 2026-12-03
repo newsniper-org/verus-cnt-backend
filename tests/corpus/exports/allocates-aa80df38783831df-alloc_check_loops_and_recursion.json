@@ -113,7 +113,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "i"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "i"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_loops_and_recursion/test.rs",
+                        "line": 49,
+                        "col": 21
+                      }
+                    }
                   }
                 }
               ],
@@ -211,7 +221,17 @@
                   "args": [
                     {
                       "term": {
-                        "var": "i"
+                        "opaque": {
+                          "id": 1,
+                          "free_vars": [
+                            "i"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_loops_and_recursion/test.rs",
+                            "line": 64,
+                            "col": 21
+                          }
+                        }
                       }
                     }
                   ],
@@ -234,7 +254,17 @@
                   "args": [
                     {
                       "term": {
-                        "var": "i"
+                        "opaque": {
+                          "id": 2,
+                          "free_vars": [
+                            "i"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_loops_and_recursion/test.rs",
+                            "line": 65,
+                            "col": 21
+                          }
+                        }
                       }
                     }
                   ],

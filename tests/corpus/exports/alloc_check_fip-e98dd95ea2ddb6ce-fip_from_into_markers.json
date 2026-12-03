@@ -804,7 +804,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "d"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "d"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
+                        "line": 84,
+                        "col": 40
+                      }
+                    }
                   }
                 }
               ],
@@ -1245,7 +1255,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 0,
+                "id": 1,
                 "free_vars": [
                   "a"
                 ],
@@ -1265,7 +1275,7 @@
               "ite": [
                 {
                   "opaque": {
-                    "id": 1,
+                    "id": 2,
                     "free_vars": [
                       "a"
                     ],
@@ -1278,7 +1288,7 @@
                 },
                 {
                   "opaque": {
-                    "id": 2,
+                    "id": 3,
                     "free_vars": [
                       "a"
                     ],
@@ -1307,7 +1317,7 @@
         "alloc": null,
         "dealloc": {
           "opaque": {
-            "id": 3,
+            "id": 4,
             "free_vars": [
               "a"
             ],

@@ -145,7 +145,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "g"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "g"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                        "line": 35,
+                        "col": 21
+                      }
+                    }
                   }
                 }
               ],
@@ -168,7 +178,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "g"
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "g"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                        "line": 37,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],

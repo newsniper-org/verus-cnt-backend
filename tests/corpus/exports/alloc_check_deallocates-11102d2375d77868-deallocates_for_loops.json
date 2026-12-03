@@ -117,7 +117,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 78,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -140,7 +150,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 78,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -179,7 +199,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 2,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 78,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -224,7 +254,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "i"
+                                    "opaque": {
+                                      "id": 3,
+                                      "free_vars": [
+                                        "i"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 81,
+                                        "col": 26
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -244,7 +284,17 @@
                                   "fun": "vstd::alloc_check::drop_deallocations",
                                   "args": [
                                     {
-                                      "var": "b"
+                                      "opaque": {
+                                        "id": 4,
+                                        "free_vars": [
+                                          "b"
+                                        ],
+                                        "site": {
+                                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                          "line": 80,
+                                          "col": 5
+                                        }
+                                      }
                                     }
                                   ]
                                 }
@@ -379,7 +429,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "it"
+                    "opaque": {
+                      "id": 5,
+                      "free_vars": [
+                        "it"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 71,
+                        "col": 13
+                      }
+                    }
                   }
                 }
               ],
@@ -402,7 +462,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "r"
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "r"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 73,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -502,7 +572,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 32,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -525,7 +605,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 32,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -564,7 +654,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 9,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 32,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -722,7 +822,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 10,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 39,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -745,7 +855,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 11,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 39,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -784,7 +904,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 12,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 39,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -939,7 +1069,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 13,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 47,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -962,7 +1102,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 14,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 47,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -1001,7 +1151,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 15,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 47,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -1132,7 +1292,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 16,
                       "free_vars": [
                         "s"
                       ],
@@ -1164,7 +1324,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 17,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 63,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -1187,7 +1357,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 18,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 63,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -1226,7 +1406,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 19,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 63,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -1356,7 +1546,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 20,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 56,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -1379,7 +1579,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 21,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                        "line": 56,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -1418,7 +1628,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 22,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
+                                        "line": 56,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -1856,7 +2076,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 1,
+                      "id": 23,
                       "free_vars": [
                         "self"
                       ],
@@ -1881,7 +2101,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 2,
+                      "id": 24,
                       "free_vars": [
                         "self"
                       ],
@@ -1917,7 +2137,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 3,
+                      "id": 25,
                       "free_vars": [
                         "self"
                       ],
@@ -2295,7 +2515,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 4,
+                      "id": 26,
                       "free_vars": [
                         "self"
                       ],
@@ -2320,7 +2540,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 5,
+                      "id": 27,
                       "free_vars": [
                         "self"
                       ],
@@ -2356,7 +2576,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 6,
+                      "id": 28,
                       "free_vars": [
                         "self"
                       ],

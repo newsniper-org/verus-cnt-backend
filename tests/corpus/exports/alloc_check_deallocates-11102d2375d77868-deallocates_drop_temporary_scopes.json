@@ -171,7 +171,17 @@
                           "fun": "vstd::alloc_check::drop_deallocations",
                           "args": [
                             {
-                              "var": "tmp"
+                              "opaque": {
+                                "id": 1,
+                                "free_vars": [
+                                  "tmp"
+                                ],
+                                "site": {
+                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
+                                  "line": 62,
+                                  "col": 9
+                                }
+                              }
                             }
                           ]
                         }
@@ -304,7 +314,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 1,
+                          "id": 2,
                           "free_vars": [
                             "tmp"
                           ],
@@ -333,7 +343,17 @@
                       "fun": "vstd::alloc_check::drop_deallocations",
                       "args": [
                         {
-                          "var": "tmp"
+                          "opaque": {
+                            "id": 3,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
+                              "line": 39,
+                              "col": 5
+                            }
+                          }
                         }
                       ]
                     }
@@ -449,7 +469,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [
                         "tmp"
                       ],
@@ -478,7 +498,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "tmp"
+                      "opaque": {
+                        "id": 5,
+                        "free_vars": [
+                          "tmp"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
+                          "line": 56,
+                          "col": 8
+                        }
+                      }
                     }
                   ]
                 }
@@ -490,7 +520,7 @@
             "if": {
               "cond": {
                 "opaque": {
-                  "id": 3,
+                  "id": 6,
                   "free_vars": [
                     "tmp"
                   ],
@@ -532,7 +562,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 4,
+                              "id": 7,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -561,7 +591,17 @@
                           "fun": "vstd::alloc_check::drop_deallocations",
                           "args": [
                             {
-                              "var": "tmp"
+                              "opaque": {
+                                "id": 8,
+                                "free_vars": [
+                                  "tmp"
+                                ],
+                                "site": {
+                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
+                                  "line": 56,
+                                  "col": 27
+                                }
+                              }
                             }
                           ]
                         }
@@ -610,7 +650,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 5,
+                              "id": 9,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -639,7 +679,17 @@
                           "fun": "vstd::alloc_check::drop_deallocations",
                           "args": [
                             {
-                              "var": "tmp"
+                              "opaque": {
+                                "id": 10,
+                                "free_vars": [
+                                  "tmp"
+                                ],
+                                "site": {
+                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
+                                  "line": 57,
+                                  "col": 10
+                                }
+                              }
                             }
                           ]
                         }
@@ -834,7 +884,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 6,
+                          "id": 11,
                           "free_vars": [
                             "tmp"
                           ],
@@ -863,7 +913,17 @@
                       "fun": "vstd::alloc_check::drop_deallocations",
                       "args": [
                         {
-                          "var": "tmp"
+                          "opaque": {
+                            "id": 12,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
+                              "line": 47,
+                              "col": 11
+                            }
+                          }
                         }
                       ]
                     }

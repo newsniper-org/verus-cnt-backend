@@ -162,7 +162,17 @@
                       "fun": "vstd::alloc_check::drop_deallocations",
                       "args": [
                         {
-                          "var": "tmp"
+                          "opaque": {
+                            "id": 1,
+                            "free_vars": [
+                              "tmp"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+                              "line": 34,
+                              "col": 11
+                            }
+                          }
                         }
                       ]
                     }

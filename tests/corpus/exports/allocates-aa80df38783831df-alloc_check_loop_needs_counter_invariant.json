@@ -113,7 +113,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "i"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "i"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_loop_needs_counter_invariant/test.rs",
+                        "line": 48,
+                        "col": 21
+                      }
+                    }
                   }
                 }
               ],

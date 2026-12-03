@@ -126,7 +126,17 @@
                 },
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                        "line": 37,
+                        "col": 11
+                      }
+                    }
                   }
                 }
               ],
@@ -235,7 +245,17 @@
                 },
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                        "line": 46,
+                        "col": 11
+                      }
+                    }
                   }
                 }
               ],
@@ -344,7 +364,17 @@
                 },
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                        "line": 55,
+                        "col": 19
+                      }
+                    }
                   }
                 }
               ],

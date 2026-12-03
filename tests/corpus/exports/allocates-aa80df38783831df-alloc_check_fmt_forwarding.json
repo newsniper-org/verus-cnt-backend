@@ -257,7 +257,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -281,7 +291,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [
                         "f"
                       ],
@@ -296,7 +306,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 4,
                       "free_vars": [
                         "args",
                         "tmp"
@@ -406,7 +416,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 5,
                       "free_vars": [
                         "args"
                       ],
@@ -439,7 +449,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 6,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -451,7 +461,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -475,7 +495,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 8,
                       "free_vars": [
                         "f"
                       ],
@@ -490,7 +510,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 9,
                       "free_vars": [
                         "args",
                         "tmp"
@@ -556,7 +576,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 8,
+                "id": 10,
                 "free_vars": [
                   "f",
                   "self"
@@ -611,7 +631,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 11,
                       "free_vars": [
                         "args"
                       ],
@@ -644,7 +664,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 10,
+                      "id": 12,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -656,7 +676,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 13,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -680,7 +710,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 14,
                       "free_vars": [
                         "f"
                       ],
@@ -695,7 +725,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 12,
+                      "id": 15,
                       "free_vars": [
                         "args",
                         "self",

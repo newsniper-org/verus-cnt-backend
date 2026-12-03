@@ -132,7 +132,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
@@ -254,7 +254,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 3,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
@@ -353,7 +353,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 6,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
@@ -381,7 +381,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 7,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
@@ -489,7 +489,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 8,
                       "free_vars": [
                         "x"
                       ],
@@ -643,7 +643,17 @@
               "fun": "vstd::alloc_check::drop_deallocations",
               "args": [
                 {
-                  "var": "b"
+                  "opaque": {
+                    "id": 0,
+                    "free_vars": [
+                      "b"
+                    ],
+                    "site": {
+                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
+                      "line": 44,
+                      "col": 68
+                    }
+                  }
                 }
               ]
             }
@@ -702,7 +712,17 @@
               "fun": "vstd::alloc_check::drop_deallocations",
               "args": [
                 {
-                  "var": "b"
+                  "opaque": {
+                    "id": 2,
+                    "free_vars": [
+                      "b"
+                    ],
+                    "site": {
+                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
+                      "line": 38,
+                      "col": 66
+                    }
+                  }
                 }
               ]
             }
@@ -766,7 +786,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "x"
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "x"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
+                        "line": 50,
+                        "col": 80
+                      }
+                    }
                   }
                 }
               ],
@@ -786,7 +816,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "b"
+                      "opaque": {
+                        "id": 5,
+                        "free_vars": [
+                          "b"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure/test.rs",
+                          "line": 50,
+                          "col": 61
+                        }
+                      }
                     }
                   ]
                 }

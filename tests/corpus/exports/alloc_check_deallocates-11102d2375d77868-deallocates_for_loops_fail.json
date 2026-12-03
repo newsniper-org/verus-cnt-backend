@@ -173,7 +173,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                        "line": 33,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -196,7 +206,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                        "line": 33,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -235,7 +255,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 2,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                                        "line": 33,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -365,7 +395,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                        "line": 39,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -388,7 +428,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                        "line": 39,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -429,7 +479,17 @@
                                   "args": [
                                     {
                                       "term": {
-                                        "var": "VERUS_ghost_iter"
+                                        "opaque": {
+                                          "id": 5,
+                                          "free_vars": [
+                                            "VERUS_ghost_iter"
+                                          ],
+                                          "site": {
+                                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                                            "line": 39,
+                                            "col": 5
+                                          }
+                                        }
                                       }
                                     }
                                   ],
@@ -475,7 +535,17 @@
                               "fun": "vstd::alloc_check::drop_deallocations",
                               "args": [
                                 {
-                                  "var": "VERUS_ghost_iter"
+                                  "opaque": {
+                                    "id": 6,
+                                    "free_vars": [
+                                      "VERUS_ghost_iter"
+                                    ],
+                                    "site": {
+                                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
+                                      "line": 39,
+                                      "col": 5
+                                    }
+                                  }
                                 }
                               ]
                             }
@@ -822,7 +892,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 0,
+                      "id": 7,
                       "free_vars": [
                         "self"
                       ],
@@ -847,7 +917,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 1,
+                      "id": 8,
                       "free_vars": [
                         "self"
                       ],
@@ -883,7 +953,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 2,
+                      "id": 9,
                       "free_vars": [
                         "self"
                       ],

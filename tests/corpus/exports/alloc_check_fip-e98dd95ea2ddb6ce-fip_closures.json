@@ -426,7 +426,17 @@
                 },
                 {
                   "term": {
-                    "var": "inc"
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "inc"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                        "line": 62,
+                        "col": 29
+                      }
+                    }
                   }
                 },
                 {
@@ -452,7 +462,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 5,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
@@ -482,12 +492,32 @@
               "args": [
                 {
                   "term": {
-                    "var": "a"
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                        "line": 64,
+                        "col": 5
+                      }
+                    }
                   }
                 },
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                        "line": 64,
+                        "col": 20
+                      }
+                    }
                   }
                 }
               ],
@@ -511,7 +541,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 8,
                       "free_vars": [
                         "a",
                         "b"
@@ -526,7 +556,17 @@
                 },
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 9,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                        "line": 64,
+                        "col": 36
+                      }
+                    }
                   }
                 }
               ],
@@ -732,7 +772,17 @@
           "args": [
             {
               "term": {
-                "var": "y"
+                "opaque": {
+                  "id": 3,
+                  "free_vars": [
+                    "y"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                    "line": 60,
+                    "col": 55
+                  }
+                }
               }
             },
             {

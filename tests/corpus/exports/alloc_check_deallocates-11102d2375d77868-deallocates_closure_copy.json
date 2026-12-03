@@ -121,7 +121,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "c"
                       ],
@@ -150,7 +150,17 @@
                   "fun": "vstd::alloc_check::drop_deallocations",
                   "args": [
                     {
-                      "var": "t"
+                      "opaque": {
+                        "id": 2,
+                        "free_vars": [
+                          "t"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
+                          "line": 61,
+                          "col": 40
+                        }
+                      }
                     }
                   ]
                 }
@@ -341,7 +351,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 3,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
@@ -372,7 +382,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
@@ -483,7 +493,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 6,
                       "free_vars": [
                         "c"
                       ],
@@ -611,7 +621,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
+                        "line": 50,
+                        "col": 9
+                      }
+                    }
                   }
                 }
               ],
@@ -728,7 +748,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 8,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
@@ -976,7 +996,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 9,
                       "free_vars": [
                         "c"
                       ],
@@ -1089,7 +1109,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 10,
                       "free_vars": [
                         "c"
                       ],
@@ -1243,7 +1263,17 @@
               "fun": "vstd::alloc_check::drop_deallocations",
               "args": [
                 {
-                  "var": "u"
+                  "opaque": {
+                    "id": 0,
+                    "free_vars": [
+                      "u"
+                    ],
+                    "site": {
+                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
+                      "line": 63,
+                      "col": 57
+                    }
+                  }
                 }
               ]
             }
@@ -1302,7 +1332,17 @@
               "fun": "vstd::alloc_check::drop_deallocations",
               "args": [
                 {
-                  "var": "u"
+                  "opaque": {
+                    "id": 5,
+                    "free_vars": [
+                      "u"
+                    ],
+                    "site": {
+                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",
+                      "line": 54,
+                      "col": 53
+                    }
+                  }
                 }
               ]
             }

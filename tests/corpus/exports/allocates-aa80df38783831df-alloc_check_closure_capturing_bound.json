@@ -224,7 +224,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",
+                        "line": 35,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -247,7 +257,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",
+                        "line": 35,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -286,7 +306,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "iter"
+                                    "opaque": {
+                                      "id": 5,
+                                      "free_vars": [
+                                        "iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",
+                                        "line": 35,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -876,7 +906,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 3,
+                      "id": 6,
                       "free_vars": [
                         "self"
                       ],
@@ -901,7 +931,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 4,
+                      "id": 7,
                       "free_vars": [
                         "self"
                       ],
@@ -937,7 +967,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 5,
+                      "id": 8,
                       "free_vars": [
                         "self"
                       ],

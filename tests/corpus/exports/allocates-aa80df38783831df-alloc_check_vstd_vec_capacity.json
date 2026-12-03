@@ -138,7 +138,17 @@
                   "args": [
                     {
                       "term": {
-                        "var": "v"
+                        "opaque": {
+                          "id": 0,
+                          "free_vars": [
+                            "v"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                            "line": 53,
+                            "col": 9
+                          }
+                        }
                       }
                     },
                     {
@@ -260,7 +270,17 @@
                   "args": [
                     {
                       "term": {
-                        "var": "v"
+                        "opaque": {
+                          "id": 1,
+                          "free_vars": [
+                            "v"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                            "line": 72,
+                            "col": 9
+                          }
+                        }
                       }
                     },
                     {
@@ -382,7 +402,17 @@
                   "args": [
                     {
                       "term": {
-                        "var": "v"
+                        "opaque": {
+                          "id": 2,
+                          "free_vars": [
+                            "v"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                            "line": 91,
+                            "col": 9
+                          }
+                        }
                       }
                     },
                     {
@@ -568,7 +598,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 3,
                       "free_vars": [
                         "v"
                       ],
@@ -601,7 +631,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 4,
                       "free_vars": [
                         "v"
                       ],
@@ -921,7 +951,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 2,
+                                        "id": 5,
                                         "free_vars": [
                                           "vec"
                                         ],
@@ -958,7 +988,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 3,
+                                "id": 6,
                                 "free_vars": [
                                   "vec"
                                 ],
@@ -1008,7 +1038,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 4,
+                                "id": 7,
                                 "free_vars": [
                                   "vec"
                                 ],
@@ -1169,7 +1199,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 5,
+                      "id": 8,
                       "free_vars": [
                         "vec"
                       ],
@@ -1199,7 +1229,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 6,
+                          "id": 9,
                           "free_vars": [
                             "vec"
                           ],
@@ -1241,7 +1271,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 7,
+                  "id": 10,
                   "free_vars": [
                     "vec"
                   ],

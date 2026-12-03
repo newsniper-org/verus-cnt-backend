@@ -140,7 +140,17 @@
                           "args": [
                             {
                               "term": {
-                                "var": "nn"
+                                "opaque": {
+                                  "id": 0,
+                                  "free_vars": [
+                                    "nn"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                                    "line": 37,
+                                    "col": 17
+                                  }
+                                }
                               }
                             }
                           ],
@@ -163,7 +173,17 @@
                           "args": [
                             {
                               "term": {
-                                "var": "q"
+                                "opaque": {
+                                  "id": 1,
+                                  "free_vars": [
+                                    "q"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                                    "line": 38,
+                                    "col": 52
+                                  }
+                                }
                               }
                             }
                           ],

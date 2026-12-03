@@ -180,7 +180,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "a"
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
+                        "line": 36,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -203,7 +213,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
+                        "line": 36,
+                        "col": 18
+                      }
+                    }
                   }
                 }
               ],
@@ -295,7 +315,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
@@ -331,7 +351,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 5,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
@@ -366,7 +386,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "a"
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
+                        "line": 43,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -389,7 +419,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
+                        "line": 43,
+                        "col": 18
+                      }
+                    }
                   }
                 }
               ],

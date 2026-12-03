@@ -127,7 +127,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "p"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "p"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-raw_ptr_allocate_bounds/test.rs",
+                        "line": 37,
+                        "col": 16
+                      }
+                    }
                   }
                 },
                 {
@@ -143,7 +153,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "pt"
                       ],
@@ -158,7 +168,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "d"
                       ],
@@ -277,7 +287,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "p"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "p"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-raw_ptr_allocate_bounds/test.rs",
+                        "line": 44,
+                        "col": 16
+                      }
+                    }
                   }
                 },
                 {
@@ -293,7 +313,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [
                         "pt"
                       ],
@@ -308,7 +328,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 5,
                       "free_vars": [
                         "d"
                       ],

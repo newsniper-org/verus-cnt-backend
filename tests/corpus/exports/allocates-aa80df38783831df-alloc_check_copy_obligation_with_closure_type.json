@@ -102,7 +102,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_obligation_with_closure_type/test.rs",
+                        "line": 41,
+                        "col": 17
+                      }
+                    }
                   }
                 }
               ],

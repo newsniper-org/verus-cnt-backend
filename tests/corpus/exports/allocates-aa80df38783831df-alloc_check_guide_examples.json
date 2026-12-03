@@ -542,7 +542,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_iter_init"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                        "line": 48,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -565,7 +575,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "VERUS_exec_iter"
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                        "line": 48,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -604,7 +624,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "VERUS_ghost_iter"
+                                    "opaque": {
+                                      "id": 3,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "line": 48,
+                                        "col": 5
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -649,7 +679,17 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "i"
+                                    "opaque": {
+                                      "id": 4,
+                                      "free_vars": [
+                                        "i"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "line": 54,
+                                        "col": 25
+                                      }
+                                    }
                                   }
                                 }
                               ],
@@ -672,13 +712,23 @@
                               "args": [
                                 {
                                   "term": {
-                                    "var": "v"
+                                    "opaque": {
+                                      "id": 5,
+                                      "free_vars": [
+                                        "v"
+                                      ],
+                                      "site": {
+                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "line": 54,
+                                        "col": 9
+                                      }
+                                    }
                                   }
                                 },
                                 {
                                   "term": {
                                     "opaque": {
-                                      "id": 1,
+                                      "id": 6,
                                       "free_vars": [
                                         "i"
                                       ],
@@ -1100,7 +1150,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 2,
+                                    "id": 7,
                                     "free_vars": [
                                       "v"
                                     ],
@@ -1123,7 +1173,7 @@
                         "args": [
                           {
                             "opaque": {
-                              "id": 3,
+                              "id": 8,
                               "free_vars": [
                                 "v"
                               ],
@@ -1188,7 +1238,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 4,
+                  "id": 9,
                   "free_vars": [
                     "v"
                   ],
@@ -1268,7 +1318,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 5,
+                                    "id": 10,
                                     "free_vars": [
                                       "v"
                                     ],
@@ -1291,7 +1341,7 @@
                         "args": [
                           {
                             "opaque": {
-                              "id": 6,
+                              "id": 11,
                               "free_vars": [
                                 "v"
                               ],
@@ -1356,7 +1406,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 7,
+                  "id": 12,
                   "free_vars": [
                     "v"
                   ],
@@ -1460,7 +1510,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 8,
+                  "id": 13,
                   "free_vars": [
                     "v"
                   ],
@@ -1613,7 +1663,17 @@
                   {
                     "lt": [
                       {
-                        "var": "x"
+                        "opaque": {
+                          "id": 14,
+                          "free_vars": [
+                            "x"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                            "line": 68,
+                            "col": 8
+                          }
+                        }
                       },
                       {
                         "int": "1000"
@@ -1623,7 +1683,17 @@
                   {
                     "lt": [
                       {
-                        "var": "y"
+                        "opaque": {
+                          "id": 15,
+                          "free_vars": [
+                            "y"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                            "line": 68,
+                            "col": 20
+                          }
+                        }
                       },
                       {
                         "int": "1000"
@@ -1713,7 +1783,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "half"
+                    "opaque": {
+                      "id": 16,
+                      "free_vars": [
+                        "half"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                        "line": 82,
+                        "col": 12
+                      }
+                    }
                   }
                 },
                 {
@@ -1949,7 +2029,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 9,
+                      "id": 17,
                       "free_vars": [
                         "vec"
                       ],
@@ -1979,7 +2059,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 10,
+                          "id": 18,
                           "free_vars": [
                             "vec"
                           ],
@@ -2021,7 +2101,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 11,
+                  "id": 19,
                   "free_vars": [
                     "vec"
                   ],
@@ -2303,7 +2383,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 12,
+                      "id": 20,
                       "free_vars": [
                         "self"
                       ],
@@ -2328,7 +2408,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 13,
+                      "id": 21,
                       "free_vars": [
                         "self"
                       ],
@@ -2364,7 +2444,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 14,
+                      "id": 22,
                       "free_vars": [
                         "self"
                       ],

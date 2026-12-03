@@ -327,7 +327,17 @@
                 },
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
+                        "line": 45,
+                        "col": 11
+                      }
+                    }
                   }
                 }
               ],

@@ -545,7 +545,17 @@
                           "args": [
                             {
                               "term": {
-                                "var": "residual"
+                                "opaque": {
+                                  "id": 0,
+                                  "free_vars": [
+                                    "residual"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
+                                    "line": 54,
+                                    "col": 14
+                                  }
+                                }
                               }
                             }
                           ],
@@ -683,7 +693,17 @@
                           "args": [
                             {
                               "term": {
-                                "var": "residual"
+                                "opaque": {
+                                  "id": 1,
+                                  "free_vars": [
+                                    "residual"
+                                  ],
+                                  "site": {
+                                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
+                                    "line": 61,
+                                    "col": 14
+                                  }
+                                }
                               }
                             }
                           ],
@@ -1166,7 +1186,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 0,
+                "id": 2,
                 "free_vars": [
                   "a",
                   "b"
@@ -1195,7 +1215,7 @@
                 },
                 {
                   "opaque": {
-                    "id": 1,
+                    "id": 3,
                     "free_vars": [
                       "a",
                       "b"
@@ -1512,7 +1532,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 2,
+                "id": 4,
                 "free_vars": [
                   "e"
                 ],
@@ -1530,7 +1550,7 @@
             },
             "hi": {
               "opaque": {
-                "id": 3,
+                "id": 5,
                 "free_vars": [
                   "e"
                 ],
@@ -1559,7 +1579,7 @@
             },
             {
               "opaque": {
-                "id": 4,
+                "id": 6,
                 "free_vars": [
                   "e"
                 ],

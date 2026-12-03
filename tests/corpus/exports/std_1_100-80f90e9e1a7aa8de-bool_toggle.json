@@ -194,7 +194,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                        "line": 38,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -217,7 +227,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                        "line": 39,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],
@@ -240,7 +260,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                        "line": 41,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],

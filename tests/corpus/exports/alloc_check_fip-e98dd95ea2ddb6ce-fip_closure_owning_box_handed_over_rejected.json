@@ -126,7 +126,17 @@
                 },
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_rejected/test.rs",
+                        "line": 37,
+                        "col": 11
+                      }
+                    }
                   }
                 }
               ],

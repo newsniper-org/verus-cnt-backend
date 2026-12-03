@@ -294,7 +294,17 @@
                 },
                 {
                   "term": {
-                    "var": "args"
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "args"
+                      ],
+                      "site": {
+                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "line": 610,
+                        "col": 24
+                      }
+                    }
                   }
                 }
               ],
@@ -318,7 +328,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 7,
                       "free_vars": [
                         "f"
                       ],
@@ -333,7 +343,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 8,
                       "free_vars": [
                         "args",
                         "self",

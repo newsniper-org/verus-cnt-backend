@@ -307,7 +307,17 @@
           "args": [
             {
               "term": {
-                "var": "q"
+                "opaque": {
+                  "id": 2,
+                  "free_vars": [
+                    "q"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_impl_checked_at_call/test.rs",
+                    "line": 70,
+                    "col": 13
+                  }
+                }
               }
             }
           ],

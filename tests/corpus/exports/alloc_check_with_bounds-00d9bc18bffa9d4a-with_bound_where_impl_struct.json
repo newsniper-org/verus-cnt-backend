@@ -429,7 +429,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "q"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "q"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_where_impl_struct/test.rs",
+                        "line": 90,
+                        "col": 13
+                      }
+                    }
                   }
                 }
               ],
@@ -452,7 +462,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "h"
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "h"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_where_impl_struct/test.rs",
+                        "line": 92,
+                        "col": 13
+                      }
+                    }
                   }
                 }
               ],

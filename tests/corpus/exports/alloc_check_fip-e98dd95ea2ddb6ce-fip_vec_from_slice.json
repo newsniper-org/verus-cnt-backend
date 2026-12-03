@@ -356,7 +356,17 @@
           "args": [
             {
               "term": {
-                "var": "src"
+                "opaque": {
+                  "id": 1,
+                  "free_vars": [
+                    "src"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_vec_from_slice/test.rs",
+                    "line": 70,
+                    "col": 15
+                  }
+                }
               }
             }
           ],
@@ -845,7 +855,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 1,
+                                        "id": 2,
                                         "free_vars": [
                                           "s"
                                         ],
@@ -885,7 +895,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 2,
+                                "id": 3,
                                 "free_vars": [
                                   "s"
                                 ],
@@ -909,7 +919,7 @@
                                 "args": [
                                   {
                                     "opaque": {
-                                      "id": 3,
+                                      "id": 4,
                                       "free_vars": [
                                         "s"
                                       ],
@@ -956,7 +966,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 4,
+                                "id": 5,
                                 "free_vars": [
                                   "s"
                                 ],
@@ -980,7 +990,7 @@
                                 "args": [
                                   {
                                     "opaque": {
-                                      "id": 5,
+                                      "id": 6,
                                       "free_vars": [
                                         "s"
                                       ],

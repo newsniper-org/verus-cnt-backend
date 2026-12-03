@@ -353,7 +353,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "b"
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "b"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+                        "line": 42,
+                        "col": 5
+                      }
+                    }
                   }
                 }
               ],

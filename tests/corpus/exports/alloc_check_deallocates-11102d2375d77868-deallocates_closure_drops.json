@@ -526,7 +526,17 @@
                 },
                 {
                   "term": {
-                    "var": "g"
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "g"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
+                        "line": 46,
+                        "col": 11
+                      }
+                    }
                   }
                 }
               ],
@@ -643,7 +653,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 4,
                       "free_vars": [
                         "k"
                       ],
@@ -744,7 +754,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 5,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -772,7 +782,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 6,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -883,7 +893,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 6,
+                  "id": 7,
                   "free_vars": [],
                   "site": {
                     "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -1051,7 +1061,17 @@
               "args": [
                 {
                   "term": {
-                    "var": "c"
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "c"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
+                        "line": 75,
+                        "col": 11
+                      }
+                    }
                   }
                 },
                 {
