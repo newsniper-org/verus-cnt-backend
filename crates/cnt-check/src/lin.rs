@@ -2,6 +2,7 @@
 
 use cnt_exchange::{RowVar, Term};
 use std::collections::BTreeMap;
+use std::collections::HashMap;
 
 /// What a linear expression is built from
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
@@ -17,13 +18,24 @@ pub enum Atom {
         args: String,
     },
     /// A spec function applied to terms (such as `drop_deallocations(x)`), printed as JSON: an
-    /// uninterpreted value of unknown sign
-    App(String),
+    /// uninterpreted value, within the bounds the export gives for it (if any)
+    App {
+        key: String,
+        lo: Option<i128>,
+        hi: Option<i128>,
+    },
 }
 
-impl Atom {
-    pub fn nonneg(&self) -> bool {
-        matches!(self, Atom::Counter { .. })
+/// Known bounds on the values of atoms (`(lo, hi)`, None: unbounded on that side)
+pub type AtomBounds<'a> = &'a dyn Fn(&Atom) -> (Option<i128>, Option<i128>);
+
+/// What every atom is known to lie in, without other facts: a counter is never negative, and an
+/// application has the bounds the export gives it
+pub fn intrinsic_bounds(a: &Atom) -> (Option<i128>, Option<i128>) {
+    match a {
+        Atom::Counter { .. } => (Some(0), None),
+        Atom::App { lo, hi, .. } => (*lo, *hi),
+        Atom::Var(_) => (None, None),
     }
 }
 
@@ -88,10 +100,20 @@ impl Lin {
         self.add(&other.scale(-1)?)
     }
 
-    /// Whether `self >= 0` for every value of the atoms: the constant is not negative and only
-    /// counters (which are never negative) have coefficients, which are not negative
-    pub fn surely_nonneg(&self) -> bool {
-        self.c >= 0 && self.atoms.iter().all(|(a, k)| a.nonneg() && *k >= 0)
+    /// The least value of `self` for the atoms within `bounds`, if it has one
+    pub fn min_value(&self, bounds: AtomBounds) -> Option<i128> {
+        let mut m = self.c;
+        for (a, k) in self.atoms.iter() {
+            let (lo, hi) = bounds(a);
+            let v = if *k > 0 { lo? } else { hi? };
+            m = m.checked_add(k.checked_mul(v)?)?;
+        }
+        Some(m)
+    }
+
+    /// Whether `self >= 0` for every value of the atoms within `bounds`
+    pub fn surely_nonneg(&self, bounds: AtomBounds) -> bool {
+        self.min_value(bounds).is_some_and(|m| m >= 0)
     }
 }
 
@@ -174,16 +196,38 @@ impl Lower {
     }
 }
 
+/// How deep spec function definitions are unfolded
+pub const MAX_UNFOLD: usize = 8;
+
+/// A spec function's parameters and body, by its id
+pub type SpecLookup<'a> = dyn Fn(&str) -> Option<(&'a [String], &'a Term)> + 'a;
+
+/// What [`term_bounds_with`] may use besides the term
+pub struct Ctx<'a> {
+    /// The values of the conditions that it decides (an `ite` whose condition it decides takes
+    /// that branch only)
+    pub cond: &'a dyn Fn(&Term) -> Option<bool>,
+    /// The definitions of spec functions: parameters and body
+    pub spec: &'a SpecLookup<'a>,
+}
+
 /// A term as bounds: `lower <= term <= upper`. None when the term is not (piecewise) linear in
 /// the variables and counters.
 pub fn term_bounds(t: &Term) -> Option<(Lower, Upper)> {
-    term_bounds_with(t, &|_| None)
+    term_bounds_with(
+        t,
+        &Ctx {
+            cond: &|_| None,
+            spec: &|_| None,
+        },
+        0,
+    )
 }
 
-/// [`term_bounds`], with the values of some conditions given by `cond` (an `ite` whose condition
-/// it decides takes that branch only)
-pub fn term_bounds_with(t: &Term, cond: &dyn Fn(&Term) -> Option<bool>) -> Option<(Lower, Upper)> {
-    let term_bounds = |t: &Term| term_bounds_with(t, cond);
+/// [`term_bounds`], with what `ctx` knows; `depth`: how many definitions are unfolded around `t`
+pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upper)> {
+    let cond = ctx.cond;
+    let term_bounds = |t: &Term| term_bounds_with(t, ctx, depth);
     fn rv_atom(label: &str, rv: &RowVar) -> Atom {
         Atom::Counter {
             label: label.to_string(),
@@ -234,9 +278,31 @@ pub fn term_bounds_with(t: &Term, cond: &dyn Fn(&Term) -> Option<bool>) -> Optio
                 Some((Lower(scale(&h)?), Upper::Max(scale(&l.0)?)))
             }
         }
-        Term::App { .. } => single(Lin::atom(Atom::App(
-            serde_json::to_string(t).expect("terms serialize"),
-        ))),
+        Term::App {
+            fun, args, bound, ..
+        } => {
+            // a definition: its body with the parameters replaced by the arguments
+            if depth < MAX_UNFOLD
+                && let Some((params, body)) = (ctx.spec)(fun)
+                && params.len() == args.len()
+            {
+                let map: HashMap<&str, Term> = params
+                    .iter()
+                    .map(|p| p.as_str())
+                    .zip(args.iter().cloned())
+                    .collect();
+                if let Some(r) = term_bounds_with(&subst(body, &map), ctx, depth + 1) {
+                    return Some(r);
+                }
+            }
+            let num = |x: &Option<String>| x.as_ref().and_then(|v| v.parse::<i128>().ok());
+            let (lo, hi) = match bound {
+                Some(b) => (num(&b.lo), num(&b.hi)),
+                None => (None, None),
+            };
+            let key = serde_json::to_string(t).expect("terms serialize");
+            single(Lin::atom(Atom::App { key, lo, hi }))
+        }
         Term::Ite(c, a, b) => {
             if let Some(v) = const_bool(c).or_else(|| cond(c)) {
                 return term_bounds(if v { a } else { b });
@@ -314,7 +380,7 @@ impl std::fmt::Display for Atom {
         match self {
             Atom::Var(x) => write!(f, "{x}"),
             Atom::Counter { label, param, args } => write!(f, "call_{label}({param}, {args})"),
-            Atom::App(s) => write!(f, "{s}"),
+            Atom::App { key, .. } => write!(f, "{key}"),
         }
     }
 }
@@ -371,5 +437,65 @@ impl std::fmt::Display for Upper {
 impl std::fmt::Display for Lower {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         list(f, "min", &self.0)
+    }
+}
+
+/// `t` with the variables in `map` replaced
+pub fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
+    let s = |t: &Term| subst(t, map);
+    let b = |t: &Term| Box::new(subst(t, map));
+    let rv = |r: &RowVar| RowVar {
+        param: r.param.clone(),
+        args: r.args.iter().map(s).collect(),
+    };
+    match t {
+        Term::Int(_) | Term::Bool(_) => t.clone(),
+        // an opaque term of the callee stands for a value of its free variables: record what
+        // they are bound to, so that opaque terms of two calls with other arguments stay apart
+        Term::Opaque {
+            id,
+            free_vars,
+            site,
+        } => Term::Opaque {
+            id: *id,
+            free_vars: free_vars
+                .iter()
+                .map(|x| match map.get(x.as_str()) {
+                    Some(v) => format!(
+                        "{x}:={}",
+                        serde_json::to_string(v).expect("terms serialize")
+                    ),
+                    None => x.clone(),
+                })
+                .collect(),
+            site: site.clone(),
+        },
+        Term::Var(x) => map.get(x.as_str()).cloned().unwrap_or_else(|| t.clone()),
+        Term::Add(ts) => Term::Add(ts.iter().map(s).collect()),
+        Term::Sub(x, y) => Term::Sub(b(x), b(y)),
+        Term::Mul(x, y) => Term::Mul(b(x), b(y)),
+        Term::Ite(c, x, y) => Term::Ite(b(c), b(x), b(y)),
+        Term::Not(x) => Term::Not(b(x)),
+        Term::And(ts) => Term::And(ts.iter().map(s).collect()),
+        Term::Or(ts) => Term::Or(ts.iter().map(s).collect()),
+        Term::Implies(x, y) => Term::Implies(b(x), b(y)),
+        Term::Eq(x, y) => Term::Eq(b(x), b(y)),
+        Term::Le(x, y) => Term::Le(b(x), b(y)),
+        Term::Lt(x, y) => Term::Lt(b(x), b(y)),
+        Term::CallAllocations(r) => Term::CallAllocations(rv(r)),
+        Term::CallDeallocations(r) => Term::CallDeallocations(rv(r)),
+        Term::CallAllocates(r) => Term::CallAllocates(rv(r)),
+        Term::CallDeallocates(r) => Term::CallDeallocates(rv(r)),
+        Term::App {
+            fun,
+            args,
+            typ_args,
+            bound,
+        } => Term::App {
+            fun: fun.clone(),
+            args: args.iter().map(s).collect(),
+            typ_args: typ_args.clone(),
+            bound: bound.clone(),
+        },
     }
 }

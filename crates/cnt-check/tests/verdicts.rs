@@ -239,6 +239,139 @@ fn an_opaque_condition_in_a_loop_is_not_split() {
     );
 }
 
+fn charge(amount: Value) -> Value {
+    json!({ "charge": { "label": "alloc", "amount": amount, "origin": "test" } })
+}
+
+fn with_specs(mut ex: Value, specs: Value) -> Exchange {
+    ex["spec_functions"] = specs;
+    read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+}
+
+fn raw_export(functions: Vec<Value>) -> Value {
+    serde_json::to_value(export(functions)).unwrap()
+}
+
+#[test]
+fn a_bounded_spec_value_is_used() {
+    // charge d(x), where the export says 1 <= d(x) <= 1: within 1
+    let d = json!({ "app": { "fun": "d", "args": [var("x")], "bound": { "lo": "1", "hi": "1" } } });
+    let ex = export(vec![fun("f", &["x"], int(1), Some(charge(d.clone())))]);
+    assert_eq!(alloc_verdict(&check(&ex), "f"), Verdict::Proved);
+    // without the bound it is not known
+    let d = json!({ "app": { "fun": "d", "args": [var("x")] } });
+    let ex = export(vec![fun("f", &["x"], int(1), Some(charge(d)))]);
+    assert!(matches!(
+        alloc_verdict(&check(&ex), "f"),
+        Verdict::Unknown { .. }
+    ));
+}
+
+#[test]
+fn spec_definitions_are_unfolded() {
+    // charge two_plus(x) where two_plus(y) = y + 2, within x + 2
+    let app = json!({ "app": { "fun": "two_plus", "args": [var("x")] } });
+    let ex = raw_export(vec![fun(
+        "f",
+        &["x"],
+        json!({ "add": [var("x"), int(2)] }),
+        Some(charge(app)),
+    )]);
+    let specs =
+        json!([{ "id": "two_plus", "params": ["y"], "body": { "add": [var("y"), int(2)] } }]);
+    assert_eq!(
+        alloc_verdict(&check(&with_specs(ex, specs)), "f"),
+        Verdict::Proved
+    );
+}
+
+#[test]
+fn requires_bound_parameters() {
+    // requires n <= 3; alloc_n(n) within 3
+    let mut f = fun("f", &["n"], int(3), Some(call("alloc_n", vec![var("n")])));
+    f["requires"] = json!([{ "le": [var("n"), int(3)] }]);
+    assert_eq!(
+        alloc_verdict(&check(&export(vec![f])), "f"),
+        Verdict::Proved
+    );
+    // a condition that the requires states is true: requires x > 5; `if x > 5 { one } else
+    // { two }` is within 1
+    let c = gt(var("x"), int(5));
+    let mut g = fun(
+        "g",
+        &["x"],
+        int(1),
+        Some(
+            json!({ "if": { "cond": c.clone(), "then": call("alloc_one", vec![]),
+                              "else": seq(vec![call("alloc_one", vec![]), call("alloc_one", vec![])]) } }),
+        ),
+    );
+    g["requires"] = json!([c]);
+    assert_eq!(
+        alloc_verdict(&check(&export(vec![g])), "g"),
+        Verdict::Proved
+    );
+}
+
+fn for_loop(n: Value, body: Value) -> Value {
+    // the shape the fork exports: next(), then a match whose None arm breaks, then the body
+    let iters_hi = ite(
+        json!({ "le": [int(0), n.clone()] }),
+        json!({ "sub": [n, int(0)] }),
+        int(0),
+    );
+    json!({ "loop": {
+        "label": "#0", "source": "for", "decreases": true,
+        "iters": { "lo": int(0), "hi": iters_hi },
+        "inv_mentions_counter": true,
+        "body": seq(vec![
+            json!({ "match": { "arms": [
+                { "guard": { "bool": true }, "body": { "seq": [] } },
+                { "guard": { "bool": true }, "body": { "break": "#0" } }
+            ] } }),
+            body,
+        ])
+    } })
+}
+
+#[test]
+fn a_for_loop_costs_its_iterations_times_its_body() {
+    let ex = export(vec![
+        fun(
+            "f",
+            &["n"],
+            var("n"),
+            Some(for_loop(var("n"), call("alloc_one", vec![]))),
+        ),
+        // two per iteration is not within n
+        fun(
+            "g",
+            &["n"],
+            var("n"),
+            Some(for_loop(
+                var("n"),
+                seq(vec![call("alloc_one", vec![]), call("alloc_one", vec![])]),
+            )),
+        ),
+        fun(
+            "h",
+            &["n"],
+            json!({ "mul": [int(2), var("n")] }),
+            Some(for_loop(
+                var("n"),
+                seq(vec![call("alloc_one", vec![]), call("alloc_one", vec![])]),
+            )),
+        ),
+    ]);
+    let r = check(&ex);
+    assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+    assert!(
+        matches!(alloc_verdict(&r, "g"), Verdict::Unknown { .. }),
+        "{r:?}"
+    );
+    assert_eq!(alloc_verdict(&r, "h"), Verdict::Proved, "{r:?}");
+}
+
 /// Criterion 3 of the plan: on the exports of the fork's alloc-check tests that Verus verified,
 /// no verdict is `refuted`
 #[test]

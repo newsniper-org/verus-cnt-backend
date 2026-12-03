@@ -25,6 +25,24 @@ pub struct Exchange {
     pub external_functions: Vec<FunctionRec>,
     pub closures: Vec<ClosureRec>,
     pub drop_types: Vec<DropType>,
+    /// The definitions of the spec functions that terms apply (format 1.1)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub spec_functions: Vec<SpecFunRec>,
+}
+
+/// A spec function's definition: `fun(params) = body`
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SpecFunRec {
+    pub id: String,
+    pub params: Vec<String>,
+    pub body: Term,
+}
+
+/// Integer bounds on a value (integers as strings); None: no bound on that side
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct ValueBound {
+    pub lo: Option<String>,
+    pub hi: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -63,6 +81,9 @@ pub struct FunctionRec {
     /// bound holds on every terminating run that returns normally
     pub terminates: bool,
     pub unwind: Unwind,
+    /// The `requires` clauses, over the parameters' entry values (format 1.1)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub requires: Vec<Term>,
     pub site: Site,
     /// None: no body to look into (trait method without a default, external, the allocator
     /// runtime's code, `encapsulates`)
@@ -294,6 +315,13 @@ pub enum Term {
     App {
         fun: String,
         args: Vec<Term>,
+        /// The type arguments, printed (format 1.1)
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        typ_args: Vec<String>,
+        /// An interval that the value lies in, from vstd's axioms on the arguments' types
+        /// (format 1.1)
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        bound: Option<ValueBound>,
     },
     Opaque {
         id: u64,

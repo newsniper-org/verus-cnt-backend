@@ -16,7 +16,7 @@
 pub mod lin;
 
 use cnt_exchange::{Arg, Body, Callee, Exchange, FunctionRec, Interval, RowVar, Term};
-use lin::{Lin, Lower, Upper, term_bounds_with};
+use lin::{Atom, Ctx, Lin, Lower, Upper, subst, term_bounds_with};
 use serde::Serialize;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -88,58 +88,12 @@ struct Checker<'a> {
     undecided: RefCell<BTreeMap<String, Term>>,
     /// How many loops the current body node is in
     loop_depth: usize,
-}
-
-fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
-    let s = |t: &Term| subst(t, map);
-    let b = |t: &Term| Box::new(subst(t, map));
-    let rv = |r: &RowVar| RowVar {
-        param: r.param.clone(),
-        args: r.args.iter().map(s).collect(),
-    };
-    match t {
-        Term::Int(_) | Term::Bool(_) => t.clone(),
-        // an opaque term of the callee stands for a value of its free variables: record what
-        // they are bound to, so that opaque terms of two calls with other arguments stay apart
-        Term::Opaque {
-            id,
-            free_vars,
-            site,
-        } => Term::Opaque {
-            id: *id,
-            free_vars: free_vars
-                .iter()
-                .map(|x| match map.get(x.as_str()) {
-                    Some(v) => format!(
-                        "{x}:={}",
-                        serde_json::to_string(v).expect("terms serialize")
-                    ),
-                    None => x.clone(),
-                })
-                .collect(),
-            site: site.clone(),
-        },
-        Term::Var(x) => map.get(x.as_str()).cloned().unwrap_or_else(|| t.clone()),
-        Term::Add(ts) => Term::Add(ts.iter().map(s).collect()),
-        Term::Sub(x, y) => Term::Sub(b(x), b(y)),
-        Term::Mul(x, y) => Term::Mul(b(x), b(y)),
-        Term::Ite(c, x, y) => Term::Ite(b(c), b(x), b(y)),
-        Term::Not(x) => Term::Not(b(x)),
-        Term::And(ts) => Term::And(ts.iter().map(s).collect()),
-        Term::Or(ts) => Term::Or(ts.iter().map(s).collect()),
-        Term::Implies(x, y) => Term::Implies(b(x), b(y)),
-        Term::Eq(x, y) => Term::Eq(b(x), b(y)),
-        Term::Le(x, y) => Term::Le(b(x), b(y)),
-        Term::Lt(x, y) => Term::Lt(b(x), b(y)),
-        Term::CallAllocations(r) => Term::CallAllocations(rv(r)),
-        Term::CallDeallocations(r) => Term::CallDeallocations(rv(r)),
-        Term::CallAllocates(r) => Term::CallAllocates(rv(r)),
-        Term::CallDeallocates(r) => Term::CallDeallocates(rv(r)),
-        Term::App { fun, args } => Term::App {
-            fun: fun.clone(),
-            args: args.iter().map(s).collect(),
-        },
-    }
+    /// The definitions of spec functions
+    specs: HashMap<&'a str, (&'a [String], &'a Term)>,
+    /// The conditions that the current function's `requires` state (conjuncts, and negated ones)
+    given: HashMap<String, bool>,
+    /// Bounds on parameters that the current function's `requires` state (`x <= c`, ..)
+    var_bounds: HashMap<String, (Option<i128>, Option<i128>)>,
 }
 
 fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Interval> {
@@ -199,6 +153,9 @@ impl<'a> Checker<'a> {
             return Some(v);
         }
         let key = serde_json::to_string(c).expect("terms serialize");
+        if let Some(v) = self.given.get(&key) {
+            return Some(*v);
+        }
         if self.loop_depth > 0 && key.contains("\"opaque\"") {
             return None;
         }
@@ -215,7 +172,87 @@ impl<'a> Checker<'a> {
     }
 
     fn term_bounds(&self, t: &Term) -> Option<(Lower, Upper)> {
-        term_bounds_with(t, &|c| self.cond_value(c))
+        let spec = |f: &str| self.specs.get(f).copied();
+        term_bounds_with(
+            t,
+            &Ctx {
+                cond: &|c| self.cond_value(c),
+                spec: &spec,
+            },
+            0,
+        )
+    }
+
+    /// What the atoms are known to lie in: their own bounds, and the `requires` bounds on
+    /// parameters
+    fn atom_bounds(&self, a: &Atom) -> (Option<i128>, Option<i128>) {
+        match a {
+            Atom::Var(x) => self.var_bounds.get(x).copied().unwrap_or((None, None)),
+            _ => lin::intrinsic_bounds(a),
+        }
+    }
+
+    fn nonneg(&self, l: &Lin) -> bool {
+        l.surely_nonneg(&|a| self.atom_bounds(a))
+    }
+
+    /// Take the `requires` of `f` as given: its conjuncts (and negated ones) as decided
+    /// conditions, and `x <= c`, `c <= x`, `x < c`, `c < x`, `x == c` as bounds on `x`
+    fn assume_requires(&mut self, f: &FunctionRec) {
+        self.given.clear();
+        self.var_bounds.clear();
+        let mut conj: Vec<&Term> = f.requires.iter().collect();
+        while let Some(t) = conj.pop() {
+            match t {
+                Term::And(ts) => conj.extend(ts.iter()),
+                Term::Not(x) => {
+                    self.given
+                        .insert(serde_json::to_string(x).expect("terms serialize"), false);
+                }
+                _ => {
+                    self.given
+                        .insert(serde_json::to_string(t).expect("terms serialize"), true);
+                    let int = |t: &Term| lin::const_int(t);
+                    let var = |t: &Term| match t {
+                        Term::Var(x) => Some(x.clone()),
+                        _ => None,
+                    };
+                    // (x, lo, hi)
+                    let b: Option<(String, Option<i128>, Option<i128>)> = match t {
+                        Term::Le(a, b) => match (var(a), int(b), int(a), var(b)) {
+                            (Some(x), Some(c), _, _) => Some((x, None, Some(c))),
+                            (_, _, Some(c), Some(x)) => Some((x, Some(c), None)),
+                            _ => None,
+                        },
+                        Term::Lt(a, b) => match (var(a), int(b), int(a), var(b)) {
+                            (Some(x), Some(c), _, _) => {
+                                c.checked_sub(1).map(|c| (x, None, Some(c)))
+                            }
+                            (_, _, Some(c), Some(x)) => {
+                                c.checked_add(1).map(|c| (x, Some(c), None))
+                            }
+                            _ => None,
+                        },
+                        Term::Eq(a, b) => match (var(a), int(b), int(a), var(b)) {
+                            (Some(x), Some(c), _, _) | (_, _, Some(c), Some(x)) => {
+                                Some((x, Some(c), Some(c)))
+                            }
+                            _ => None,
+                        },
+                        _ => None,
+                    };
+                    if let Some((x, lo, hi)) = b {
+                        let e = self.var_bounds.entry(x).or_insert((None, None));
+                        if let Some(lo) = lo {
+                            e.0 = Some(e.0.map_or(lo, |v| v.max(lo)));
+                        }
+                        if let Some(hi) = hi {
+                            e.1 = Some(e.1.map_or(hi, |v| v.min(hi)));
+                        }
+                    }
+                }
+            }
+        }
     }
 
     fn bounds(&mut self, t: &Term, what: &str) -> Option<(Lower, Upper)> {
@@ -348,8 +385,30 @@ impl<'a> Checker<'a> {
                 self.loop_depth -= 1;
                 // without a bound on the iterations, a loop that costs something has no upper
                 // bound; it may run zero times
+                let iters = l
+                    .iters
+                    .as_ref()
+                    .and_then(|i| i.hi.as_ref())
+                    .and_then(|h| self.term_bounds(h));
                 let hi = if x.hi.is_zero() {
                     Upper::zero()
+                } else if let (Some((_, Upper::Max(n))), Upper::Max(per)) = (&iters, &x.hi) {
+                    // at most `n` complete iterations, then a part of one up to where it leaves
+                    // the loop (a `break`, or a `return`)
+                    self.loop_depth += 1;
+                    let last = self.until_exit(&l.body, label);
+                    self.loop_depth -= 1;
+                    match (times(n, per), last) {
+                        (Some(all), Some(last)) => all.add(&last),
+                        (Some(all), None) => all,
+                        (None, _) => {
+                            self.give_up(format!(
+                                "loop `{}`: its iterations times its cost is not linear",
+                                l.label
+                            ));
+                            Upper::Inf
+                        }
+                    }
                 } else {
                     self.give_up(format!(
                         "loop `{}` costs something and has no iteration bound",
@@ -444,6 +503,59 @@ impl<'a> Checker<'a> {
     }
 
     /// The verdict for one label, in the current case (`self.env`)
+    /// The most that running `b` can cost until it leaves the loop around it (a `break` or a
+    /// `return`); None if it cannot leave it
+    fn until_exit(&mut self, b: &Body, label: &str) -> Option<Upper> {
+        match b {
+            Body::Break(_) | Body::Return => Some(Upper::zero()),
+            Body::Seq(bs) => {
+                let mut before = Upper::zero();
+                let mut best: Option<Upper> = None;
+                for b in bs {
+                    if let Some(x) = self.until_exit(b, label) {
+                        let here = before.add(&x);
+                        best = Some(match best {
+                            Some(u) => u.join(&here),
+                            None => here,
+                        });
+                    }
+                    before = before.add(&self.body(b, label).hi);
+                }
+                best
+            }
+            Body::If { then, els, .. } => {
+                let t = self.until_exit(then, label);
+                let e = els.as_ref().and_then(|e| self.until_exit(e, label));
+                match (t, e) {
+                    (Some(a), Some(b)) => Some(a.join(&b)),
+                    (a, b) => a.or(b),
+                }
+            }
+            Body::Match { arms } => {
+                let mut r: Option<Upper> = None;
+                for a in arms {
+                    if let Some(x) = self.until_exit(&a.body, label) {
+                        r = Some(match r {
+                            Some(u) => u.join(&x),
+                            None => x,
+                        });
+                    }
+                }
+                r
+            }
+            // a loop inside that leaves both loops: all of it (an over-approximation)
+            Body::Loop(inner) => {
+                let s = serde_json::to_string(&inner.body).expect("bodies serialize");
+                if s.contains("\"return\"") || s.contains("\"break\"") {
+                    Some(self.body(b, label).hi)
+                } else {
+                    None
+                }
+            }
+            Body::Call(_) | Body::Charge { .. } | Body::Closure(_) | Body::Continue(_) => None,
+        }
+    }
+
     fn check_case(&mut self, f: &FunctionRec, body: &Body, label: &str) -> (Verdict, String) {
         self.reasons.clear();
         let cost = self.body(body, label);
@@ -465,15 +577,20 @@ impl<'a> Checker<'a> {
                 let Upper::Max(us) = &cost.hi else {
                     unreachable!()
                 };
+                // (a declared bound below 0 is 0: a count is never negative, and Verus clamps
+                // the bound; so an alternative that is at most 0 is within it)
                 let ok = us.iter().all(|u| {
-                    dl.0.iter()
-                        .all(|d| d.sub(u).is_some_and(|x| x.surely_nonneg()))
+                    u.scale(-1).is_some_and(|x| self.nonneg(&x))
+                        || dl
+                            .0
+                            .iter()
+                            .all(|d| d.sub(u).is_some_and(|x| self.nonneg(&x)))
                 });
                 if !ok {
                     // refuted when the body's every path costs more than the bound
                     if let (Some(lo), Upper::Max(du)) = (min_const(&cost.lo), du)
                         && let Some(d) = max_const(du)
-                        && lo > d
+                        && lo > d.max(0)
                     {
                         let reason = format!(
                             "{label}: every path that returns normally costs at least {lo}, more than the declared upper bound {d}"
@@ -495,10 +612,10 @@ impl<'a> Checker<'a> {
             Some((_, Upper::Inf)) => false,
             Some((_, Upper::Max(ds))) => {
                 // (a count is never negative, so a declared lower bound that is at most 0 holds)
-                let at_most_zero = |d: &Lin| d.scale(-1).is_some_and(|x| x.surely_nonneg());
+                let at_most_zero = |d: &Lin| d.scale(-1).is_some_and(|x| self.nonneg(&x));
                 let ok = cost.lo.0.iter().all(|l| {
                     ds.iter()
-                        .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| x.surely_nonneg()))
+                        .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| self.nonneg(&x)))
                 });
                 if !ok {
                     if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(ds))
@@ -534,6 +651,7 @@ impl<'a> Checker<'a> {
     }
 
     fn check_label(&mut self, f: &FunctionRec, body: &Body, label: &str) -> Verdict {
+        self.assume_requires(f);
         self.env.clear();
         self.undecided.borrow_mut().clear();
         let (verdict, summary) = self.check_case(f, body, label);
@@ -576,6 +694,29 @@ impl<'a> Checker<'a> {
     }
 }
 
+/// `max(n) * max(per)` as a max of linear expressions, when in each product one side is a
+/// constant that is not negative (the per-iteration cost is then not negative either, as each
+/// alternative of it is an upper bound on a count)
+fn times(n: &[Lin], per: &[Lin]) -> Option<Upper> {
+    let mut out = Vec::new();
+    for a in n {
+        for b in per {
+            let p = match (a.as_constant(), b.as_constant()) {
+                (Some(k), _) if k >= 0 => b.scale(k)?,
+                // (fewer than no iterations is none)
+                (Some(_), _) => Lin::constant(0),
+                (_, Some(k)) if k >= 0 => a.scale(k)?,
+                _ => return None,
+            };
+            out.push(p);
+        }
+    }
+    if out.len() > lin::MAX_ALTERNATIVES {
+        return None;
+    }
+    Some(Upper::Max(out))
+}
+
 fn min_const(l: &Lower) -> Option<i128> {
     l.0.iter()
         .map(|x| x.as_constant())
@@ -612,6 +753,13 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
         env: HashMap::new(),
         undecided: RefCell::new(BTreeMap::new()),
         loop_depth: 0,
+        specs: ex
+            .spec_functions
+            .iter()
+            .map(|s| (s.id.as_str(), (s.params.as_slice(), &s.body)))
+            .collect(),
+        given: HashMap::new(),
+        var_bounds: HashMap::new(),
     };
     let mut out = Vec::new();
     for f in ex.functions.iter() {
