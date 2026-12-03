@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -288,6 +288,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u64"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
             "line": 54,
@@ -468,7 +471,14 @@
                   {
                     "var": "d"
                   }
-                ]
+                ],
+                "typ_args": [
+                  "Box<u64, alloc::alloc::Global>"
+                ],
+                "bound": {
+                  "lo": "1",
+                  "hi": "1"
+                }
               }
             }
           },
@@ -494,7 +504,14 @@
                   {
                     "var": "d"
                   }
-                ]
+                ],
+                "typ_args": [
+                  "Box<u64, alloc::alloc::Global>"
+                ],
+                "bound": {
+                  "lo": "1",
+                  "hi": "1"
+                }
               }
             }
           ]
@@ -529,6 +546,9 @@
                 "var": "d"
               }
             }
+          ],
+          "typ_args": [
+            "Box<u64, alloc::alloc::Global>"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
@@ -606,6 +626,21 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::option::is_none",
+            "args": [
+              {
+                "var": "o"
+              }
+            ],
+            "typ_args": [
+              "Box<u64, alloc::alloc::Global>"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
         "line": 40,
@@ -627,6 +662,9 @@
                     "int": "3"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
@@ -663,6 +701,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
@@ -767,6 +808,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u64"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
             "line": 32,
@@ -802,6 +846,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -971,6 +1018,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1077,6 +1127,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1100,6 +1153,9 @@
                       {
                         "var": "option"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1110,6 +1166,9 @@
                       {
                         "var": "default"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1143,6 +1202,9 @@
                       {
                         "var": "option"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1153,6 +1215,9 @@
                       {
                         "var": "default"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1253,6 +1318,48 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "not": {
+            "eq": [
+              {
+                "var": "order"
+              },
+              {
+                "opaque": {
+                  "id": 8,
+                  "free_vars": [],
+                  "site": {
+                    "file": "vstd/std_specs/atomic.rs",
+                    "line": 68,
+                    "col": 26
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "not": {
+            "eq": [
+              {
+                "var": "order"
+              },
+              {
+                "opaque": {
+                  "id": 9,
+                  "free_vars": [],
+                  "site": {
+                    "file": "vstd/std_specs/atomic.rs",
+                    "line": 69,
+                    "col": 26
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/atomic.rs",
         "line": 66,
@@ -1345,6 +1452,48 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "not": {
+            "eq": [
+              {
+                "var": "order"
+              },
+              {
+                "opaque": {
+                  "id": 10,
+                  "free_vars": [],
+                  "site": {
+                    "file": "vstd/std_specs/atomic.rs",
+                    "line": 74,
+                    "col": 26
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "not": {
+            "eq": [
+              {
+                "var": "order"
+              },
+              {
+                "opaque": {
+                  "id": 11,
+                  "free_vars": [],
+                  "site": {
+                    "file": "vstd/std_specs/atomic.rs",
+                    "line": 75,
+                    "col": 26
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/atomic.rs",
         "line": 72,
@@ -1354,5 +1503,45 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::option::is_none",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 12,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 136,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 13,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 119,
+            "col": 5
+          }
+        }
+      }
+    }
+  ]
 }

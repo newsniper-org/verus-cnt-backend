@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -56,6 +56,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -306,6 +309,9 @@
                 "var": "b"
               }
             }
+          ],
+          "typ_args": [
+            "Box<dyn test_crate::Tr, alloc::alloc::Global>"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped/test.rs",
@@ -564,6 +570,10 @@
               }
             }
           ],
+          "typ_args": [
+            "Box<dyn test_crate::Tr, alloc::alloc::Global>",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped/test.rs",
             "line": 70,
@@ -599,6 +609,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -644,9 +658,15 @@
                                         }
                                       }
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::Vec<T, A>"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         }
@@ -655,7 +675,10 @@
                     {
                       "app": {
                         "fun": "vstd::alloc_check::drop_may_deallocate",
-                        "args": []
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ]
                       }
                     }
                   ]
@@ -681,9 +704,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -731,9 +760,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -742,7 +777,10 @@
             {
               "app": {
                 "fun": "vstd::alloc_check::drop_may_deallocate",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
               }
             }
           ]
@@ -785,6 +823,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -806,6 +847,9 @@
                   {
                     "var": "t"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -832,6 +876,9 @@
                   {
                     "var": "t"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }

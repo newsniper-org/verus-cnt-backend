@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -125,6 +125,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
                 "line": 34,
@@ -161,6 +164,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "std::alloc::System"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
                 "line": 35,
@@ -194,6 +200,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ptr::non_null::NonNull<[u8]>",
+                "core::alloc::AllocError"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
                 "line": 36,
@@ -226,6 +236,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::ptr::non_null::NonNull<[u8]>",
+                "core::alloc::AllocError"
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
@@ -331,6 +345,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
                 "line": 41,
@@ -367,6 +384,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "std::alloc::System"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
                 "line": 42,
@@ -400,6 +420,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ptr::non_null::NonNull<[u8]>",
+                "core::alloc::AllocError"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
                 "line": 43,
@@ -432,6 +456,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::ptr::non_null::NonNull<[u8]>",
+                "core::alloc::AllocError"
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-global_and_system_allocator/test.rs",
@@ -563,6 +591,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -647,6 +678,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -722,6 +756,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "E"
       ],
       "row": {
         "closed": {

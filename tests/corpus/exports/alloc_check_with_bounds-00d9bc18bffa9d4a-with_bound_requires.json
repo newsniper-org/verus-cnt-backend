@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -65,6 +65,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -96,6 +99,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "int": "10"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_requires/test.rs",
         "line": 32,
@@ -253,6 +268,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::S"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_requires/test.rs",
             "line": 53,
@@ -287,6 +305,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -320,6 +341,36 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 1,
+            "free_vars": [
+              "i",
+              "verus_bound_self"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_requires/test.rs",
+              "line": 36,
+              "col": 29
+            }
+          }
+        },
+        {
+          "opaque": {
+            "id": 2,
+            "free_vars": [
+              "i",
+              "verus_bound_self"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_requires/test.rs",
+              "line": 36,
+              "col": 29
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_requires/test.rs",
         "line": 36,
@@ -344,6 +395,9 @@
                 "int": "15"
               }
             }
+          ],
+          "typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_requires/test.rs",

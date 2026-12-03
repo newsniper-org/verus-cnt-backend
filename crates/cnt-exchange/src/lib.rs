@@ -38,6 +38,15 @@ pub struct SpecFunRec {
     pub body: Term,
 }
 
+/// A bound on the applications of the spec function `fun` at the type arguments `typ_args`,
+/// whatever their arguments (format 1.1)
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AppBound {
+    pub fun: String,
+    pub typ_args: Vec<String>,
+    pub bound: ValueBound,
+}
+
 /// Integer bounds on a value (integers as strings); None: no bound on that side
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct ValueBound {
@@ -75,6 +84,9 @@ pub struct FunctionRec {
     pub mode: String,
     pub attrs: Attrs,
     pub params: Vec<ParamRec>,
+    /// The type parameters' names (format 1.1): a call's `typ_args` are given for them
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub typ_params: Vec<String>,
     pub row: Row,
     pub may: May,
     /// The function is checked to terminate (no `exec_allows_no_decreases_clause`), so a lower
@@ -234,6 +246,17 @@ pub struct LoopRec {
 pub struct CallRec {
     pub callee: Callee,
     pub args: Vec<Arg>,
+    /// The type arguments of the callee's type parameters, printed (format 1.1)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub typ_args: Vec<String>,
+    /// For a trait method call that resolves to an impl: the type arguments of the impl's
+    /// function (format 1.1)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub resolved_typ_args: Vec<String>,
+    /// Bounds of spec applications in the callee's bounds and `requires` whose type arguments
+    /// mention its type parameters, at this call's type arguments (format 1.1)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub app_bounds: Vec<AppBound>,
     pub site: Site,
     /// The callee is the allocator runtime's code or `encapsulates` an allocator: each call is
     /// a source of the counted events

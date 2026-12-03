@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -113,6 +113,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -132,6 +135,9 @@
                   {
                     "var": "x"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -158,6 +164,9 @@
                   {
                     "var": "x"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -188,6 +197,9 @@
                 "var": "x"
               }
             }
+          ],
+          "typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_mem_drop_bounds/test.rs",
@@ -285,6 +297,9 @@
               }
             }
           ],
+          "typ_args": [
+            "Box<u64, alloc::alloc::Global>"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_mem_drop_bounds/test.rs",
             "line": 32,
@@ -380,6 +395,9 @@
                 "var": "b"
               }
             }
+          ],
+          "typ_args": [
+            "Box<Box<u64, alloc::alloc::Global>, alloc::alloc::Global>"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_mem_drop_bounds/test.rs",
@@ -477,6 +495,9 @@
               }
             }
           ],
+          "typ_args": [
+            "Box<Box<u64, alloc::alloc::Global>, alloc::alloc::Global>"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_mem_drop_bounds/test.rs",
             "line": 33,
@@ -513,6 +534,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -534,6 +558,9 @@
                   {
                     "var": "t"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -560,6 +587,9 @@
                   {
                     "var": "t"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }

@@ -16,7 +16,7 @@
 pub mod lin;
 
 use cnt_exchange::{Arg, Body, Callee, Exchange, FunctionRec, Interval, RowVar, Term};
-use lin::{Atom, Ctx, Lin, Lower, Upper, subst, term_bounds_with};
+use lin::{Atom, Ctx, Lin, Lower, Upper, subst, subst_typs, term_bounds_with};
 use serde::Serialize;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -92,6 +92,10 @@ struct Checker<'a> {
     specs: HashMap<&'a str, (&'a [String], &'a Term)>,
     /// The conditions that the current function's `requires` state (conjuncts, and negated ones)
     given: HashMap<String, bool>,
+    /// The bounds that the export gives applications (by [`lin::app_key`])
+    app_bounds: AppBounds,
+    /// The id of the function being checked (for its entries in `app_bounds`)
+    cur: String,
     /// Bounds on parameters that the current function's `requires` state (`x <= c`, ..)
     var_bounds: HashMap<String, (Option<i128>, Option<i128>)>,
 }
@@ -188,6 +192,24 @@ impl<'a> Checker<'a> {
     fn atom_bounds(&self, a: &Atom) -> (Option<i128>, Option<i128>) {
         match a {
             Atom::Var(x) => self.var_bounds.get(x).copied().unwrap_or((None, None)),
+            Atom::App(key) => {
+                let Some(k) = serde_json::from_str::<Term>(key)
+                    .ok()
+                    .and_then(|t| lin::app_typ_key(&t))
+                else {
+                    return (None, None);
+                };
+                let global = self
+                    .app_bounds
+                    .global
+                    .get(&k)
+                    .copied()
+                    .unwrap_or((None, None));
+                match self.app_bounds.local.get(&self.cur).and_then(|m| m.get(&k)) {
+                    Some(l) => meet(global, *l),
+                    None => global,
+                }
+            }
             _ => lin::intrinsic_bounds(a),
         }
     }
@@ -264,7 +286,24 @@ impl<'a> Checker<'a> {
     }
 
     /// The cost of a call of `callee` (a function with a record) with `args`
-    fn call_fun(&mut self, callee: &FunctionRec, args: &[Arg], label: &str) -> Cost {
+    /// `typ_args`: the call's type arguments for the callee's type parameters
+    fn call_fun(
+        &mut self,
+        callee: &FunctionRec,
+        args: &[Arg],
+        typ_args: &[String],
+        label: &str,
+    ) -> Cost {
+        let tmap: HashMap<String, String> = if callee.typ_params.len() == typ_args.len() {
+            callee
+                .typ_params
+                .iter()
+                .cloned()
+                .zip(typ_args.iter().cloned())
+                .collect()
+        } else {
+            HashMap::new()
+        };
         let Some((lo, hi)) = row_terms(&callee.row, label) else {
             return Cost::zero();
         };
@@ -305,13 +344,13 @@ impl<'a> Checker<'a> {
             }
             go(t, &map)
         };
-        let lo = rename(&lo);
+        let lo = subst_typs(&rename(&lo), &tmap);
         let what = format!("the bound of `{}`", callee.id);
         let lo = match self.bounds(&lo, &what) {
             Some((l, _)) => l,
             None => Lower::zero(),
         };
-        let hi = match hi.map(|h| rename(&h)) {
+        let hi = match hi.map(|h| subst_typs(&rename(&h), &tmap)) {
             None => {
                 self.give_up(format!("`{}` has no upper bound", callee.id));
                 Upper::Inf
@@ -432,12 +471,12 @@ impl<'a> Checker<'a> {
                         row_terms(&f.row, label).is_some_and(|(_, hi)| hi.is_some())
                     };
                     let rec = match (imp, decl) {
-                        (Some(i), Some(d)) if !has_hi(i) && has_hi(d) => Some(d),
-                        (Some(i), _) => Some(i),
-                        (None, d) => d,
+                        (Some(i), Some(d)) if !has_hi(i) && has_hi(d) => Some((d, &c.typ_args)),
+                        (Some(i), _) => Some((i, &c.resolved_typ_args)),
+                        (None, d) => d.map(|d| (d, &c.typ_args)),
                     };
                     match rec {
-                        Some(rec) => self.call_fun(rec, &c.args, label),
+                        Some((rec, typs)) => self.call_fun(rec, &c.args, typs, label),
                         None => {
                             self.give_up(format!("no record of `{id}`"));
                             Cost::exact(Lower::zero(), Upper::Inf)
@@ -651,6 +690,7 @@ impl<'a> Checker<'a> {
     }
 
     fn check_label(&mut self, f: &FunctionRec, body: &Body, label: &str) -> Verdict {
+        self.cur = f.id.clone();
         self.assume_requires(f);
         self.env.clear();
         self.undecided.borrow_mut().clear();
@@ -741,6 +781,102 @@ fn max_const(v: &[Lin]) -> Option<i128> {
         .max()
 }
 
+type Bounds = (Option<i128>, Option<i128>);
+
+/// Both bounds (each is sound)
+fn meet(a: Bounds, b: Bounds) -> Bounds {
+    let lo = match (a.0, b.0) {
+        (Some(x), Some(y)) => Some(x.max(y)),
+        (x, y) => x.or(y),
+    };
+    let hi = match (a.1, b.1) {
+        (Some(x), Some(y)) => Some(x.min(y)),
+        (x, y) => x.or(y),
+    };
+    (lo, hi)
+}
+
+/// The bounds that the export gives applications, by [`lin::app_typ_key`]: the bound of an
+/// application depends on its argument's type, which its function and type arguments name.
+/// Type arguments that mention a function's type parameters name different types in different
+/// functions (and the bounds there come from that function's trait bounds), so those are kept
+/// per function; the others hold everywhere.
+struct AppBounds {
+    global: HashMap<String, Bounds>,
+    local: HashMap<String, HashMap<String, Bounds>>,
+}
+
+fn app_bounds(ex: &Exchange) -> AppBounds {
+    fn walk(v: &serde_json::Value, out: &mut Vec<(String, Vec<String>, Bounds)>) {
+        match v {
+            serde_json::Value::Object(m) => {
+                if m.len() == 1
+                    && m.contains_key("app")
+                    && let Ok(t) = serde_json::from_value::<Term>(v.clone())
+                    && let Some(b) = lin::app_bound(&t)
+                    && let Term::App { fun, typ_args, .. } = &t
+                {
+                    out.push((fun.clone(), typ_args.clone(), b));
+                }
+                if let Some(serde_json::Value::Array(bs)) = m.get("app_bounds") {
+                    for b in bs {
+                        if let Ok(ab) = serde_json::from_value::<cnt_exchange::AppBound>(b.clone())
+                        {
+                            let num = |x: &Option<String>| x.as_ref().and_then(|v| v.parse().ok());
+                            let bound = (num(&ab.bound.lo), num(&ab.bound.hi));
+                            out.push((ab.fun, ab.typ_args, bound));
+                        }
+                    }
+                }
+                m.values().for_each(|x| walk(x, out));
+            }
+            serde_json::Value::Array(a) => a.iter().for_each(|x| walk(x, out)),
+            _ => {}
+        }
+    }
+    let mut table = AppBounds {
+        global: HashMap::new(),
+        local: HashMap::new(),
+    };
+    let typ_params: HashMap<&str, &Vec<String>> = ex
+        .functions
+        .iter()
+        .chain(ex.external_functions.iter())
+        .map(|f| (f.id.as_str(), &f.typ_params))
+        .collect();
+    let mut add = |scope: &str, v: serde_json::Value| {
+        let mut found = Vec::new();
+        walk(&v, &mut found);
+        let params = typ_params.get(scope);
+        for (fun, typ_args, b) in found {
+            let local = params.is_some_and(|ps| {
+                typ_args
+                    .iter()
+                    .any(|t| lin::typ_idents(t).any(|i| ps.iter().any(|p| p == i)))
+            });
+            let key = serde_json::to_string(&(&fun, &typ_args)).expect("strings serialize");
+            let map = if local {
+                table.local.entry(scope.to_string()).or_default()
+            } else {
+                &mut table.global
+            };
+            let e = map.entry(key).or_insert((None, None));
+            *e = meet(*e, b);
+        }
+    };
+    for f in ex.functions.iter().chain(ex.external_functions.iter()) {
+        add(&f.id, serde_json::to_value(f).expect("exports serialize"));
+    }
+    for c in ex.closures.iter() {
+        let scope = c.id.split('@').next().unwrap_or("");
+        add(scope, serde_json::to_value(c).expect("exports serialize"));
+    }
+    for s in ex.spec_functions.iter() {
+        add("", serde_json::to_value(s).expect("exports serialize"));
+    }
+    table
+}
+
 /// Check every function of the export that has a body
 pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
     let mut funs: HashMap<&str, &FunctionRec> = HashMap::new();
@@ -760,6 +896,8 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
             .collect(),
         given: HashMap::new(),
         var_bounds: HashMap::new(),
+        app_bounds: app_bounds(ex),
+        cur: String::new(),
     };
     let mut out = Vec::new();
     for f in ex.functions.iter() {

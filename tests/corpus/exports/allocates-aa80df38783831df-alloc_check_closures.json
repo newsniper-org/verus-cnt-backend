@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -528,6 +528,11 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "AnonymousClosure(FnOnce)(u8) -> u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 61,
@@ -869,6 +874,11 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "AnonymousClosure(FnOnce)(u8) -> u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 55,
@@ -915,6 +925,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -930,6 +945,9 @@
                       {
                         "var": "a"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -944,6 +962,9 @@
                             {
                               "var": "a"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -971,6 +992,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -985,6 +1009,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1003,6 +1030,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1027,6 +1057,9 @@
                       {
                         "var": "a"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1041,6 +1074,9 @@
                             {
                               "var": "a"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -1066,6 +1102,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1080,6 +1119,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1098,6 +1140,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1124,6 +1169,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1138,6 +1186,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1156,6 +1207,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1169,6 +1223,53 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "a"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "opaque": {
+                      "id": 14,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/option.rs",
+                        "line": 244,
+                        "col": 36
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "F",
+                  "(T,)",
+                  "U"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 241,
@@ -1649,5 +1750,26 @@
       }
     }
   ],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 15,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 119,
+            "col": 5
+          }
+        }
+      }
+    }
+  ]
 }

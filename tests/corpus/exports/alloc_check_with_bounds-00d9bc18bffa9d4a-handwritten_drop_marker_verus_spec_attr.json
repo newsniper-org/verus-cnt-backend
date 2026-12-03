@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -65,6 +65,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -118,6 +121,45 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::alloc_check::bound_drop_alloc_free",
+            "args": [],
+            "typ_args": [
+              "F"
+            ]
+          }
+        },
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                    "line": 49,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(&u8,)",
+              "bool"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
         "line": 52,
@@ -132,7 +174,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -237,7 +279,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "v"
                       ],
@@ -249,6 +291,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "AnonymousClosure(Fn)(&u8) -> bool"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
@@ -352,7 +397,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [
                         "v",
                         "w"
@@ -365,6 +410,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "AnonymousClosure(Fn)(&u8) -> bool"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
@@ -409,6 +457,9 @@
           "callable": true,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "F"
       ],
       "row": {
         "closed": {
@@ -500,6 +551,56 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::alloc_check::bound_drop_alloc_free",
+            "args": [],
+            "typ_args": [
+              "F"
+            ]
+          }
+        },
+        {
+          "not": {
+            "app": {
+              "fun": "vstd::alloc_check::drop_may_deallocate",
+              "args": [],
+              "typ_args": [
+                "F"
+              ]
+            }
+          }
+        },
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 4,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
+                    "line": 35,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(&u8,)",
+              "bool"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
         "line": 41,
@@ -516,7 +617,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 5,
                       "free_vars": [
                         "x"
                       ],
@@ -547,6 +648,9 @@
                     {
                       "var": "f"
                     }
+                  ],
+                  "typ_args": [
+                    "F"
                   ]
                 }
               },

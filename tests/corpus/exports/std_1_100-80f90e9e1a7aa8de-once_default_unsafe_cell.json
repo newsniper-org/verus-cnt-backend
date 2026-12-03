@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -95,6 +95,9 @@
             }
           },
           "args": [],
+          "typ_args": [
+            "std::sync::once::Once"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
             "line": 35,
@@ -187,6 +190,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u64"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
             "line": 40,
@@ -230,6 +236,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -298,6 +307,9 @@
         "external_body": false
       },
       "params": [],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {

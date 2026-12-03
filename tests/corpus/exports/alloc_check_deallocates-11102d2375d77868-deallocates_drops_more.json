@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -174,7 +174,14 @@
                                     }
                                   }
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           "origin": "implicit_drop"
@@ -208,7 +215,14 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "typ_args": [
+                        "Box<u64, alloc::alloc::Global>"
+                      ],
+                      "bound": {
+                        "lo": "1",
+                        "hi": "1"
+                      }
                     }
                   },
                   "origin": "implicit_drop"
@@ -244,6 +258,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -263,6 +280,9 @@
                   {
                     "var": "x"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -289,6 +309,9 @@
                   {
                     "var": "x"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -315,6 +338,9 @@
                 {
                   "var": "x"
                 }
+              ],
+              "typ_args": [
+                "T"
               ]
             }
           },
@@ -346,6 +372,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -404,6 +433,9 @@
                 {
                   "var": "x"
                 }
+              ],
+              "typ_args": [
+                "T"
               ]
             }
           },
@@ -489,6 +521,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u64"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_more/test.rs",
             "line": 30,
@@ -522,6 +557,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -580,6 +618,9 @@
                 {
                   "var": "x"
                 }
+              ],
+              "typ_args": [
+                "T"
               ]
             }
           },
@@ -706,7 +747,14 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -834,7 +882,14 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -940,6 +995,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::option::Option<Box<u64, alloc::alloc::Global>>"
+              ],
+              "resolved_typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_more/test.rs",
                 "line": 49,
@@ -981,6 +1042,13 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "core::option::Option<u64>",
+                            "core::option::Option<!>"
+                          ],
+                          "resolved_typ_args": [
+                            "u64"
                           ],
                           "site": {
                             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_more/test.rs",
@@ -1025,7 +1093,14 @@
                                         }
                                       }
                                     }
-                                  ]
+                                  ],
+                                  "typ_args": [
+                                    "Box<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "1",
+                                    "hi": "1"
+                                  }
                                 }
                               },
                               {
@@ -1046,7 +1121,14 @@
                                 {
                                   "var": "b"
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           "origin": "implicit_drop"
@@ -1087,7 +1169,14 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -1103,7 +1192,14 @@
                     {
                       "var": "b"
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -1138,6 +1234,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1215,6 +1314,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "R"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1252,6 +1355,10 @@
                 {
                   "var": "residual"
                 }
+              ],
+              "typ_args": [
+                "Self%",
+                "R"
               ]
             }
           }
@@ -1289,6 +1396,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1326,6 +1436,9 @@
                 {
                   "var": "self"
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ]
             }
           }
@@ -1362,6 +1475,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1413,6 +1529,9 @@
                 {
                   "var": "self"
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ]
             }
           }
@@ -1449,6 +1568,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1500,6 +1622,10 @@
                 {
                   "var": "residual"
                 }
+              ],
+              "typ_args": [
+                "Self%",
+                "R"
               ]
             }
           }

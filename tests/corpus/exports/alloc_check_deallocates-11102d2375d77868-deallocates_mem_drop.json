@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -119,6 +119,9 @@
               }
             }
           ],
+          "typ_args": [
+            "Box<u64, alloc::alloc::Global>"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_mem_drop/test.rs",
             "line": 30,
@@ -155,6 +158,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -176,6 +182,9 @@
                   {
                     "var": "t"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -202,6 +211,9 @@
                   {
                     "var": "t"
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }

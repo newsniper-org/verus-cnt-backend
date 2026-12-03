@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -48,6 +48,9 @@
         "external_body": false
       },
       "params": [],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -102,6 +105,9 @@
         "external_body": false
       },
       "params": [],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -207,6 +213,12 @@
             }
           },
           "args": [],
+          "typ_args": [
+            "test_crate::W<Rc<u8, alloc::alloc::Global>>"
+          ],
+          "resolved_typ_args": [
+            "Rc<u8, alloc::alloc::Global>"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
             "line": 35,
@@ -279,6 +291,12 @@
             }
           },
           "args": [],
+          "typ_args": [
+            "test_crate::W<Arc<u8, alloc::alloc::Global>>"
+          ],
+          "resolved_typ_args": [
+            "Arc<u8, alloc::alloc::Global>"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
             "line": 36,

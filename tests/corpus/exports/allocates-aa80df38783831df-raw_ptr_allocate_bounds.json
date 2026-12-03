@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -81,6 +81,21 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::layout::valid_layout",
+            "args": [
+              {
+                "int": "8"
+              },
+              {
+                "int": "8"
+              }
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/allocates-aa80df38783831df-raw_ptr_allocate_bounds/test.rs",
         "line": 32,
@@ -241,6 +256,21 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::layout::valid_layout",
+            "args": [
+              {
+                "int": "8"
+              },
+              {
+                "int": "8"
+              }
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/allocates-aa80df38783831df-raw_ptr_allocate_bounds/test.rs",
         "line": 39,
@@ -431,6 +461,33 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::layout::valid_layout",
+            "args": [
+              {
+                "var": "size"
+              },
+              {
+                "var": "align"
+              }
+            ]
+          }
+        },
+        {
+          "not": {
+            "eq": [
+              {
+                "var": "size"
+              },
+              {
+                "int": "0"
+              }
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/raw_ptr.rs",
         "line": 976,
@@ -539,6 +596,150 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::addr",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::ptr_mut_specs::spec_addr",
+                "args": [
+                  {
+                    "var": "p"
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::size",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "var": "size"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::align",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "var": "align"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::provenance",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%10::provenance",
+                "args": [
+                  {
+                    "var": "pt"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "app": {
+            "fun": "vstd::raw_ptr::impl&%10::is_range",
+            "args": [
+              {
+                "var": "pt"
+              },
+              {
+                "app": {
+                  "fun": "vstd::raw_ptr::impl&%12::addr",
+                  "args": [
+                    {
+                      "var": "dealloc"
+                    }
+                  ]
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::raw_ptr::impl&%12::size",
+                  "args": [
+                    {
+                      "var": "dealloc"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "eq": [
+            {
+              "opaque": {
+                "id": 6,
+                "free_vars": [
+                  "p"
+                ],
+                "site": {
+                  "file": "vstd/raw_ptr.rs",
+                  "line": 1034,
+                  "col": 9
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::provenance",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/raw_ptr.rs",
         "line": 1021,
@@ -548,5 +749,162 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::layout::valid_layout",
+      "params": [
+        "size",
+        "align"
+      ],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::arithmetic::power2::is_pow2",
+              "args": [
+                {
+                  "var": "align"
+                }
+              ]
+            }
+          },
+          {
+            "le": [
+              {
+                "var": "size"
+              },
+              {
+                "sub": [
+                  {
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [],
+                      "site": {
+                        "file": "vstd/layout.rs",
+                        "line": 14,
+                        "col": 38
+                      }
+                    }
+                  },
+                  {
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "align"
+                      ],
+                      "site": {
+                        "file": "vstd/layout.rs",
+                        "line": 14,
+                        "col": 58
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%10::is_range",
+      "params": [
+        "self",
+        "start",
+        "len"
+      ],
+      "body": {
+        "opaque": {
+          "id": 9,
+          "free_vars": [
+            "len",
+            "self",
+            "start"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 847,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::addr",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 10,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 946,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::align",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 11,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 958,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::provenance",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 12,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 964,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::size",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 13,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 952,
+            "col": 9
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -329,6 +329,13 @@
               }
             }
           ],
+          "typ_args": [
+            "alloc::vec::Vec<u8, test_crate::Twice>"
+          ],
+          "resolved_typ_args": [
+            "u8",
+            "test_crate::Twice"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 64,
@@ -416,6 +423,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::Twice"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 77,
@@ -483,6 +493,38 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u8, test_crate::Twice>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ]
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 67,
@@ -502,6 +544,13 @@
                 "var": "v"
               }
             }
+          ],
+          "typ_args": [
+            "alloc::vec::Vec<u8, test_crate::Twice>"
+          ],
+          "resolved_typ_args": [
+            "u8",
+            "test_crate::Twice"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
@@ -602,6 +651,9 @@
                 "var": "l"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::Twice"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
@@ -705,6 +757,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u8",
+            "test_crate::Twice"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 58,
@@ -741,6 +797,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -764,9 +824,15 @@
                                     {
                                       "var": "vec"
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::Vec<T, A>"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         },
@@ -794,6 +860,9 @@
                             {
                               "var": "vec"
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       },
@@ -808,12 +877,21 @@
                                   {
                                     "var": "vec"
                                   }
+                                ],
+                                "typ_args": [
+                                  "alloc::vec::Vec<T, A>"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -830,7 +908,10 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::clone_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -845,6 +926,9 @@
                             {
                               "var": "vec"
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       },
@@ -859,12 +943,21 @@
                                   {
                                     "var": "vec"
                                   }
+                                ],
+                                "typ_args": [
+                                  "alloc::vec::Vec<T, A>"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -888,7 +981,10 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::clone_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
             }
           }
         }
@@ -938,6 +1034,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -964,6 +1064,10 @@
                   {
                     "int": "1"
                   }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
                 ]
               }
             }
@@ -994,6 +1098,10 @@
                       {
                         "int": "1"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
                     ]
                   }
                 },
@@ -1036,6 +1144,10 @@
               {
                 "int": "1"
               }
+            ],
+            "typ_args": [
+              "T",
+              "A"
             ]
           }
         }
@@ -1084,6 +1196,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -1160,6 +1275,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {

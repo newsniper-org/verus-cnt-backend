@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -65,6 +65,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -120,6 +123,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                    "line": 34,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "&F",
+              "(u64,)",
+              "u64"
+            ]
+          }
+        },
+        {
+          "not": {
+            "call_deallocates": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
         "line": 32,
@@ -134,7 +179,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -197,6 +242,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F",
+        "G"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -252,6 +301,90 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 2,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+                    "line": 45,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "&F",
+              "(u64,)",
+              "u64"
+            ]
+          }
+        },
+        {
+          "opaque": {
+            "id": 3,
+            "free_vars": [
+              "g",
+              "y"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+              "line": 46,
+              "col": 9
+            }
+          }
+        },
+        {
+          "not": {
+            "call_deallocates": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "opaque": {
+            "id": 4,
+            "free_vars": [
+              "g",
+              "y"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+              "line": 48,
+              "col": 9
+            }
+          }
+        },
+        {
+          "opaque": {
+            "id": 5,
+            "free_vars": [
+              "g",
+              "y"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
+              "line": 49,
+              "col": 9
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
         "line": 43,
@@ -268,7 +401,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 6,
                       "free_vars": [
                         "x"
                       ],
@@ -298,7 +431,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 7,
                       "free_vars": [
                         "y"
                       ],
@@ -404,6 +537,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "AnonymousClosure(Fn)(u64) -> u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
                 "line": 61,
@@ -427,7 +563,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 9,
                       "free_vars": [
                         "inc"
                       ],
@@ -444,6 +580,10 @@
                     "int": "8"
                   }
                 }
+              ],
+              "typ_args": [
+                "AnonymousClosure(Fn)(u64) -> u64",
+                "AnonymousClosure(Fn)(u64) -> u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
@@ -462,7 +602,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 10,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
@@ -493,7 +633,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 11,
                       "free_vars": [
                         "a"
                       ],
@@ -508,7 +648,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 12,
                       "free_vars": [
                         "b"
                       ],
@@ -541,7 +681,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 13,
                       "free_vars": [
                         "a",
                         "b"
@@ -557,7 +697,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 14,
                       "free_vars": [
                         "c"
                       ],
@@ -773,7 +913,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 3,
+                  "id": 8,
                   "free_vars": [
                     "y"
                   ],

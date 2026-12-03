@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -206,7 +206,14 @@
                 {
                   "var": "b"
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -269,6 +276,11 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "bool": false
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_verus_spec_with_checked/test.rs",
         "line": 41,
@@ -332,6 +344,11 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "bool": false
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_verus_spec_with_checked/test.rs",
         "line": 34,

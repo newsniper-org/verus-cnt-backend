@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -132,6 +132,11 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64",
+                "u64",
+                "AnonymousClosure(FnOnce)(u64) -> u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 33,
@@ -235,6 +240,11 @@
                 }
               }
             }
+          ],
+          "typ_args": [
+            "u64",
+            "u64",
+            "FnDef(test_crate::id)"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -430,6 +440,11 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64",
+                "u64",
+                "AnonymousClosure(FnOnce)(u64) -> core::option::Option<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 41,
@@ -471,6 +486,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64",
+                "u64",
+                "u64",
+                "AnonymousClosure(FnOnce)(u64) -> u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 42,
@@ -510,6 +531,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64",
+                "AnonymousClosure(FnOnce)() -> u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 43,
@@ -548,6 +573,11 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "u64",
+                "AnonymousClosure(FnOnce)() -> u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -595,6 +625,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -647,6 +681,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -706,6 +743,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -746,6 +786,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -759,6 +802,41 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "var": "b"
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [],
+                      "site": {
+                        "file": "vstd/std_specs/core.rs",
+                        "line": 256,
+                        "col": 26
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "F",
+                  "()",
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/core.rs",
         "line": 254,
@@ -799,6 +877,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -814,6 +897,9 @@
                       {
                         "var": "option"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -828,6 +914,9 @@
                             {
                               "var": "option"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -855,6 +944,9 @@
                           {
                             "var": "option"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -869,6 +961,9 @@
                                 {
                                   "var": "option"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -887,6 +982,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -911,6 +1009,9 @@
                       {
                         "var": "option"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -925,6 +1026,9 @@
                             {
                               "var": "option"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -950,6 +1054,9 @@
                           {
                             "var": "option"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -964,6 +1071,9 @@
                                 {
                                   "var": "option"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -982,6 +1092,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1008,6 +1121,9 @@
                           {
                             "var": "option"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1022,6 +1138,9 @@
                                 {
                                   "var": "option"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1040,6 +1159,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1053,6 +1175,53 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "option"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "option"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/option.rs",
+                        "line": 305,
+                        "col": 41
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "F",
+                  "(T,)",
+                  "core::option::Option<U>"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 300,
@@ -1093,6 +1262,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1108,6 +1282,9 @@
                       {
                         "var": "a"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1122,6 +1299,9 @@
                             {
                               "var": "a"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -1149,6 +1329,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1163,6 +1346,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1181,6 +1367,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1205,6 +1394,9 @@
                       {
                         "var": "a"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1219,6 +1411,9 @@
                             {
                               "var": "a"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -1244,6 +1439,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1258,6 +1456,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1276,6 +1477,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1302,6 +1506,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1316,6 +1523,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -1334,6 +1544,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1347,6 +1560,53 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "a"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/option.rs",
+                        "line": 244,
+                        "col": 36
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "F",
+                  "(T,)",
+                  "U"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 241,
@@ -1387,6 +1647,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "E",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1402,6 +1667,9 @@
                       {
                         "var": "option"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1432,6 +1700,9 @@
                           {
                             "var": "option"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1453,6 +1724,9 @@
                       {
                         "var": "err"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1477,6 +1751,9 @@
                       {
                         "var": "option"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1505,6 +1782,9 @@
                           {
                             "var": "option"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1526,6 +1806,9 @@
                       {
                         "var": "err"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1552,6 +1835,9 @@
                           {
                             "var": "option"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -1573,6 +1859,9 @@
                       {
                         "var": "err"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1586,6 +1875,51 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_none",
+                "args": [
+                  {
+                    "var": "option"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "err"
+                  },
+                  {
+                    "opaque": {
+                      "id": 9,
+                      "free_vars": [],
+                      "site": {
+                        "file": "vstd/std_specs/option.rs",
+                        "line": 329,
+                        "col": 43
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "F",
+                  "()",
+                  "E"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 324,
@@ -1626,6 +1960,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "E",
+        "F",
+        "O"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1641,6 +1981,10 @@
                       {
                         "var": "result"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "E"
                     ]
                   }
                 },
@@ -1655,6 +1999,11 @@
                             {
                               "var": "result"
                             }
+                          ],
+                          "typ_args": [
+                            "core::result::Result<T, E>",
+                            "T",
+                            "E"
                           ]
                         }
                       }
@@ -1682,6 +2031,10 @@
                           {
                             "var": "result"
                           }
+                        ],
+                        "typ_args": [
+                          "T",
+                          "E"
                         ]
                       }
                     },
@@ -1696,6 +2049,11 @@
                                 {
                                   "var": "result"
                                 }
+                              ],
+                              "typ_args": [
+                                "core::result::Result<T, E>",
+                                "T",
+                                "E"
                               ]
                             }
                           }
@@ -1714,6 +2072,9 @@
                       {
                         "var": "op"
                       }
+                    ],
+                    "typ_args": [
+                      "O"
                     ]
                   }
                 }
@@ -1738,6 +2099,10 @@
                       {
                         "var": "result"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "E"
                     ]
                   }
                 },
@@ -1752,6 +2117,11 @@
                             {
                               "var": "result"
                             }
+                          ],
+                          "typ_args": [
+                            "core::result::Result<T, E>",
+                            "T",
+                            "E"
                           ]
                         }
                       }
@@ -1777,6 +2147,10 @@
                           {
                             "var": "result"
                           }
+                        ],
+                        "typ_args": [
+                          "T",
+                          "E"
                         ]
                       }
                     },
@@ -1791,6 +2165,11 @@
                                 {
                                   "var": "result"
                                 }
+                              ],
+                              "typ_args": [
+                                "core::result::Result<T, E>",
+                                "T",
+                                "E"
                               ]
                             }
                           }
@@ -1809,6 +2188,9 @@
                       {
                         "var": "op"
                       }
+                    ],
+                    "typ_args": [
+                      "O"
                     ]
                   }
                 }
@@ -1835,6 +2217,10 @@
                           {
                             "var": "result"
                           }
+                        ],
+                        "typ_args": [
+                          "T",
+                          "E"
                         ]
                       }
                     },
@@ -1849,6 +2235,11 @@
                                 {
                                   "var": "result"
                                 }
+                              ],
+                              "typ_args": [
+                                "core::result::Result<T, E>",
+                                "T",
+                                "E"
                               ]
                             }
                           }
@@ -1867,6 +2258,9 @@
                       {
                         "var": "op"
                       }
+                    ],
+                    "typ_args": [
+                      "O"
                     ]
                   }
                 }
@@ -1880,6 +2274,54 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::result::is_err",
+                "args": [
+                  {
+                    "var": "result"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "E"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "op"
+                  },
+                  {
+                    "opaque": {
+                      "id": 10,
+                      "free_vars": [
+                        "result"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/result.rs",
+                        "line": 317,
+                        "col": 41
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "O",
+                  "(E,)",
+                  "F"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/result.rs",
         "line": 315,
@@ -2112,5 +2554,64 @@
       }
     }
   ],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::option::is_none",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 11,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 136,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 12,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 119,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::result::is_err",
+      "params": [
+        "result"
+      ],
+      "body": {
+        "opaque": {
+          "id": 13,
+          "free_vars": [
+            "result"
+          ],
+          "site": {
+            "file": "vstd/std_specs/result.rs",
+            "line": 148,
+            "col": 5
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -146,6 +146,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -199,6 +202,45 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::alloc_check::bound_drop_alloc_free",
+            "args": [],
+            "typ_args": [
+              "F"
+            ]
+          }
+        },
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",
+                    "line": 34,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(&u8,)",
+              "bool"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",
         "line": 31,
@@ -213,7 +255,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -313,7 +355,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "r",
                         "w"
@@ -326,6 +368,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "AnonymousClosure(Fn)() -> bool"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",
@@ -363,72 +408,8 @@
           "grade": null
         }
       ],
-      "row": {
-        "closed": {
-          "alloc": {
-            "lo": {
-              "int": "0"
-            },
-            "hi": {
-              "int": "0"
-            }
-          },
-          "dealloc": {
-            "lo": {
-              "int": "0"
-            },
-            "hi": null
-          },
-          "stack": {
-            "hi": null
-          }
-        },
-        "open_additive": [],
-        "open_max": [],
-        "residual": []
-      },
-      "may": {
-        "alloc": null,
-        "dealloc": null
-      },
-      "terminates": true,
-      "unwind": {
-        "kind": "may",
-        "cond": null
-      },
-      "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",
-        "line": 40,
-        "col": 1
-      },
-      "body": {
-        "seq": []
-      }
-    },
-    {
-      "id": "test_crate::eat_with",
-      "kind": "static",
-      "trait_method": null,
-      "mode": "exec",
-      "attrs": {
-        "fip": false,
-        "fip_strict": false,
-        "allocator_runtime": false,
-        "encapsulates_alloc": false,
-        "alloc_checked_crate": true,
-        "alloc_unmodeled_bounds": false,
-        "trusted_only": false,
-        "external_body": false
-      },
-      "params": [
-        {
-          "name": "f",
-          "index": 0,
-          "mode": "exec",
-          "typ": "F",
-          "callable": false,
-          "grade": null
-        }
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -463,6 +444,112 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::alloc_check::bound_drop_alloc_free",
+            "args": [],
+            "typ_args": [
+              "T"
+            ]
+          }
+        }
+      ],
+      "site": {
+        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",
+        "line": 40,
+        "col": 1
+      },
+      "body": {
+        "seq": []
+      }
+    },
+    {
+      "id": "test_crate::eat_with",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "f",
+          "index": 0,
+          "mode": "exec",
+          "typ": "F",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "F"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "requires": [
+        {
+          "and": [
+            {
+              "eq": [
+                {
+                  "int": "0"
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            },
+            {
+              "app": {
+                "fun": "vstd::alloc_check::bound_drop_alloc_free",
+                "args": [],
+                "typ_args": [
+                  "F"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",
         "line": 74,

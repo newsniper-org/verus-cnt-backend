@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -112,6 +112,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 43,
@@ -156,6 +159,10 @@
                         "int": "0"
                       }
                     }
+                  ],
+                  "typ_args": [
+                    "u8",
+                    "alloc::alloc::Global"
                   ],
                   "site": {
                     "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
@@ -244,6 +251,9 @@
                 }
               },
               "args": [],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 63,
@@ -288,6 +298,10 @@
                         "int": "0"
                       }
                     }
+                  ],
+                  "typ_args": [
+                    "u8",
+                    "alloc::alloc::Global"
                   ],
                   "site": {
                     "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
@@ -376,6 +390,9 @@
                 }
               },
               "args": [],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 82,
@@ -420,6 +437,10 @@
                         "int": "0"
                       }
                     }
+                  ],
+                  "typ_args": [
+                    "u8",
+                    "alloc::alloc::Global"
                   ],
                   "site": {
                     "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
@@ -511,6 +532,9 @@
                 "var": "x"
               }
             }
+          ],
+          "typ_args": [
+            "u8"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
@@ -611,6 +635,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 100,
@@ -643,6 +671,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
@@ -681,6 +713,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -749,6 +784,9 @@
         "external_body": true
       },
       "params": [],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -824,6 +862,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -918,6 +959,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -962,9 +1007,15 @@
                                         }
                                       }
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::Vec<T, A>"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         }
@@ -973,7 +1024,10 @@
                     {
                       "app": {
                         "fun": "vstd::alloc_check::drop_may_deallocate",
-                        "args": []
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ]
                       }
                     }
                   ]
@@ -999,9 +1053,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1049,9 +1109,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -1060,7 +1126,10 @@
             {
               "app": {
                 "fun": "vstd::alloc_check::drop_may_deallocate",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
               }
             }
           ]
@@ -1102,6 +1171,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -1187,6 +1260,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1213,6 +1290,10 @@
                   {
                     "int": "1"
                   }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
                 ]
               }
             }
@@ -1243,6 +1324,10 @@
                       {
                         "int": "1"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
                     ]
                   }
                 },
@@ -1285,6 +1370,10 @@
               {
                 "int": "1"
               }
+            ],
+            "typ_args": [
+              "T",
+              "A"
             ]
           }
         }

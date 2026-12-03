@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,6 +115,143 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::addr",
+                "args": [
+                  {
+                    "var": "d"
+                  }
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::ptr_mut_specs::spec_addr",
+                "args": [
+                  {
+                    "var": "p"
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::size",
+                "args": [
+                  {
+                    "var": "d"
+                  }
+                ]
+              }
+            },
+            {
+              "int": "8"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::align",
+                "args": [
+                  {
+                    "var": "d"
+                  }
+                ]
+              }
+            },
+            {
+              "int": "8"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::provenance",
+                "args": [
+                  {
+                    "var": "d"
+                  }
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%10::provenance",
+                "args": [
+                  {
+                    "var": "pt"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "app": {
+            "fun": "vstd::raw_ptr::impl&%10::is_range",
+            "args": [
+              {
+                "var": "pt"
+              },
+              {
+                "app": {
+                  "fun": "vstd::raw_ptr::impl&%12::addr",
+                  "args": [
+                    {
+                      "var": "d"
+                    }
+                  ]
+                }
+              },
+              {
+                "int": "8"
+              }
+            ]
+          }
+        },
+        {
+          "eq": [
+            {
+              "opaque": {
+                "id": 0,
+                "free_vars": [
+                  "p"
+                ],
+                "site": {
+                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
+                  "line": 36,
+                  "col": 9
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::provenance",
+                "args": [
+                  {
+                    "var": "d"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
         "line": 31,
@@ -147,7 +284,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "pt"
                   ],
@@ -162,7 +299,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 1,
+                  "id": 2,
                   "free_vars": [
                     "d"
                   ],
@@ -287,6 +424,150 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::addr",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::ptr_mut_specs::spec_addr",
+                "args": [
+                  {
+                    "var": "p"
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::size",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "var": "size"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::align",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "var": "align"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::provenance",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%10::provenance",
+                "args": [
+                  {
+                    "var": "pt"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "app": {
+            "fun": "vstd::raw_ptr::impl&%10::is_range",
+            "args": [
+              {
+                "var": "pt"
+              },
+              {
+                "app": {
+                  "fun": "vstd::raw_ptr::impl&%12::addr",
+                  "args": [
+                    {
+                      "var": "dealloc"
+                    }
+                  ]
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::raw_ptr::impl&%12::size",
+                  "args": [
+                    {
+                      "var": "dealloc"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "eq": [
+            {
+              "opaque": {
+                "id": 3,
+                "free_vars": [
+                  "p"
+                ],
+                "site": {
+                  "file": "vstd/raw_ptr.rs",
+                  "line": 1034,
+                  "col": 9
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::impl&%12::provenance",
+                "args": [
+                  {
+                    "var": "dealloc"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/raw_ptr.rs",
         "line": 1021,
@@ -296,5 +577,106 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::raw_ptr::impl&%10::is_range",
+      "params": [
+        "self",
+        "start",
+        "len"
+      ],
+      "body": {
+        "opaque": {
+          "id": 4,
+          "free_vars": [
+            "len",
+            "self",
+            "start"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 847,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::addr",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 5,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 946,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::align",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 6,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 958,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::provenance",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 7,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 964,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::raw_ptr::impl&%12::size",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 8,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 952,
+            "col": 9
+          }
+        }
+      }
+    }
+  ]
 }

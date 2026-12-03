@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -183,7 +183,14 @@
                                 }
                               }
                             }
-                          ]
+                          ],
+                          "typ_args": [
+                            "Box<u64, alloc::alloc::Global>"
+                          ],
+                          "bound": {
+                            "lo": "1",
+                            "hi": "1"
+                          }
                         }
                       },
                       "origin": "implicit_drop"
@@ -355,7 +362,14 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "typ_args": [
+                        "Box<u64, alloc::alloc::Global>"
+                      ],
+                      "bound": {
+                        "lo": "1",
+                        "hi": "1"
+                      }
                     }
                   },
                   "origin": "implicit_drop"
@@ -510,7 +524,14 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -603,7 +624,14 @@
                                 }
                               }
                             }
-                          ]
+                          ],
+                          "typ_args": [
+                            "Box<u64, alloc::alloc::Global>"
+                          ],
+                          "bound": {
+                            "lo": "1",
+                            "hi": "1"
+                          }
                         }
                       },
                       "origin": "implicit_drop"
@@ -691,7 +719,14 @@
                                 }
                               }
                             }
-                          ]
+                          ],
+                          "typ_args": [
+                            "Box<u64, alloc::alloc::Global>"
+                          ],
+                          "bound": {
+                            "lo": "1",
+                            "hi": "1"
+                          }
                         }
                       },
                       "origin": "implicit_drop"
@@ -925,7 +960,14 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "typ_args": [
+                        "Box<u64, alloc::alloc::Global>"
+                      ],
+                      "bound": {
+                        "lo": "1",
+                        "hi": "1"
+                      }
                     }
                   },
                   "origin": "implicit_drop"
@@ -1013,6 +1055,9 @@
                 "int": "1"
               }
             }
+          ],
+          "typ_args": [
+            "u64"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes/test.rs",
@@ -1125,6 +1170,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {

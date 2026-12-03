@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -242,6 +242,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u8"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 103,
@@ -275,6 +278,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -338,6 +344,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -411,6 +420,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Self%"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
                 "line": 93,
@@ -433,6 +445,9 @@
                     "var": "self"
                   }
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
@@ -469,6 +484,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -532,6 +550,9 @@
                 "var": "x"
               }
             }
+          ],
+          "typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
@@ -620,6 +641,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::C"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 72,
@@ -706,6 +730,9 @@
                 "var": "h"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::H"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
@@ -794,6 +821,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::H"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 84,
@@ -880,6 +910,12 @@
                 "var": "s"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::S"
+          ],
+          "resolved_typ_args": [
+            "test_crate::S"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
@@ -968,6 +1004,12 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::S"
+          ],
+          "resolved_typ_args": [
+            "test_crate::S"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 117,
@@ -1003,6 +1045,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1079,6 +1124,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {

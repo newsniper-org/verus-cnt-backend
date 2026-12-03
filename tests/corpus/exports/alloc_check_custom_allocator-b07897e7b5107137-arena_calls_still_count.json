@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -425,6 +425,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u8",
+            "test_crate::Arena"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-arena_calls_still_count/test.rs",
             "line": 60,
@@ -469,6 +473,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -495,6 +503,10 @@
                   {
                     "int": "1"
                   }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
                 ]
               }
             }
@@ -525,6 +537,10 @@
                       {
                         "int": "1"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
                     ]
                   }
                 },
@@ -567,6 +583,10 @@
               {
                 "int": "1"
               }
+            ],
+            "typ_args": [
+              "T",
+              "A"
             ]
           }
         }

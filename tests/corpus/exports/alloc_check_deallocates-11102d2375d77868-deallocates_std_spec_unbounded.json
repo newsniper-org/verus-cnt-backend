@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -139,6 +139,12 @@
               }
             }
           ],
+          "typ_args": [
+            "u64",
+            "u64",
+            "std::hash::random::RandomState",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_spec_unbounded/test.rs",
             "line": 31,
@@ -191,6 +197,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -222,6 +234,10 @@
                       {
                         "var": "k"
                       }
+                    ],
+                    "typ_args": [
+                      "std::collections::hash::map::HashMap<Key, Value, S, A>",
+                      "Key"
                     ]
                   }
                 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -249,6 +249,9 @@
                 }
               },
               "args": [],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
                 "line": 79,
@@ -279,6 +282,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "(*mut u8, usize, usize)"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
@@ -374,6 +380,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u64",
+            "&test_crate::OneSlot"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
             "line": 149,
@@ -418,6 +428,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -431,7 +445,10 @@
                     {
                       "app": {
                         "fun": "vstd::layout::size_of",
-                        "args": []
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ]
                       }
                     },
                     {
@@ -505,6 +522,9 @@
         "external_body": true
       },
       "params": [],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -580,6 +600,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {

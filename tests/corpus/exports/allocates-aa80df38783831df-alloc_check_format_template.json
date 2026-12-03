@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -302,6 +302,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::result::Result<(), core::fmt::Error>"
+              ],
+              "resolved_typ_args": [
+                "()",
+                "core::fmt::Error"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 83,
@@ -343,6 +350,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "core::result::Result<(), core::fmt::Error>",
+                            "core::result::Result<!, core::fmt::Error>"
+                          ],
+                          "resolved_typ_args": [
+                            "()",
+                            "core::fmt::Error",
+                            "core::fmt::Error"
                           ],
                           "site": {
                             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
@@ -514,6 +530,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::Inner"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 72,
@@ -546,6 +565,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "test_crate::Inner"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
@@ -625,6 +647,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "16",
+                "3"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -786,6 +812,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::Inner"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 59,
@@ -831,6 +860,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "5",
+                "1"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -991,6 +1024,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::Inner"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 95,
@@ -1036,6 +1072,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "5",
+                "1"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -1362,6 +1402,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "N",
+        "M"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1558,6 +1602,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "var": "x"
+            },
+            {
+              "int": "65535"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/fmt.rs",
         "line": 189,
@@ -1589,6 +1645,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1666,6 +1725,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "R"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1703,6 +1766,10 @@
                 {
                   "var": "residual"
                 }
+              ],
+              "typ_args": [
+                "Self%",
+                "R"
               ]
             }
           }
@@ -1739,6 +1806,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -1777,6 +1847,9 @@
                 {
                   "var": "self"
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ]
             }
           }
@@ -1813,6 +1886,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "E"
       ],
       "row": {
         "closed": {
@@ -1864,6 +1941,9 @@
                 {
                   "var": "self"
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ]
             }
           }
@@ -1900,6 +1980,11 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "E",
+        "F"
       ],
       "row": {
         "closed": {
@@ -1981,6 +2066,10 @@
                 {
                   "var": "residual"
                 }
+              ],
+              "typ_args": [
+                "Self%",
+                "R"
               ]
             }
           }

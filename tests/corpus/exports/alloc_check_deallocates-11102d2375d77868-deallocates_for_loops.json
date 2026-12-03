@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -131,6 +131,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 78,
@@ -164,6 +170,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 78,
@@ -184,7 +193,38 @@
                       "source": "for",
                       "label": "#0",
                       "decreases": true,
-                      "iters": null,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "var": "n"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "var": "n"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
                       "inv_mentions_counter": true,
                       "body": {
                         "seq": [
@@ -212,6 +252,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -268,6 +311,9 @@
                                   }
                                 }
                               ],
+                              "typ_args": [
+                                "u64"
+                              ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                                 "line": 81,
@@ -296,7 +342,14 @@
                                         }
                                       }
                                     }
-                                  ]
+                                  ],
+                                  "typ_args": [
+                                    "Box<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "1",
+                                    "hi": "1"
+                                  }
                                 }
                               },
                               "origin": "implicit_drop"
@@ -410,6 +463,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 70,
@@ -443,6 +499,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::Iter<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 71,
@@ -475,6 +534,12 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -586,6 +651,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 32,
@@ -619,6 +690,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 32,
@@ -639,7 +713,38 @@
                       "source": "for",
                       "label": "#0",
                       "decreases": true,
-                      "iters": null,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "var": "n"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "var": "n"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
                       "inv_mentions_counter": true,
                       "body": {
                         "seq": [
@@ -667,6 +772,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -803,6 +911,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 39,
@@ -836,6 +947,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::RangeInclusive<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::RangeInclusive<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 39,
@@ -868,6 +985,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::ops::range::RangeInclusive<u64>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -917,6 +1037,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::RangeInclusive<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1050,6 +1173,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 47,
@@ -1083,6 +1209,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::Iter<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::slice::iter::Iter<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 47,
@@ -1115,6 +1247,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::slice::iter::Iter<u64>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1164,6 +1299,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::slice::iter::Iter<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1305,6 +1443,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 63,
@@ -1338,6 +1479,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::IterMut<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::slice::iter::IterMut<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 63,
@@ -1370,6 +1517,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::slice::iter::IterMut<u64>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1419,6 +1569,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::slice::iter::IterMut<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1560,6 +1713,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "&alloc::vec::Vec<u64, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u64",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 56,
@@ -1592,6 +1752,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::slice::iter::Iter<u64>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1641,6 +1804,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::slice::iter::Iter<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1709,6 +1875,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1786,6 +1955,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1862,6 +2035,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1925,6 +2101,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1987,6 +2166,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "I"
       ],
       "row": {
         "closed": {
@@ -2064,6 +2246,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2087,6 +2272,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "Self%"
                 ]
               }
             }
@@ -2112,6 +2300,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "Self%"
                 ]
               }
             }
@@ -2148,6 +2339,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "Self%"
                 ]
               }
             }
@@ -2198,6 +2392,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Idx"
       ],
       "row": {
         "closed": {
@@ -2275,6 +2472,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2350,6 +2550,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -2427,6 +2630,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2503,6 +2709,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2526,6 +2735,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -2551,6 +2763,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -2576,7 +2791,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 28,
+                      "id": 29,
                       "free_vars": [
                         "self"
                       ],
@@ -2587,6 +2802,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -2598,6 +2816,31 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "opaque": {
+                  "id": 28,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/iter.rs",
+                    "line": 1394,
+                    "col": 13
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 1392,

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -112,6 +112,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                 "line": 35,
@@ -154,6 +157,9 @@
                               }
                             }
                           ],
+                          "typ_args": [
+                            "u8"
+                          ],
                           "site": {
                             "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                             "line": 37,
@@ -186,6 +192,9 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "u8"
                           ],
                           "site": {
                             "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
@@ -238,6 +247,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -315,6 +327,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -391,6 +406,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -435,6 +453,30 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "not": {
+            "eq": [
+              {
+                "opaque": {
+                  "id": 2,
+                  "free_vars": [
+                    "ptr"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/ptr.rs",
+                    "line": 27,
+                    "col": 14
+                  }
+                }
+              },
+              {
+                "int": "0"
+              }
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/ptr.rs",
         "line": 26,

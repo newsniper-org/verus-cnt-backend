@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -99,6 +99,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_element/test.rs",
+                              "line": 30,
+                              "col": 42
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<Box<u64, alloc::alloc::Global>, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "Box<u64, alloc::alloc::Global>"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_element/test.rs",
         "line": 30,
@@ -118,7 +160,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "v"
                       ],
@@ -135,6 +177,10 @@
                     "int": "0"
                   }
                 }
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_element/test.rs",
@@ -158,6 +204,9 @@
                     "int": "1"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_element/test.rs",
@@ -203,6 +252,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -288,6 +340,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -332,6 +388,48 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 2,
+                            "free_vars": [
+                              "vec"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/vec.rs",
+                              "line": 80,
+                              "col": 13
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 78,

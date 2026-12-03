@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -112,6 +112,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u32"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 91,
@@ -198,6 +201,10 @@
                 "var": "n"
               }
             }
+          ],
+          "typ_args": [
+            "usize",
+            "f64"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
@@ -287,6 +294,10 @@
                 "var": "x"
               }
             }
+          ],
+          "typ_args": [
+            "u8",
+            "8"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
@@ -387,6 +398,10 @@
               }
             }
           ],
+          "typ_args": [
+            "i32",
+            "4"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 58,
@@ -476,6 +491,10 @@
               }
             }
           ],
+          "typ_args": [
+            "i32",
+            "4"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 66,
@@ -564,6 +583,10 @@
                 "var": "x"
               }
             }
+          ],
+          "typ_args": [
+            "f64",
+            "f32"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
@@ -723,6 +746,10 @@
               }
             }
           ],
+          "typ_args": [
+            "f64",
+            "i32"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 51,
@@ -758,6 +785,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "N"
       ],
       "row": {
         "closed": {
@@ -835,6 +866,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "N"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -910,6 +945,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "N"
       ],
       "row": {
         "closed": {
@@ -987,6 +1026,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "From",
+        "To"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1062,6 +1105,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {

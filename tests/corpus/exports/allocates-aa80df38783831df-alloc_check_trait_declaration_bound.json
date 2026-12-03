@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -384,6 +384,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -502,6 +505,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::A"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 97,
@@ -588,6 +594,9 @@
                 "var": "t"
               }
             }
+          ],
+          "typ_args": [
+            "dyn test_crate::Tr"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
@@ -676,6 +685,9 @@
               }
             }
           ],
+          "typ_args": [
+            "dyn test_crate::Tr"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 103,
@@ -709,6 +721,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -762,6 +777,9 @@
                 "var": "t"
               }
             }
+          ],
+          "typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",

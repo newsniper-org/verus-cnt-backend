@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -65,6 +65,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -100,6 +103,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "int": "1"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_assign_rejected/test.rs",
+                              "line": 33,
+                              "col": 14
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_assign_rejected/test.rs",
         "line": 32,
@@ -117,7 +162,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "v"
                   ],
@@ -134,6 +179,10 @@
                 "int": "0"
               }
             }
+          ],
+          "typ_args": [
+            "T",
+            "alloc::alloc::Global"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_assign_rejected/test.rs",
@@ -179,6 +228,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -223,6 +276,48 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 2,
+                            "free_vars": [
+                              "vec"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/vec.rs",
+                              "line": 80,
+                              "col": 13
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 78,

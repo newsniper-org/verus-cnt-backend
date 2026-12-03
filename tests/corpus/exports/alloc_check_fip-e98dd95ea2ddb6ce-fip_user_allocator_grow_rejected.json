@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -376,6 +376,21 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 0,
+            "free_vars": [
+              "v"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+              "line": 71,
+              "col": 14
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 70,
@@ -393,7 +408,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "v"
                   ],
@@ -410,6 +425,10 @@
                 "int": "1"
               }
             }
+          ],
+          "typ_args": [
+            "u8",
+            "test_crate::Fwd"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
@@ -562,6 +581,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -574,7 +597,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "vec"
                       ],
@@ -588,6 +611,10 @@
                   {
                     "int": "1"
                   }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
                 ]
               }
             }
@@ -604,7 +631,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 2,
+                          "id": 3,
                           "free_vars": [
                             "vec"
                           ],
@@ -618,6 +645,10 @@
                       {
                         "int": "1"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
                     ]
                   }
                 },
@@ -646,7 +677,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 3,
+                  "id": 4,
                   "free_vars": [
                     "vec"
                   ],
@@ -660,6 +691,10 @@
               {
                 "int": "1"
               }
+            ],
+            "typ_args": [
+              "T",
+              "A"
             ]
           }
         }

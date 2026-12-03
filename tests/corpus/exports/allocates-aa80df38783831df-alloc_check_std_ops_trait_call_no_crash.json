@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -57,6 +57,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -90,6 +93,21 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 0,
+            "free_vars": [
+              "a"
+            ],
+            "site": {
+              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
+              "line": 31,
+              "col": 14
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
         "line": 30,
@@ -114,6 +132,10 @@
                 "var": "a"
               }
             }
+          ],
+          "typ_args": [
+            "T",
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
@@ -159,6 +181,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "Rhs"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -190,6 +216,25 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::ops::AddSpec::add_req",
+            "args": [
+              {
+                "var": "self"
+              },
+              {
+                "var": "rhs"
+              }
+            ],
+            "typ_args": [
+              "Self%",
+              "Rhs"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/ops.rs",
         "line": 66,

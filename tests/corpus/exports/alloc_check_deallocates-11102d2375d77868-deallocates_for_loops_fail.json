@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -187,6 +187,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
                 "line": 33,
@@ -220,6 +226,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
                 "line": 33,
@@ -240,7 +249,38 @@
                       "source": "for",
                       "label": "#0",
                       "decreases": true,
-                      "iters": null,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "var": "n"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "var": "n"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
                       "inv_mentions_counter": false,
                       "body": {
                         "seq": [
@@ -268,6 +308,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
@@ -409,6 +452,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::vec::Vec<u64, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u64",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
                 "line": 39,
@@ -441,6 +491,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "alloc::vec::into_iter::IntoIter<u64, alloc::alloc::Global>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
@@ -492,6 +545,9 @@
                                         }
                                       }
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::into_iter::IntoIter<u64, alloc::alloc::Global>"
                                   ],
                                   "site": {
                                     "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops_fail/test.rs",
@@ -547,6 +603,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "vstd::std_specs::iter::VerusForLoopWrapper<alloc::vec::into_iter::IntoIter<u64, alloc::alloc::Global>>"
                               ]
                             }
                           },
@@ -588,6 +647,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -665,6 +728,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -727,6 +793,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "I"
       ],
       "row": {
         "closed": {
@@ -804,6 +873,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -880,6 +952,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -903,6 +978,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -928,6 +1006,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -953,7 +1034,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 9,
+                      "id": 10,
                       "free_vars": [
                         "self"
                       ],
@@ -964,6 +1045,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -975,6 +1059,31 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "opaque": {
+                  "id": 9,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/iter.rs",
+                    "line": 1394,
+                    "col": 13
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 1392,

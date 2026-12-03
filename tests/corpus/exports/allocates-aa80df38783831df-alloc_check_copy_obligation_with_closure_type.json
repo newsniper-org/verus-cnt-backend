@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -116,6 +116,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "AnonymousClosure(Fn)(u8) -> u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_obligation_with_closure_type/test.rs",
                 "line": 41,
@@ -151,6 +154,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "U"
       ],
       "row": {
         "closed": {

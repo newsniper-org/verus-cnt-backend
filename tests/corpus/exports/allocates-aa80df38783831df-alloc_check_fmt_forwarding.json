@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -225,6 +225,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::Wrap<test_crate::Inner>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
                 "line": 70,
@@ -270,6 +273,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "2",
+                "1"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -429,6 +436,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::Wrap<test_crate::Inner>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
                 "line": 81,
@@ -474,6 +484,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "2",
+                "1"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -568,6 +582,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "U"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -644,6 +661,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "U"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
                 "line": 59,
@@ -689,6 +709,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "2",
+                "1"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -931,6 +955,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "N",
+        "M"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1006,6 +1034,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {

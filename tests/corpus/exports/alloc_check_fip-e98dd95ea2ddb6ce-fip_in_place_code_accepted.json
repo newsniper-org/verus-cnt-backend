@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -191,6 +191,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u64",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
             "line": 64,
@@ -224,6 +228,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -348,6 +355,9 @@
                 "var": "h"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::Handle"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
@@ -685,6 +695,9 @@
               }
             }
           ],
+          "typ_args": [
+            "u64"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
             "line": 72,
@@ -754,6 +767,69 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 2,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
+                              "line": 55,
+                              "col": 9
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u64, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u64"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
+                        "line": 55,
+                        "col": 44
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u64",
+                  "alloc::alloc::Global"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
         "line": 53,
@@ -773,7 +849,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [
                         "v"
                       ],
@@ -790,6 +866,10 @@
                     "int": "1"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
@@ -811,7 +891,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 5,
                       "free_vars": [
                         "v"
                       ],
@@ -823,6 +903,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",
@@ -861,6 +945,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -938,6 +1025,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -971,7 +1062,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 4,
+                                        "id": 6,
                                         "free_vars": [
                                           "vec"
                                         ],
@@ -982,9 +1073,15 @@
                                         }
                                       }
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::Vec<T, A>"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         }
@@ -993,7 +1090,10 @@
                     {
                       "app": {
                         "fun": "vstd::alloc_check::drop_may_deallocate",
-                        "args": []
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ]
                       }
                     }
                   ]
@@ -1008,7 +1108,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 5,
+                                "id": 7,
                                 "free_vars": [
                                   "vec"
                                 ],
@@ -1019,9 +1119,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -1058,7 +1164,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 6,
+                                "id": 8,
                                 "free_vars": [
                                   "vec"
                                 ],
@@ -1069,9 +1175,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -1080,7 +1192,10 @@
             {
               "app": {
                 "fun": "vstd::alloc_check::drop_may_deallocate",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
               }
             }
           ]
@@ -1122,6 +1237,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -1207,6 +1326,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1219,7 +1342,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 7,
+                      "id": 9,
                       "free_vars": [
                         "vec"
                       ],
@@ -1233,6 +1356,10 @@
                   {
                     "int": "1"
                   }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
                 ]
               }
             }
@@ -1249,7 +1376,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 8,
+                          "id": 10,
                           "free_vars": [
                             "vec"
                           ],
@@ -1263,6 +1390,10 @@
                       {
                         "int": "1"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
                     ]
                   }
                 },
@@ -1291,7 +1422,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 9,
+                  "id": 11,
                   "free_vars": [
                     "vec"
                   ],
@@ -1305,6 +1436,10 @@
               {
                 "int": "1"
               }
+            ],
+            "typ_args": [
+              "T",
+              "A"
             ]
           }
         }

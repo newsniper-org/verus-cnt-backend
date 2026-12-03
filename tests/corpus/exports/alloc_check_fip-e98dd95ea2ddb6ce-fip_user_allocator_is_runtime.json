@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -396,6 +396,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::Fwd"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 111,
@@ -498,6 +501,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::Fwd"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 104,
@@ -599,6 +605,9 @@
                 "var": "l"
               }
             }
+          ],
+          "typ_args": [
+            "alloc::alloc::Global"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
@@ -762,6 +771,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u8",
+            "test_crate::Fwd"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 97,
@@ -831,6 +844,39 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+                        "line": 71,
+                        "col": 33
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8",
+                  "test_crate::Fwd"
+                ]
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 70,
@@ -848,7 +894,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 2,
+                  "id": 3,
                   "free_vars": [
                     "v"
                   ],
@@ -865,6 +911,10 @@
                 "int": "1"
               }
             }
+          ],
+          "typ_args": [
+            "u8",
+            "test_crate::Fwd"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
@@ -935,6 +985,39 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+                        "line": 79,
+                        "col": 33
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8",
+                  "test_crate::Fwd"
+                ]
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 78,
@@ -952,7 +1035,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 3,
+                  "id": 5,
                   "free_vars": [
                     "v"
                   ],
@@ -969,6 +1052,10 @@
                 "int": "1"
               }
             }
+          ],
+          "typ_args": [
+            "u8",
+            "test_crate::Fwd"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
@@ -1003,6 +1090,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "A"
       ],
       "row": {
         "closed": {
@@ -1039,6 +1129,39 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 6,
+                      "free_vars": [
+                        "v"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+                        "line": 87,
+                        "col": 33
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8",
+                  "A"
+                ]
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 86,
@@ -1056,7 +1179,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 4,
+                  "id": 7,
                   "free_vars": [
                     "v"
                   ],
@@ -1073,6 +1196,10 @@
                 "int": "1"
               }
             }
+          ],
+          "typ_args": [
+            "u8",
+            "A"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
@@ -1309,6 +1436,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1321,7 +1452,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 5,
+                      "id": 8,
                       "free_vars": [
                         "vec"
                       ],
@@ -1335,6 +1466,10 @@
                   {
                     "int": "1"
                   }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
                 ]
               }
             }
@@ -1351,7 +1486,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 6,
+                          "id": 9,
                           "free_vars": [
                             "vec"
                           ],
@@ -1365,6 +1500,10 @@
                       {
                         "int": "1"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
                     ]
                   }
                 },
@@ -1393,7 +1532,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 7,
+                  "id": 10,
                   "free_vars": [
                     "vec"
                   ],
@@ -1407,6 +1546,10 @@
               {
                 "int": "1"
               }
+            ],
+            "typ_args": [
+              "T",
+              "A"
             ]
           }
         }
@@ -1456,6 +1599,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1481,7 +1628,10 @@
                         {
                           "app": {
                             "fun": "vstd::layout::size_of",
-                            "args": []
+                            "args": [],
+                            "typ_args": [
+                              "T"
+                            ]
                           }
                         },
                         {
@@ -1574,6 +1724,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1649,6 +1802,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {

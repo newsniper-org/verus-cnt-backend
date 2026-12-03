@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,6 +121,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -190,6 +193,36 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
+                    "line": 33,
+                    "col": 25
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(u64,)",
+              "u64"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
         "line": 32,
@@ -204,7 +237,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -301,6 +334,21 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 2,
+            "free_vars": [
+              "o"
+            ],
+            "site": {
+              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
+              "line": 41,
+              "col": 14
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
         "line": 40,
@@ -328,7 +376,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 3,
                       "free_vars": [
                         "c"
                       ],
@@ -340,6 +388,11 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "u64",
+                "AnonymousClosure(Fn)(u64) -> u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
@@ -359,7 +412,14 @@
                     {
                       "var": "b"
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -403,6 +463,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -418,6 +483,9 @@
                       {
                         "var": "a"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -432,6 +500,9 @@
                             {
                               "var": "a"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -459,6 +530,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -473,6 +547,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -491,6 +568,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -515,6 +595,9 @@
                       {
                         "var": "a"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -529,6 +612,9 @@
                             {
                               "var": "a"
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
@@ -554,6 +640,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -568,6 +657,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -586,6 +678,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -612,6 +707,9 @@
                           {
                             "var": "a"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -626,6 +724,9 @@
                                 {
                                   "var": "a"
                                 }
+                              ],
+                              "typ_args": [
+                                "T"
                               ]
                             }
                           }
@@ -644,6 +745,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -657,6 +761,53 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "a"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+                "args": [
+                  {
+                    "var": "f"
+                  },
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "a"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/option.rs",
+                        "line": 244,
+                        "col": 36
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "F",
+                  "(T,)",
+                  "U"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 241,
@@ -718,5 +869,26 @@
       }
     }
   ],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 5,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 119,
+            "col": 5
+          }
+        }
+      }
+    }
+  ]
 }

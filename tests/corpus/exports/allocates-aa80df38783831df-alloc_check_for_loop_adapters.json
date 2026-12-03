@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -112,6 +112,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 71,
@@ -144,6 +151,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -196,6 +206,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::Iter<u8>",
+                "AnonymousClosure(FnMut)(&&u8) -> bool"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 71,
@@ -229,6 +243,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
+              ],
+              "resolved_typ_args": [
+                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 71,
@@ -261,6 +281,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -310,6 +333,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -432,6 +458,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 59,
@@ -464,6 +497,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -516,6 +552,11 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::Iter<u8>",
+                "u8",
+                "AnonymousClosure(FnMut)(&u8) -> u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 59,
@@ -549,6 +590,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+              ],
+              "resolved_typ_args": [
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 59,
@@ -581,6 +628,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -630,6 +680,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -752,6 +805,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 47,
@@ -784,6 +844,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -823,6 +886,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::Iter<u8>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 47,
@@ -861,6 +927,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 47,
@@ -893,6 +962,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -927,6 +999,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
+              ],
+              "resolved_typ_args": [
+                "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 47,
@@ -959,6 +1037,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1008,6 +1089,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1138,6 +1222,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 35,
@@ -1171,6 +1262,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 35,
@@ -1193,6 +1287,13 @@
                     "var": "w"
                   }
                 }
+              ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1226,6 +1327,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1275,6 +1379,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::slice::iter::Iter<u8>",
+                "core::slice::iter::Iter<u8>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 35,
@@ -1308,6 +1416,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
+              ],
+              "resolved_typ_args": [
+                "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 35,
@@ -1340,6 +1454,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1389,6 +1506,9 @@
                                     }
                                   }
                                 }
+                              ],
+                              "typ_args": [
+                                "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1457,6 +1577,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -1534,6 +1658,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1596,6 +1723,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "I"
       ],
       "row": {
         "closed": {
@@ -1681,6 +1811,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "P"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1690,7 +1824,10 @@
             "hi": {
               "app": {
                 "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
               }
             }
           },
@@ -1717,6 +1854,86 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 26,
+            "free_vars": [
+              "self"
+            ],
+            "site": {
+              "file": "vstd/std_specs/iter.rs",
+              "line": 265,
+              "col": 13
+            }
+          }
+        },
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "Self%"
+                ]
+              }
+            },
+            {
+              "opaque": {
+                "id": 27,
+                "free_vars": [
+                  "k",
+                  "predicate",
+                  "self"
+                ],
+                "site": {
+                  "file": "vstd/std_specs/iter.rs",
+                  "line": 266,
+                  "col": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "not": {
+                "app": {
+                  "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                  "args": [
+                    {
+                      "var": "self"
+                    }
+                  ],
+                  "typ_args": [
+                    "Self%"
+                  ]
+                }
+              }
+            },
+            {
+              "opaque": {
+                "id": 28,
+                "free_vars": [
+                  "predicate",
+                  "x"
+                ],
+                "site": {
+                  "file": "vstd/std_specs/iter.rs",
+                  "line": 268,
+                  "col": 51
+                }
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 258,
@@ -1757,6 +1974,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "B",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1766,7 +1988,10 @@
             "hi": {
               "app": {
                 "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
               }
             }
           },
@@ -1793,6 +2018,73 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "Self%"
+                ]
+              }
+            },
+            {
+              "opaque": {
+                "id": 29,
+                "free_vars": [
+                  "f",
+                  "k",
+                  "self"
+                ],
+                "site": {
+                  "file": "vstd/std_specs/iter.rs",
+                  "line": 376,
+                  "col": 50
+                }
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "not": {
+                "app": {
+                  "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                  "args": [
+                    {
+                      "var": "self"
+                    }
+                  ],
+                  "typ_args": [
+                    "Self%"
+                  ]
+                }
+              }
+            },
+            {
+              "opaque": {
+                "id": 30,
+                "free_vars": [
+                  "f",
+                  "x"
+                ],
+                "site": {
+                  "file": "vstd/std_specs/iter.rs",
+                  "line": 378,
+                  "col": 51
+                }
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 371,
@@ -1825,6 +2117,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1834,7 +2129,10 @@
             "hi": {
               "app": {
                 "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
               }
             }
           },
@@ -1901,6 +2199,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1910,7 +2211,10 @@
             "hi": {
               "app": {
                 "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
               }
             }
           },
@@ -1977,6 +2281,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1986,7 +2293,10 @@
             "hi": {
               "app": {
                 "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
               }
             }
           },
@@ -2053,6 +2363,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "U"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2064,12 +2378,15 @@
                 {
                   "app": {
                     "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                    "args": []
+                    "args": [],
+                    "typ_args": [
+                      "Self%"
+                    ]
                   }
                 },
                 {
                   "opaque": {
-                    "id": 26,
+                    "id": 31,
                     "free_vars": [
                       "other"
                     ],
@@ -2138,6 +2455,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2200,6 +2520,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -2277,6 +2600,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2353,6 +2679,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -2365,7 +2694,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 27,
+                      "id": 32,
                       "free_vars": [
                         "self"
                       ],
@@ -2376,6 +2705,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -2390,7 +2722,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 28,
+                      "id": 33,
                       "free_vars": [
                         "self"
                       ],
@@ -2401,6 +2733,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -2426,7 +2761,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 29,
+                      "id": 35,
                       "free_vars": [
                         "self"
                       ],
@@ -2437,6 +2772,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "I"
                 ]
               }
             }
@@ -2448,6 +2786,31 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "opaque": {
+                  "id": 34,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/iter.rs",
+                    "line": 1394,
+                    "col": 13
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 1392,

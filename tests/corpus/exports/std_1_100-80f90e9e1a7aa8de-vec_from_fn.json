@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,6 +123,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u64",
+            "FnDef(test_crate::sq)"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
             "line": 39,
@@ -222,6 +226,10 @@
                 }
               }
             }
+          ],
+          "typ_args": [
+            "u64",
+            "FnDef(test_crate::sq)"
           ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
@@ -334,6 +342,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -372,6 +384,10 @@
                       {
                         "var": "length"
                       }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "F"
                     ]
                   }
                 }
@@ -401,6 +417,23 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 2,
+            "free_vars": [
+              "f",
+              "i",
+              "length"
+            ],
+            "site": {
+              "file": "vstd/std_specs/rust_1_100.rs",
+              "line": 467,
+              "col": 9
+            }
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 462,

@@ -17,26 +17,119 @@ pub enum Atom {
         param: String,
         args: String,
     },
-    /// A spec function applied to terms (such as `drop_deallocations(x)`), printed as JSON: an
-    /// uninterpreted value, within the bounds the export gives for it (if any)
-    App {
-        key: String,
-        lo: Option<i128>,
-        hi: Option<i128>,
-    },
+    /// A spec function applied to terms (such as `drop_deallocations(x)`), printed as JSON
+    /// without its `bound` ([`app_key`]): an uninterpreted value
+    App(String),
 }
 
 /// Known bounds on the values of atoms (`(lo, hi)`, None: unbounded on that side)
 pub type AtomBounds<'a> = &'a dyn Fn(&Atom) -> (Option<i128>, Option<i128>);
 
-/// What every atom is known to lie in, without other facts: a counter is never negative, and an
-/// application has the bounds the export gives it
+/// What every atom is known to lie in, without other facts: a counter is never negative
 pub fn intrinsic_bounds(a: &Atom) -> (Option<i128>, Option<i128>) {
     match a {
         Atom::Counter { .. } => (Some(0), None),
-        Atom::App { lo, hi, .. } => (*lo, *hi),
-        Atom::Var(_) => (None, None),
+        Atom::App(_) | Atom::Var(_) => (None, None),
     }
+}
+
+/// The identity of an application: its JSON without the `bound` (which only says what is known
+/// about it)
+pub fn app_key(t: &Term) -> String {
+    match t {
+        Term::App {
+            fun,
+            args,
+            typ_args,
+            ..
+        } => {
+            let t = Term::App {
+                fun: fun.clone(),
+                args: args.clone(),
+                typ_args: typ_args.clone(),
+                bound: None,
+            };
+            serde_json::to_string(&t).expect("terms serialize")
+        }
+        _ => serde_json::to_string(t).expect("terms serialize"),
+    }
+}
+
+/// The identity that an application's bound depends on: its function and type arguments (the
+/// bound depends on the argument's type, not on its value); None for a non-application
+pub fn app_typ_key(t: &Term) -> Option<String> {
+    match t {
+        Term::App { fun, typ_args, .. } => {
+            Some(serde_json::to_string(&(fun, typ_args)).expect("strings serialize"))
+        }
+        _ => None,
+    }
+}
+
+/// The identifiers in a printed type
+pub fn typ_idents(s: &str) -> impl Iterator<Item = &str> {
+    s.split(|c: char| !(c.is_alphanumeric() || c == '_'))
+        .filter(|t| !t.is_empty())
+}
+
+/// The bound of an application, as numbers
+pub fn app_bound(t: &Term) -> Option<(Option<i128>, Option<i128>)> {
+    let Term::App { bound: Some(b), .. } = t else {
+        return None;
+    };
+    let num = |x: &Option<String>| x.as_ref().and_then(|v| v.parse::<i128>().ok());
+    Some((num(&b.lo), num(&b.hi)))
+}
+
+/// `t` with the type parameters in `tmap` replaced in the type arguments of its applications
+/// (whole identifiers only)
+pub fn subst_typs(t: &Term, tmap: &HashMap<String, String>) -> Term {
+    if tmap.is_empty() {
+        return t.clone();
+    }
+    fn typ(s: &str, tmap: &HashMap<String, String>) -> String {
+        let mut out = String::new();
+        let mut tok = String::new();
+        let flush = |tok: &mut String, out: &mut String| {
+            if !tok.is_empty() {
+                out.push_str(tmap.get(tok.as_str()).map_or(tok.as_str(), |v| v.as_str()));
+                tok.clear();
+            }
+        };
+        for ch in s.chars() {
+            if ch.is_alphanumeric() || ch == '_' {
+                tok.push(ch);
+            } else {
+                flush(&mut tok, &mut out);
+                out.push(ch);
+            }
+        }
+        flush(&mut tok, &mut out);
+        out
+    }
+    fn walk(v: &mut serde_json::Value, tmap: &HashMap<String, String>) {
+        match v {
+            serde_json::Value::Object(m) => {
+                if let Some(serde_json::Value::Object(app)) = m.get_mut("app")
+                    && let Some(serde_json::Value::Array(ts)) = app.get_mut("typ_args")
+                {
+                    for t in ts.iter_mut() {
+                        if let serde_json::Value::String(s) = t {
+                            *s = typ(s, tmap);
+                        }
+                    }
+                }
+                for (_, x) in m.iter_mut() {
+                    walk(x, tmap);
+                }
+            }
+            serde_json::Value::Array(a) => a.iter_mut().for_each(|x| walk(x, tmap)),
+            _ => {}
+        }
+    }
+    let mut v = serde_json::to_value(t).expect("terms serialize");
+    walk(&mut v, tmap);
+    serde_json::from_value(v).expect("terms deserialize")
 }
 
 /// `c + Σ k·atom`
@@ -278,9 +371,7 @@ pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upp
                 Some((Lower(scale(&h)?), Upper::Max(scale(&l.0)?)))
             }
         }
-        Term::App {
-            fun, args, bound, ..
-        } => {
+        Term::App { fun, args, .. } => {
             // a definition: its body with the parameters replaced by the arguments
             if depth < MAX_UNFOLD
                 && let Some((params, body)) = (ctx.spec)(fun)
@@ -295,13 +386,7 @@ pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upp
                     return Some(r);
                 }
             }
-            let num = |x: &Option<String>| x.as_ref().and_then(|v| v.parse::<i128>().ok());
-            let (lo, hi) = match bound {
-                Some(b) => (num(&b.lo), num(&b.hi)),
-                None => (None, None),
-            };
-            let key = serde_json::to_string(t).expect("terms serialize");
-            single(Lin::atom(Atom::App { key, lo, hi }))
+            single(Lin::atom(Atom::App(app_key(t))))
         }
         Term::Ite(c, a, b) => {
             if let Some(v) = const_bool(c).or_else(|| cond(c)) {
@@ -380,7 +465,7 @@ impl std::fmt::Display for Atom {
         match self {
             Atom::Var(x) => write!(f, "{x}"),
             Atom::Counter { label, param, args } => write!(f, "call_{label}({param}, {args})"),
-            Atom::App { key, .. } => write!(f, "{key}"),
+            Atom::App(key) => write!(f, "{key}"),
         }
     }
 }

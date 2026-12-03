@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -125,6 +125,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::L"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_cycle_rejected/test.rs",
             "line": 36,
@@ -166,6 +169,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -227,6 +233,14 @@
               }
             }
           ],
+          "typ_args": [
+            "&T",
+            "&T"
+          ],
+          "resolved_typ_args": [
+            "T",
+            "T"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_cycle_rejected/test.rs",
             "line": 45,
@@ -270,6 +284,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%",
+        "Rhs"
       ],
       "row": {
         "closed": {
@@ -342,6 +360,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "A",
+        "B"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -373,7 +395,11 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::partial_eq_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
                     }
                   }
                 },
@@ -411,7 +437,11 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::partial_eq_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "A",
+                "B"
+              ]
             }
           }
         }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,6 +121,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -154,6 +157,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-call_allocates_fail/test.rs",
+                    "line": 35,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "&F",
+              "(u64,)",
+              "u64"
+            ]
+          }
+        },
+        {
+          "not": {
+            "call_allocates": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/allocates-aa80df38783831df-call_allocates_fail/test.rs",
         "line": 33,
@@ -168,7 +213,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -256,7 +301,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 1,
+                  "id": 2,
                   "free_vars": [],
                   "site": {
                     "file": "<test_inputs>/allocates-aa80df38783831df-call_allocates_fail/test.rs",
@@ -271,6 +316,9 @@
                 "int": "3"
               }
             }
+          ],
+          "typ_args": [
+            "FnDef(test_crate::one)"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-call_allocates_fail/test.rs",

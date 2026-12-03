@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -113,6 +113,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -170,6 +173,9 @@
                 {
                   "var": "a"
                 }
+              ],
+              "typ_args": [
+                "A"
               ]
             }
           },

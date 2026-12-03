@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -90,6 +90,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "x"
+            },
+            {
+              "int": "1000"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 32,
@@ -157,6 +169,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "b"
+            },
+            {
+              "int": "1000"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 39,
@@ -189,6 +213,12 @@
                 }
               }
             }
+          ],
+          "typ_args": [
+            "u64",
+            "alloc::alloc::Global",
+            "u64",
+            "FnDef(test_crate::double)"
           ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
@@ -300,6 +330,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>",
+                "alloc::alloc::Global",
+                "usize",
+                "FnDef(test_crate::len_of)"
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                 "line": 56,
@@ -335,6 +371,12 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, alloc::alloc::Global>",
+                "alloc::alloc::Global",
+                "usize",
+                "FnDef(test_crate::len_of)"
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
@@ -438,6 +480,12 @@
               }
             }
           ],
+          "typ_args": [
+            "u64",
+            "alloc::alloc::Global",
+            "u128",
+            "FnDef(test_crate::widen)"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 73,
@@ -525,6 +573,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u8",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 50,
@@ -592,6 +644,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "b"
+            },
+            {
+              "int": "1000"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 59,
@@ -624,6 +688,12 @@
                 }
               }
             }
+          ],
+          "typ_args": [
+            "u64",
+            "alloc::alloc::Global",
+            "u64",
+            "FnDef(test_crate::double)"
           ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
@@ -736,6 +806,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -751,13 +827,19 @@
                         {
                           "app": {
                             "fun": "vstd::layout::size_of",
-                            "args": []
+                            "args": [],
+                            "typ_args": [
+                              "T"
+                            ]
                           }
                         },
                         {
                           "app": {
                             "fun": "vstd::layout::size_of",
-                            "args": []
+                            "args": [],
+                            "typ_args": [
+                              "U"
+                            ]
                           }
                         }
                       ]
@@ -767,13 +849,19 @@
                         {
                           "app": {
                             "fun": "vstd::layout::align_of",
-                            "args": []
+                            "args": [],
+                            "typ_args": [
+                              "T"
+                            ]
                           }
                         },
                         {
                           "app": {
                             "fun": "vstd::layout::align_of",
-                            "args": []
+                            "args": [],
+                            "typ_args": [
+                              "U"
+                            ]
                           }
                         }
                       ]
@@ -804,13 +892,19 @@
                             {
                               "app": {
                                 "fun": "vstd::layout::size_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "T"
+                                ]
                               }
                             },
                             {
                               "app": {
                                 "fun": "vstd::layout::size_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "U"
+                                ]
                               }
                             }
                           ]
@@ -820,13 +914,19 @@
                             {
                               "app": {
                                 "fun": "vstd::layout::align_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "T"
+                                ]
                               }
                             },
                             {
                               "app": {
                                 "fun": "vstd::layout::align_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "U"
+                                ]
                               }
                             }
                           ]
@@ -848,6 +948,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -919,13 +1022,19 @@
                             {
                               "app": {
                                 "fun": "vstd::layout::size_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "T"
+                                ]
                               }
                             },
                             {
                               "app": {
                                 "fun": "vstd::layout::size_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "U"
+                                ]
                               }
                             }
                           ]
@@ -935,13 +1044,19 @@
                             {
                               "app": {
                                 "fun": "vstd::layout::align_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "T"
+                                ]
                               }
                             },
                             {
                               "app": {
                                 "fun": "vstd::layout::align_of",
-                                "args": []
+                                "args": [],
+                                "typ_args": [
+                                  "U"
+                                ]
                               }
                             }
                           ]
@@ -973,6 +1088,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -986,6 +1104,36 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 5,
+                  "free_vars": [
+                    "this"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/rust_1_100.rs",
+                    "line": 545,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(T,)",
+              "U"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 540,
@@ -1026,6 +1174,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1052,7 +1206,14 @@
                       {
                         "var": "this"
                       }
-                    ]
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": "0"
+                    }
                   }
                 },
                 {
@@ -1062,6 +1223,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1134,7 +1298,14 @@
                       {
                         "var": "this"
                       }
-                    ]
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": "0"
+                    }
                   }
                 },
                 {
@@ -1154,6 +1325,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1167,6 +1341,36 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 6,
+                  "free_vars": [
+                    "this"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/rust_1_100.rs",
+                    "line": 570,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(&T,)",
+              "U"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 565,
@@ -1207,6 +1411,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A",
+        "U",
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1233,7 +1443,14 @@
                       {
                         "var": "this"
                       }
-                    ]
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": "0"
+                    }
                   }
                 },
                 {
@@ -1243,6 +1460,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1315,7 +1535,14 @@
                       {
                         "var": "this"
                       }
-                    ]
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": "0"
+                    }
                   }
                 },
                 {
@@ -1335,6 +1562,9 @@
                       {
                         "var": "f"
                       }
+                    ],
+                    "typ_args": [
+                      "F"
                     ]
                   }
                 }
@@ -1348,6 +1578,36 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 7,
+                  "free_vars": [
+                    "this"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/rust_1_100.rs",
+                    "line": 585,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "F",
+              "(&T,)",
+              "U"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 580,
@@ -1379,6 +1639,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -157,6 +157,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -563,6 +566,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "X"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -629,6 +635,9 @@
                 "int": "3"
               }
             }
+          ],
+          "typ_args": [
+            "X"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",

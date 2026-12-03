@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -126,6 +126,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -179,6 +182,9 @@
               }
             }
           ],
+          "typ_args": [
+            "T"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
             "line": 44,
@@ -212,6 +218,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -270,6 +279,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "T"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
                 "line": 49,
@@ -292,6 +304,9 @@
                     "var": "a"
                   }
                 }
+              ],
+              "typ_args": [
+                "T"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
@@ -328,6 +343,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -383,6 +401,9 @@
                 "var": "a"
               }
             }
+          ],
+          "typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
@@ -491,6 +512,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
                 "line": 59,
@@ -513,6 +537,9 @@
                     "var": "f"
                   }
                 }
+              ],
+              "typ_args": [
+                "f64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
@@ -545,6 +572,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "bool"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
                 "line": 61,
@@ -567,6 +597,9 @@
                     "var": "l"
                   }
                 }
+              ],
+              "typ_args": [
+                "test_crate::L"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
@@ -667,6 +700,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
                 "line": 73,
@@ -689,6 +725,9 @@
                     "var": "l"
                   }
                 }
+              ],
+              "typ_args": [
+                "test_crate::L"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
@@ -781,6 +820,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::L"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
             "line": 68,
@@ -816,6 +858,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -114,6 +114,9 @@
                     "int": "3"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
@@ -237,6 +240,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 67,
@@ -358,6 +364,9 @@
                     "int": "3"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
@@ -774,6 +783,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -889,7 +901,14 @@
                     }
                   }
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -958,7 +977,14 @@
                     }
                   }
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -1027,7 +1053,14 @@
                     }
                   }
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -1103,6 +1136,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 50,
@@ -1131,7 +1167,14 @@
                         }
                       }
                     }
-                  ]
+                  ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -1250,7 +1293,14 @@
                     }
                   }
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -1319,7 +1369,14 @@
                     }
                   }
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"

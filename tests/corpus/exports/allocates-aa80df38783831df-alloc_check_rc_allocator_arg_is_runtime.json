@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -110,6 +110,12 @@
               }
             }
           ],
+          "typ_args": [
+            "core::option::Option<Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>>"
+          ],
+          "resolved_typ_args": [
+            "Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_allocator_arg_is_runtime/test.rs",
             "line": 48,
@@ -145,6 +151,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -209,6 +218,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -224,6 +236,9 @@
                       {
                         "var": "opt"
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -256,7 +271,10 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::clone_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -269,6 +287,9 @@
                           {
                             "var": "opt"
                           }
+                        ],
+                        "typ_args": [
+                          "T"
                         ]
                       }
                     },
@@ -310,7 +331,10 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::clone_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
             }
           }
         }
@@ -333,6 +357,27 @@
     {
       "datatype": "test_crate::MyA",
       "drop_glue": []
+    }
+  ],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "params": [
+        "option"
+      ],
+      "body": {
+        "opaque": {
+          "id": 2,
+          "free_vars": [
+            "option"
+          ],
+          "site": {
+            "file": "vstd/std_specs/option.rs",
+            "line": 119,
+            "col": 5
+          }
+        }
+      }
     }
   ]
 }

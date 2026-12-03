@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -99,6 +99,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
+                              "line": 30,
+                              "col": 42
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<Box<u64, alloc::alloc::Global>, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "Box<u64, alloc::alloc::Global>"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
         "line": 30,
@@ -121,6 +163,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
                 "line": 31,
@@ -141,7 +186,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "v"
                       ],
@@ -161,7 +206,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
@@ -171,6 +216,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
@@ -209,6 +257,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -302,6 +353,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -330,7 +384,7 @@
                             "args": [
                               {
                                 "opaque": {
-                                  "id": 2,
+                                  "id": 3,
                                   "free_vars": [
                                     "self"
                                   ],
@@ -341,15 +395,24 @@
                                   }
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, alloc::alloc::Global>"
                             ]
                           }
                         },
                         {
                           "var": "i"
                         }
+                      ],
+                      "typ_args": [
+                        "T"
                       ]
                     }
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -383,7 +446,7 @@
                             "args": [
                               {
                                 "opaque": {
-                                  "id": 3,
+                                  "id": 5,
                                   "free_vars": [
                                     "self"
                                   ],
@@ -394,15 +457,24 @@
                                   }
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, alloc::alloc::Global>"
                             ]
                           }
                         },
                         {
                           "var": "i"
                         }
+                      ],
+                      "typ_args": [
+                        "T"
                       ]
                     }
                   }
+                ],
+                "typ_args": [
+                  "T"
                 ]
               }
             }
@@ -414,6 +486,39 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/pervasive.rs",
+                        "line": 412,
+                        "col": 17
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "alloc::alloc::Global"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/pervasive.rs",
         "line": 410,

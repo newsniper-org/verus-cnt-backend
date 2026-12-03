@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -120,6 +120,12 @@
               }
             }
           ],
+          "typ_args": [
+            "core::ops::range::Range<char>"
+          ],
+          "resolved_typ_args": [
+            "char"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 35,
@@ -219,6 +225,13 @@
                 "var": "k"
               }
             }
+          ],
+          "typ_args": [
+            "u64",
+            "u64",
+            "std::hash::random::RandomState",
+            "alloc::alloc::Global",
+            "u64"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
@@ -320,6 +333,13 @@
               }
             }
           ],
+          "typ_args": [
+            "alloc::string::String",
+            "u64",
+            "std::hash::random::RandomState",
+            "alloc::alloc::Global",
+            "StrSlice"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 53,
@@ -417,6 +437,12 @@
               }
             }
           ],
+          "typ_args": [
+            "core::ops::range::Range<u8>"
+          ],
+          "resolved_typ_args": [
+            "u8"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 41,
@@ -452,6 +478,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "A"
       ],
       "row": {
         "closed": {
@@ -516,6 +545,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -539,6 +571,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "Self%"
                 ]
               }
             }
@@ -564,6 +599,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "Self%"
                 ]
               }
             }
@@ -600,6 +638,9 @@
                       }
                     }
                   }
+                ],
+                "typ_args": [
+                  "Self%"
                 ]
               }
             }
@@ -651,6 +692,13 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A",
+        "Q"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -667,6 +715,10 @@
                   {
                     "var": "k"
                   }
+                ],
+                "typ_args": [
+                  "Q",
+                  "std::collections::hash::map::HashMap<Key, Value, S, A>"
                 ]
               }
             }
@@ -694,6 +746,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+            "args": [],
+            "typ_args": [
+              "Key",
+              "Q"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 1065,

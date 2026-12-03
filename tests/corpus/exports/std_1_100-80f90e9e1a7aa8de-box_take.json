@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -110,6 +110,10 @@
               }
             }
           ],
+          "typ_args": [
+            "u64",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_take/test.rs",
             "line": 34,
@@ -145,6 +149,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {

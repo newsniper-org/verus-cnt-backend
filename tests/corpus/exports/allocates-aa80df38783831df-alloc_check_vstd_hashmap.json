@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -125,6 +125,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u32",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global",
+                "u32"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 43,
@@ -157,6 +164,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "&u8"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -277,6 +287,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 35,
@@ -314,6 +330,11 @@
                     "int": "3"
                   }
                 }
+              ],
+              "typ_args": [
+                "u32",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -361,6 +382,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global",
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 37,
@@ -406,6 +434,12 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u32",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global",
+                "u32"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -518,6 +552,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 49,
@@ -561,6 +601,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 50,
@@ -598,6 +644,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -683,6 +732,13 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A",
+        "Q"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -699,6 +755,10 @@
                   {
                     "var": "k"
                   }
+                ],
+                "typ_args": [
+                  "Q",
+                  "std::collections::hash::map::HashMap<Key, Value, S, A>"
                 ]
               }
             }
@@ -726,6 +786,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+            "args": [],
+            "typ_args": [
+              "Key",
+              "Q"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 1065,
@@ -766,6 +838,13 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A",
+        "Q"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -782,6 +861,10 @@
                   {
                     "var": "k"
                   }
+                ],
+                "typ_args": [
+                  "Q",
+                  "std::collections::hash::map::HashMap<Key, Value, S, A>"
                 ]
               }
             }
@@ -809,6 +892,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+            "args": [],
+            "typ_args": [
+              "Key",
+              "Q"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 1167,
@@ -857,6 +952,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -888,6 +989,10 @@
                       {
                         "var": "k"
                       }
+                    ],
+                    "typ_args": [
+                      "std::collections::hash::map::HashMap<Key, Value, S, A>",
+                      "Key"
                     ]
                   }
                 }
@@ -957,6 +1062,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "S",
+        "A",
+        "Q"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -973,6 +1084,10 @@
                   {
                     "var": "k"
                   }
+                ],
+                "typ_args": [
+                  "Q",
+                  "std::collections::hash::set::HashSet<Key, S, A>"
                 ]
               }
             }
@@ -1000,6 +1115,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+            "args": [],
+            "typ_args": [
+              "Key",
+              "Q"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 1802,
@@ -1040,6 +1167,11 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "S",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1071,6 +1203,10 @@
                       {
                         "var": "k"
                       }
+                    ],
+                    "typ_args": [
+                      "std::collections::hash::set::HashSet<Key, S, A>",
+                      "Key"
                     ]
                   }
                 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -112,6 +112,12 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                 "line": 45,
@@ -134,6 +140,12 @@
                     "var": "h"
                   }
                 }
+              ],
+              "typ_args": [
+                "u8",
+                "u8",
+                "std::hash::random::RandomState",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
@@ -204,6 +216,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "d"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                              "line": 33,
+                              "col": 14
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::collections::vec_deque::VecDeque<u8, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
         "line": 32,
@@ -223,7 +277,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "d"
                       ],
@@ -240,6 +294,10 @@
                     "int": "1"
                   }
                 }
+              ],
+              "typ_args": [
+                "u8",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
@@ -261,7 +319,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "d"
                       ],
@@ -278,6 +336,10 @@
                     "int": "2"
                   }
                 }
+              ],
+              "typ_args": [
+                "u8",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
@@ -299,7 +361,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [
                         "d"
                       ],
@@ -311,6 +373,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
@@ -332,7 +398,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 4,
                       "free_vars": [
                         "d"
                       ],
@@ -344,6 +410,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u8",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
@@ -382,6 +452,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -458,6 +532,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -543,6 +621,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -627,6 +709,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -703,6 +789,12 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -778,6 +870,12 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A"
       ],
       "row": {
         "closed": {

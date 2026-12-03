@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -65,6 +65,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "F"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -98,6 +101,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::pervasive::FnWithRequiresEnsures::requires",
+            "args": [
+              {
+                "var": "f"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "x"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                    "line": 44,
+                    "col": 20
+                  }
+                }
+              }
+            ],
+            "typ_args": [
+              "&F",
+              "(u64,)",
+              "u64"
+            ]
+          }
+        },
+        {
+          "not": {
+            "call_allocates": {
+              "param": "f",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            }
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
         "line": 42,
@@ -112,7 +157,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 0,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -272,7 +317,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "c"
                       ],
@@ -289,6 +334,9 @@
                     "int": "3"
                   }
                 }
+              ],
+              "typ_args": [
+                "AnonymousClosure(Fn)(u64) -> u64"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
@@ -310,7 +358,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
@@ -325,6 +373,9 @@
                     "int": "4"
                   }
                 }
+              ],
+              "typ_args": [
+                "FnDef(test_crate::zero)"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
@@ -346,7 +397,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 4,
                       "free_vars": [
                         "a"
                       ],
@@ -361,7 +412,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 5,
                       "free_vars": [
                         "b"
                       ],

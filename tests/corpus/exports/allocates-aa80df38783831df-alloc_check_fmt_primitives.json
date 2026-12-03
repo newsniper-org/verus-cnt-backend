@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -130,6 +130,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
@@ -162,6 +165,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "bool"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
@@ -196,6 +202,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
@@ -229,6 +238,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u8"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
@@ -261,6 +273,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "char"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
@@ -307,6 +322,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "18",
+                "5"
               ],
               "site": {
                 "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -484,6 +503,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "N",
+        "M"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -559,6 +582,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -636,6 +662,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -712,6 +741,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -787,6 +819,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {

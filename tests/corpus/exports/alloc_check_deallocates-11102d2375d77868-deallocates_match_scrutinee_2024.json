@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -114,7 +114,14 @@
                 {
                   "var": "b"
                 }
-              ]
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -220,6 +227,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 46,
@@ -308,7 +319,14 @@
                                     }
                                   }
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           {
@@ -433,6 +451,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 64,
@@ -523,7 +545,14 @@
                                         }
                                       }
                                     }
-                                  ]
+                                  ],
+                                  "typ_args": [
+                                    "Box<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "1",
+                                    "hi": "1"
+                                  }
                                 }
                               },
                               {
@@ -558,6 +587,10 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "Box<u64, alloc::alloc::Global>",
+                            "alloc::alloc::Global"
                           ],
                           "site": {
                             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
@@ -647,7 +680,14 @@
                                                 }
                                               }
                                             }
-                                          ]
+                                          ],
+                                          "typ_args": [
+                                            "Box<u64, alloc::alloc::Global>"
+                                          ],
+                                          "bound": {
+                                            "lo": "1",
+                                            "hi": "1"
+                                          }
                                         }
                                       },
                                       {
@@ -769,6 +809,10 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
@@ -899,7 +943,14 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "typ_args": [
+                        "Box<u64, alloc::alloc::Global>"
+                      ],
+                      "bound": {
+                        "lo": "1",
+                        "hi": "1"
+                      }
                     }
                   },
                   {
@@ -1012,6 +1063,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 34,
@@ -1100,7 +1155,14 @@
                                     }
                                   }
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           {
@@ -1372,6 +1434,10 @@
                       }
                     }
                   ],
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>",
+                    "alloc::alloc::Global"
+                  ],
                   "site": {
                     "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                     "line": 73,
@@ -1484,7 +1550,14 @@
                                 }
                               }
                             }
-                          ]
+                          ],
+                          "typ_args": [
+                            "Box<u64, alloc::alloc::Global>"
+                          ],
+                          "bound": {
+                            "lo": "1",
+                            "hi": "1"
+                          }
                         }
                       },
                       {
@@ -1599,6 +1672,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 38,
@@ -1711,7 +1788,14 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "typ_args": [
+                        "Box<u64, alloc::alloc::Global>"
+                      ],
+                      "bound": {
+                        "lo": "1",
+                        "hi": "1"
+                      }
                     }
                   },
                   {
@@ -1824,6 +1908,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "(Box<u64, alloc::alloc::Global>, bool)",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 55,
@@ -1912,7 +2000,14 @@
                                     }
                                   }
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           {
@@ -2029,6 +2124,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 59,
@@ -2129,7 +2228,14 @@
                             }
                           }
                         }
-                      ]
+                      ],
+                      "typ_args": [
+                        "Box<u64, alloc::alloc::Global>"
+                      ],
+                      "bound": {
+                        "lo": "1",
+                        "hi": "1"
+                      }
                     }
                   },
                   {
@@ -2242,6 +2348,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 42,
@@ -2330,7 +2439,14 @@
                                     }
                                   }
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           {
@@ -2415,6 +2531,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 50,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
+                              "line": 79,
+                              "col": 14
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>), alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>)"
+                ]
+              }
+            },
+            {
+              "int": "100"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
         "line": 78,
@@ -2441,7 +2599,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 50,
+                          "id": 51,
                           "free_vars": [
                             "v"
                           ],
@@ -2453,6 +2611,10 @@
                         }
                       }
                     }
+                  ],
+                  "typ_args": [
+                    "(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>)",
+                    "alloc::alloc::Global"
                   ],
                   "site": {
                     "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
@@ -2483,7 +2645,7 @@
                                 {
                                   "term": {
                                     "opaque": {
-                                      "id": 51,
+                                      "id": 52,
                                       "free_vars": [
                                         "x"
                                       ],
@@ -2511,7 +2673,7 @@
                                 "ite": [
                                   {
                                     "opaque": {
-                                      "id": 52,
+                                      "id": 53,
                                       "free_vars": [
                                         "tmp"
                                       ],
@@ -2528,7 +2690,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 53,
+                                            "id": 54,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -2539,7 +2701,14 @@
                                             }
                                           }
                                         }
-                                      ]
+                                      ],
+                                      "typ_args": [
+                                        "Box<u64, alloc::alloc::Global>"
+                                      ],
+                                      "bound": {
+                                        "lo": "1",
+                                        "hi": "1"
+                                      }
                                     }
                                   },
                                   {
@@ -2566,7 +2735,7 @@
                                 "ite": [
                                   {
                                     "opaque": {
-                                      "id": 54,
+                                      "id": 55,
                                       "free_vars": [
                                         "tmp"
                                       ],
@@ -2583,7 +2752,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 55,
+                                            "id": 56,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -2594,7 +2763,14 @@
                                             }
                                           }
                                         }
-                                      ]
+                                      ],
+                                      "typ_args": [
+                                        "Box<u64, alloc::alloc::Global>"
+                                      ],
+                                      "bound": {
+                                        "lo": "1",
+                                        "hi": "1"
+                                      }
                                     }
                                   },
                                   {
@@ -2612,7 +2788,7 @@
                                 "ite": [
                                   {
                                     "opaque": {
-                                      "id": 56,
+                                      "id": 57,
                                       "free_vars": [
                                         "tmp"
                                       ],
@@ -2629,7 +2805,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 57,
+                                            "id": 58,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -2640,7 +2816,14 @@
                                             }
                                           }
                                         }
-                                      ]
+                                      ],
+                                      "typ_args": [
+                                        "Box<u64, alloc::alloc::Global>"
+                                      ],
+                                      "bound": {
+                                        "lo": "1",
+                                        "hi": "1"
+                                      }
                                     }
                                   },
                                   {
@@ -2691,6 +2874,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -2767,6 +2954,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -2890,6 +3080,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>",
+                "alloc::alloc::Global"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 92,
@@ -2978,7 +3172,14 @@
                                     }
                                   }
                                 }
-                              ]
+                              ],
+                              "typ_args": [
+                                "Box<u64, alloc::alloc::Global>"
+                              ],
+                              "bound": {
+                                "lo": "1",
+                                "hi": "1"
+                              }
                             }
                           },
                           {

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -202,6 +202,10 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::L",
+            "test_crate::L"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers_missing_rejected/test.rs",
             "line": 42,
@@ -245,6 +249,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%",
+        "Rhs"
       ],
       "row": {
         "closed": {

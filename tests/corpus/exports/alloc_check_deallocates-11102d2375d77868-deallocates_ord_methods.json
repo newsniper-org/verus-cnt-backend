@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,6 +123,9 @@
               }
             }
           ],
+          "typ_args": [
+            "usize"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
             "line": 35,
@@ -232,6 +235,9 @@
               }
             }
           ],
+          "typ_args": [
+            "i32"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
             "line": 42,
@@ -317,6 +323,18 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "var": "b"
+            },
+            {
+              "var": "c"
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
         "line": 46,
@@ -346,6 +364,9 @@
                 "var": "c"
               }
             }
+          ],
+          "typ_args": [
+            "usize"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
@@ -448,6 +469,9 @@
                 "var": "b"
               }
             }
+          ],
+          "typ_args": [
+            "u8"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
@@ -569,6 +593,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "bool"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
                 "line": 59,
@@ -597,6 +624,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "char",
+                "char"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
                 "line": 59,
@@ -624,6 +655,9 @@
                     "var": "d"
                   }
                 }
+              ],
+              "typ_args": [
+                "char"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",
@@ -679,6 +713,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -710,6 +747,32 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::cmp::PartialOrdSpec::obeys_partial_cmp_spec",
+            "args": [],
+            "typ_args": [
+              "Self%",
+              "Self%"
+            ]
+          }
+        },
+        {
+          "opaque": {
+            "id": 0,
+            "free_vars": [
+              "max",
+              "min"
+            ],
+            "site": {
+              "file": "vstd/std_specs/cmp.rs",
+              "line": 176,
+              "col": 13
+            }
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/cmp.rs",
         "line": 172,
@@ -749,6 +812,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -821,6 +887,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -891,6 +960,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%",
+        "Rhs"
       ],
       "row": {
         "closed": {

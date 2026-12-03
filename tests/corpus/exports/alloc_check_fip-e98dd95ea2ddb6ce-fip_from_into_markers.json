@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -126,6 +126,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "U"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -181,6 +185,10 @@
               }
             }
           ],
+          "typ_args": [
+            "U",
+            "T"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 61,
@@ -214,6 +222,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {
@@ -270,6 +282,14 @@
               }
             }
           ],
+          "typ_args": [
+            "T",
+            "U"
+          ],
+          "resolved_typ_args": [
+            "T",
+            "U"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 56,
@@ -303,6 +323,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {
@@ -359,6 +383,10 @@
               }
             }
           ],
+          "typ_args": [
+            "T",
+            "U"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 66,
@@ -392,6 +420,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {
@@ -448,6 +480,10 @@
               }
             }
           ],
+          "typ_args": [
+            "T",
+            "U"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 76,
@@ -481,6 +517,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {
@@ -537,6 +577,14 @@
               }
             }
           ],
+          "typ_args": [
+            "T",
+            "U"
+          ],
+          "resolved_typ_args": [
+            "T",
+            "U"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 71,
@@ -570,6 +618,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {
@@ -623,6 +675,14 @@
                 "var": "t"
               }
             }
+          ],
+          "typ_args": [
+            "T",
+            "U"
+          ],
+          "resolved_typ_args": [
+            "T",
+            "U"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -739,6 +799,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::A",
+                "test_crate::B"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
                 "line": 81,
@@ -762,6 +826,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::A",
+                "test_crate::B"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
                 "line": 82,
@@ -784,6 +852,10 @@
                     "var": "n"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -818,6 +890,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
                 "line": 84,
@@ -840,6 +916,10 @@
                     "var": "a3"
                   }
                 }
+              ],
+              "typ_args": [
+                "test_crate::A",
+                "test_crate::B"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -929,6 +1009,10 @@
                 "var": "a"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::A",
+            "test_crate::B"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -1037,6 +1121,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::A",
+                "test_crate::B"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
                 "line": 91,
@@ -1060,6 +1148,10 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::A",
+                "test_crate::B"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
                 "line": 92,
@@ -1082,6 +1174,10 @@
                     "var": "a3"
                   }
                 }
+              ],
+              "typ_args": [
+                "test_crate::A",
+                "test_crate::B"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -1120,6 +1216,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%",
+        "T"
       ],
       "row": {
         "closed": {
@@ -1184,6 +1284,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1246,6 +1350,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {

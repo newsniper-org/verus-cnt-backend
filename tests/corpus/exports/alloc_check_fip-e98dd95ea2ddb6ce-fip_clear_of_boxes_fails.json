@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -122,6 +122,10 @@
               }
             }
           ],
+          "typ_args": [
+            "Box<u64, alloc::alloc::Global>",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clear_of_boxes_fails/test.rs",
             "line": 32,
@@ -157,6 +161,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -202,9 +210,15 @@
                                         }
                                       }
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::Vec<T, A>"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         }
@@ -213,7 +227,10 @@
                     {
                       "app": {
                         "fun": "vstd::alloc_check::drop_may_deallocate",
-                        "args": []
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ]
                       }
                     }
                   ]
@@ -239,9 +256,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -289,9 +312,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -300,7 +329,10 @@
             {
               "app": {
                 "fun": "vstd::alloc_check::drop_may_deallocate",
-                "args": []
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
               }
             }
           ]

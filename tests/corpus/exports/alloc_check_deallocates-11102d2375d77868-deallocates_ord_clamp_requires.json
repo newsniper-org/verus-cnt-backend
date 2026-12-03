@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -194,6 +194,9 @@
               }
             }
           ],
+          "typ_args": [
+            "usize"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_clamp_requires/test.rs",
             "line": 34,
@@ -246,6 +249,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -277,6 +283,32 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::cmp::PartialOrdSpec::obeys_partial_cmp_spec",
+            "args": [],
+            "typ_args": [
+              "Self%",
+              "Self%"
+            ]
+          }
+        },
+        {
+          "opaque": {
+            "id": 0,
+            "free_vars": [
+              "max",
+              "min"
+            ],
+            "site": {
+              "file": "vstd/std_specs/cmp.rs",
+              "line": 176,
+              "col": 13
+            }
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/cmp.rs",
         "line": 172,

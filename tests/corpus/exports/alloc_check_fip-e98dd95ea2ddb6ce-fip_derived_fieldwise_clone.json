@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -126,6 +126,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -190,6 +193,9 @@
                 }
               }
             }
+          ],
+          "typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -292,6 +298,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u32"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
                 "line": 54,
@@ -324,6 +333,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "bool"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -358,6 +370,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "test_crate::C"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
                 "line": 54,
@@ -390,6 +405,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "f64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -426,6 +444,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -481,6 +502,12 @@
                 "var": "e"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::E<T>"
+          ],
+          "resolved_typ_args": [
+            "T"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -569,6 +596,12 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::E<u8>"
+          ],
+          "resolved_typ_args": [
+            "u8"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
             "line": 71,
@@ -624,9 +657,15 @@
                                 {
                                   "var": "s"
                                 }
+                              ],
+                              "typ_args": [
+                                "[test_crate::P]"
                               ]
                             }
                           }
+                        ],
+                        "typ_args": [
+                          "test_crate::P"
                         ]
                       }
                     },
@@ -686,6 +725,9 @@
                 "var": "s"
               }
             }
+          ],
+          "typ_args": [
+            "test_crate::P"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -776,6 +818,9 @@
               }
             }
           ],
+          "typ_args": [
+            "test_crate::P"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
             "line": 76,
@@ -812,6 +857,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -835,9 +883,15 @@
                                     {
                                       "var": "slice"
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "[T]"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         },
@@ -865,6 +919,9 @@
                             {
                               "var": "slice"
                             }
+                          ],
+                          "typ_args": [
+                            "[T]"
                           ]
                         }
                       },
@@ -879,12 +936,21 @@
                                   {
                                     "var": "slice"
                                   }
+                                ],
+                                "typ_args": [
+                                  "[T]"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -901,7 +967,10 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::clone_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -916,6 +985,9 @@
                             {
                               "var": "slice"
                             }
+                          ],
+                          "typ_args": [
+                            "[T]"
                           ]
                         }
                       },
@@ -930,12 +1002,21 @@
                                   {
                                     "var": "slice"
                                   }
+                                ],
+                                "typ_args": [
+                                  "[T]"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -959,7 +1040,10 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::clone_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
             }
           }
         }
@@ -1000,6 +1084,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {

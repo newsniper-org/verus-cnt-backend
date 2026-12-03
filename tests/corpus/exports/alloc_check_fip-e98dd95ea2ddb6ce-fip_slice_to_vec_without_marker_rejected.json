@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -57,6 +57,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -112,6 +115,9 @@
               }
             }
           ],
+          "typ_args": [
+            "T"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_to_vec_without_marker_rejected/test.rs",
             "line": 33,
@@ -148,6 +154,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -171,9 +180,15 @@
                                     {
                                       "var": "slice"
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "[T]"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         },
@@ -201,6 +216,9 @@
                             {
                               "var": "slice"
                             }
+                          ],
+                          "typ_args": [
+                            "[T]"
                           ]
                         }
                       },
@@ -215,12 +233,21 @@
                                   {
                                     "var": "slice"
                                   }
+                                ],
+                                "typ_args": [
+                                  "[T]"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -237,7 +264,10 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::clone_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -252,6 +282,9 @@
                             {
                               "var": "slice"
                             }
+                          ],
+                          "typ_args": [
+                            "[T]"
                           ]
                         }
                       },
@@ -266,12 +299,21 @@
                                   {
                                     "var": "slice"
                                   }
+                                ],
+                                "typ_args": [
+                                  "[T]"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -295,7 +337,10 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::clone_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
             }
           }
         }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -241,6 +241,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -313,6 +316,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -407,6 +413,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "X"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -460,6 +469,9 @@
               }
             }
           ],
+          "typ_args": [
+            "X"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_impls/test.rs",
             "line": 39,
@@ -493,6 +505,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "X"
       ],
       "row": {
         "closed": {
@@ -553,6 +568,9 @@
                 "int": "3"
               }
             }
+          ],
+          "typ_args": [
+            "X"
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_impls/test.rs",

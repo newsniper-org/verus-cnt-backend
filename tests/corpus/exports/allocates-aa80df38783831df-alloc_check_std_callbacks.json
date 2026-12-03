@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -328,6 +328,14 @@
               }
             }
           ],
+          "typ_args": [
+            "&test_crate::Q",
+            "&test_crate::Q"
+          ],
+          "resolved_typ_args": [
+            "test_crate::Q",
+            "test_crate::Q"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
             "line": 84,
@@ -428,6 +436,14 @@
               }
             }
           ],
+          "typ_args": [
+            "&test_crate::Q",
+            "&test_crate::Q"
+          ],
+          "resolved_typ_args": [
+            "test_crate::Q",
+            "test_crate::Q"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
             "line": 90,
@@ -517,6 +533,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::result::Result<u8, test_crate::E1>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "test_crate::E1"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
                 "line": 54,
@@ -558,6 +581,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "core::result::Result<u8, test_crate::E2>",
+                            "core::result::Result<!, test_crate::E1>"
+                          ],
+                          "resolved_typ_args": [
+                            "u8",
+                            "test_crate::E1",
+                            "test_crate::E2"
                           ],
                           "site": {
                             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
@@ -665,6 +697,13 @@
                   }
                 }
               ],
+              "typ_args": [
+                "core::result::Result<u8, test_crate::E1>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "test_crate::E1"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
                 "line": 61,
@@ -706,6 +745,15 @@
                                 }
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "core::result::Result<u8, test_crate::E2>",
+                            "core::result::Result<!, test_crate::E1>"
+                          ],
+                          "resolved_typ_args": [
+                            "u8",
+                            "test_crate::E1",
+                            "test_crate::E2"
                           ],
                           "site": {
                             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
@@ -811,6 +859,13 @@
               }
             }
           ],
+          "typ_args": [
+            "alloc::vec::Vec<test_crate::C, alloc::alloc::Global>"
+          ],
+          "resolved_typ_args": [
+            "test_crate::C",
+            "alloc::alloc::Global"
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
             "line": 111,
@@ -847,6 +902,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -870,9 +929,15 @@
                                     {
                                       "var": "vec"
                                     }
+                                  ],
+                                  "typ_args": [
+                                    "alloc::vec::Vec<T, A>"
                                   ]
                                 }
                               }
+                            ],
+                            "typ_args": [
+                              "T"
                             ]
                           }
                         },
@@ -900,6 +965,9 @@
                             {
                               "var": "vec"
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       },
@@ -914,12 +982,21 @@
                                   {
                                     "var": "vec"
                                   }
+                                ],
+                                "typ_args": [
+                                  "alloc::vec::Vec<T, A>"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 }
@@ -936,7 +1013,10 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::clone_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -951,6 +1031,9 @@
                             {
                               "var": "vec"
                             }
+                          ],
+                          "typ_args": [
+                            "alloc::vec::Vec<T, A>"
                           ]
                         }
                       },
@@ -965,12 +1048,21 @@
                                   {
                                     "var": "vec"
                                   }
+                                ],
+                                "typ_args": [
+                                  "alloc::vec::Vec<T, A>"
                                 ]
                               }
                             }
+                          ],
+                          "typ_args": [
+                            "T"
                           ]
                         }
                       }
+                    ],
+                    "typ_args": [
+                      "T"
                     ]
                   }
                 },
@@ -994,7 +1086,10 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::clone_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
             }
           }
         }
@@ -1035,6 +1130,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -1107,6 +1205,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "Rhs"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1178,6 +1280,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "A",
+        "B"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1209,7 +1315,11 @@
                   "not": {
                     "app": {
                       "fun": "vstd::alloc_check::partial_eq_is_fip",
-                      "args": []
+                      "args": [],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
                     }
                   }
                 },
@@ -1247,7 +1357,11 @@
           "not": {
             "app": {
               "fun": "vstd::alloc_check::partial_eq_is_fip",
-              "args": []
+              "args": [],
+              "typ_args": [
+                "A",
+                "B"
+              ]
             }
           }
         }
@@ -1289,6 +1403,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "R"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1326,6 +1444,10 @@
                 {
                   "var": "residual"
                 }
+              ],
+              "typ_args": [
+                "Self%",
+                "R"
               ]
             }
           }
@@ -1362,6 +1484,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -1400,6 +1525,9 @@
                 {
                   "var": "self"
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ]
             }
           }
@@ -1436,6 +1564,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "E"
       ],
       "row": {
         "closed": {
@@ -1487,6 +1619,9 @@
                 {
                   "var": "self"
                 }
+              ],
+              "typ_args": [
+                "Self%"
               ]
             }
           }
@@ -1523,6 +1658,11 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "E",
+        "F"
       ],
       "row": {
         "closed": {
@@ -1604,6 +1744,10 @@
                 {
                   "var": "residual"
                 }
+              ],
+              "typ_args": [
+                "Self%",
+                "R"
               ]
             }
           }

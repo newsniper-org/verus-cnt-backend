@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -57,6 +57,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -92,6 +95,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "int": "1"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                              "line": 40,
+                              "col": 14
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
         "line": 39,
@@ -111,7 +156,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "v"
                       ],
@@ -126,7 +171,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
@@ -136,6 +181,15 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "alloc::vec::Vec<T, alloc::alloc::Global>",
+                "core::ops::range::Range<usize>"
+              ],
+              "resolved_typ_args": [
+                "T",
+                "core::ops::range::Range<usize>",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
@@ -157,7 +211,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [
                         "s"
                       ],
@@ -169,6 +223,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "T"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
@@ -214,6 +271,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -249,6 +309,48 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "int": "1"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 4,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                              "line": 33,
+                              "col": 14
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
         "line": 32,
@@ -268,7 +370,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 5,
                       "free_vars": [
                         "v"
                       ],
@@ -285,6 +387,10 @@
                     "int": "0"
                   }
                 }
+              ],
+              "typ_args": [
+                "T",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
@@ -306,7 +412,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 6,
                       "free_vars": [
                         "v"
                       ],
@@ -321,7 +427,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 7,
                       "free_vars": [
                         "w"
                       ],
@@ -333,6 +439,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "T"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
@@ -379,6 +488,11 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "I",
+        "A"
       ],
       "row": {
         "closed": {
@@ -464,6 +578,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -548,6 +665,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "Self%",
+        "Idx"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -579,6 +700,35 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::core::IndexSpec::index_req",
+            "args": [
+              {
+                "opaque": {
+                  "id": 8,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/core.rs",
+                    "line": 68,
+                    "col": 13
+                  }
+                }
+              },
+              {
+                "var": "index"
+              }
+            ],
+            "typ_args": [
+              "Self%",
+              "Idx"
+            ]
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/core.rs",
         "line": 66,
@@ -610,6 +760,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -695,6 +848,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -739,6 +896,48 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 9,
+                            "free_vars": [
+                              "vec"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/vec.rs",
+                              "line": 80,
+                              "col": 13
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 78,

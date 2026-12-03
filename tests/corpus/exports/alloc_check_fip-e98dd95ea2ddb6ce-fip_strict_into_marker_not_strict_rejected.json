@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -57,6 +57,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "U"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -112,6 +116,14 @@
               }
             }
           ],
+          "typ_args": [
+            "T",
+            "U"
+          ],
+          "resolved_typ_args": [
+            "T",
+            "U"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_into_marker_not_strict_rejected/test.rs",
             "line": 34,
@@ -147,6 +159,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%",
+        "T"
       ],
       "row": {
         "closed": {
@@ -210,6 +226,10 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T",
+        "U"
       ],
       "row": {
         "closed": {

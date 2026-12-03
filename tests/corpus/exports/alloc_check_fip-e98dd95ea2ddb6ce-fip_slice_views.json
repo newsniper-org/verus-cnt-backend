@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -108,6 +108,58 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "var": "j"
+            }
+          ]
+        },
+        {
+          "lt": [
+            {
+              "var": "j"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "xs"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                              "line": 32,
+                              "col": 25
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "[u64]"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u64"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
         "line": 31,
@@ -127,7 +179,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "xs"
                       ],
@@ -144,6 +196,9 @@
                     "var": "j"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -165,7 +220,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "a",
                         "i"
@@ -181,7 +236,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [
                         "b"
                       ],
@@ -193,6 +248,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -273,6 +331,88 @@
         "kind": "may",
         "cond": null
       },
+      "requires": [
+        {
+          "le": [
+            {
+              "int": "2"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 4,
+                            "free_vars": [
+                              "xs"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                              "line": 42,
+                              "col": 14
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "[u64]"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u64"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "int": "1"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 5,
+                            "free_vars": [
+                              "v"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
+                              "line": 42,
+                              "col": 35
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u64, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u64"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
         "line": 41,
@@ -292,7 +432,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 6,
                       "free_vars": [
                         "xs"
                       ],
@@ -304,6 +444,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -325,7 +468,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 7,
                       "free_vars": [
                         "v"
                       ],
@@ -342,6 +485,10 @@
                     "int": "0"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -363,7 +510,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 8,
                       "free_vars": [
                         "v"
                       ],
@@ -380,6 +527,10 @@
                     "int": "0"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "alloc::alloc::Global"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -401,7 +552,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 9,
                       "free_vars": [
                         "xs"
                       ],
@@ -424,6 +575,9 @@
                   }
                 }
               ],
+              "typ_args": [
+                "u64"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
                 "line": 49,
@@ -444,7 +598,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 10,
                       "free_vars": [
                         "xs"
                       ],
@@ -456,6 +610,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -477,7 +634,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 11,
                       "free_vars": [
                         "xs"
                       ],
@@ -489,6 +646,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -510,7 +670,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 12,
                       "free_vars": [
                         "xs"
                       ],
@@ -522,6 +682,9 @@
                     }
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -565,7 +728,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 10,
+                      "id": 13,
                       "free_vars": [
                         "xs"
                       ],
@@ -582,6 +745,9 @@
                     "int": "1"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -610,7 +776,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 11,
+                              "id": 14,
                               "free_vars": [
                                 "p"
                               ],
@@ -625,7 +791,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 12,
+                              "id": 15,
                               "free_vars": [
                                 "q"
                               ],
@@ -637,6 +803,9 @@
                             }
                           }
                         }
+                      ],
+                      "typ_args": [
+                        "u64"
                       ],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -670,7 +839,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 13,
+                      "id": 16,
                       "free_vars": [
                         "xs"
                       ],
@@ -687,6 +856,10 @@
                     "int": "0"
                   }
                 }
+              ],
+              "typ_args": [
+                "u64",
+                "usize"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
@@ -755,6 +928,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -831,6 +1007,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -916,6 +1095,10 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T",
+        "I"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -991,6 +1174,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1076,6 +1262,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1120,6 +1309,22 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "opaque": {
+            "id": 17,
+            "free_vars": [
+              "mid",
+              "slice"
+            ],
+            "site": {
+              "file": "vstd/std_specs/slice.rs",
+              "line": 1039,
+              "col": 9
+            }
+          }
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 1037,
@@ -1159,6 +1364,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1236,6 +1444,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1311,6 +1522,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "T"
       ],
       "row": {
         "closed": {
@@ -1404,6 +1618,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "T"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -1448,6 +1665,88 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "a"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 18,
+                            "free_vars": [
+                              "slice"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/slice.rs",
+                              "line": 805,
+                              "col": 13
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "[T]"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "lt": [
+            {
+              "var": "b"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 19,
+                            "free_vars": [
+                              "slice"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/slice.rs",
+                              "line": 806,
+                              "col": 13
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "[T]"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 803,
@@ -1488,89 +1787,9 @@
           "grade": null
         }
       ],
-      "row": {
-        "closed": {
-          "alloc": {
-            "lo": {
-              "int": "0"
-            },
-            "hi": {
-              "int": "0"
-            }
-          },
-          "dealloc": {
-            "lo": {
-              "int": "0"
-            },
-            "hi": {
-              "int": "0"
-            }
-          },
-          "stack": {
-            "hi": null
-          }
-        },
-        "open_additive": [],
-        "open_max": [],
-        "residual": []
-      },
-      "may": {
-        "alloc": null,
-        "dealloc": {
-          "lt": [
-            {
-              "int": "0"
-            },
-            {
-              "int": "0"
-            }
-          ]
-        }
-      },
-      "terminates": true,
-      "unwind": {
-        "kind": "no_unwind",
-        "cond": null
-      },
-      "site": {
-        "file": "vstd/std_specs/vec.rs",
-        "line": 60,
-        "col": 1
-      },
-      "body": null
-    },
-    {
-      "id": "vstd::std_specs::vec::vec_index_mut",
-      "kind": "static",
-      "trait_method": null,
-      "mode": "exec",
-      "attrs": {
-        "fip": false,
-        "fip_strict": false,
-        "allocator_runtime": false,
-        "encapsulates_alloc": false,
-        "alloc_checked_crate": true,
-        "alloc_unmodeled_bounds": false,
-        "trusted_only": false,
-        "external_body": true
-      },
-      "params": [
-        {
-          "name": "vec",
-          "index": 0,
-          "mode": "exec",
-          "typ": "&mut alloc::vec::Vec<T, A>",
-          "callable": false,
-          "grade": null
-        },
-        {
-          "name": "i",
-          "index": 1,
-          "mode": "exec",
-          "typ": "usize",
-          "callable": false,
-          "grade": null
-        }
+      "typ_params": [
+        "T",
+        "A"
       ],
       "row": {
         "closed": {
@@ -1616,6 +1835,168 @@
         "kind": "no_unwind",
         "cond": null
       },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "vec"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "site": {
+        "file": "vstd/std_specs/vec.rs",
+        "line": 60,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_index_mut",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "vec",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut alloc::vec::Vec<T, A>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "i",
+          "index": 1,
+          "mode": "exec",
+          "typ": "usize",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "stack": {
+            "hi": null
+          }
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "i"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 20,
+                            "free_vars": [
+                              "vec"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/vec.rs",
+                              "line": 80,
+                              "col": 13
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 78,

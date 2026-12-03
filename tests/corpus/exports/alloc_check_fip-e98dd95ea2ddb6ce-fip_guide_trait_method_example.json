@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.0",
+  "version": "1.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -56,6 +56,9 @@
           "callable": false,
           "grade": null
         }
+      ],
+      "typ_params": [
+        "Self%"
       ],
       "row": {
         "closed": {
@@ -124,6 +127,9 @@
           "grade": null
         }
       ],
+      "typ_params": [
+        "S"
+      ],
       "row": {
         "closed": {
           "alloc": {
@@ -180,6 +186,9 @@
                     "var": "s"
                   }
                 }
+              ],
+              "typ_args": [
+                "S"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_guide_trait_method_example/test.rs",
