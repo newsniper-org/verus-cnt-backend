@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.1",
+  "version": "1.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -28,6 +28,34 @@
       "algebra": "MaxPlus",
       "kind": "max",
       "lower": "forbidden",
+      "scope": "global"
+    },
+    {
+      "name": "rc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "rc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
       "scope": "global"
     }
   ],
@@ -1171,6 +1199,40 @@
           },
           "stack": {
             "hi": null
+          },
+          "other": {
+            "arc_drop": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "arc_dup": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "rc_drop": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "rc_dup": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            }
           }
         },
         "open_additive": [],
@@ -1247,6 +1309,40 @@
           },
           "stack": {
             "hi": null
+          },
+          "other": {
+            "arc_drop": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "arc_dup": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "rc_drop": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "rc_dup": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            }
           }
         },
         "open_additive": [],
@@ -1323,6 +1419,40 @@
           },
           "stack": {
             "hi": null
+          },
+          "other": {
+            "arc_drop": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "arc_dup": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "rc_drop": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            },
+            "rc_dup": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            }
           }
         },
         "open_additive": [],

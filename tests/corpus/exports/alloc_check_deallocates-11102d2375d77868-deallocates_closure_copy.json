@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.1",
+  "version": "1.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -28,6 +28,34 @@
       "algebra": "MaxPlus",
       "kind": "max",
       "lower": "forbidden",
+      "scope": "global"
+    },
+    {
+      "name": "rc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "rc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
       "scope": "global"
     }
   ],
@@ -292,23 +320,65 @@
         "col": 1
       },
       "body": {
-        "charge": {
-          "label": "dealloc",
-          "amount": {
-            "app": {
-              "fun": "vstd::alloc_check::drop_deallocations",
-              "args": [
-                {
-                  "var": "f"
+        "seq": [
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "f"
+                    }
+                  ],
+                  "typ_args": [
+                    "F"
+                  ]
                 }
-              ],
-              "typ_args": [
-                "F"
-              ]
+              },
+              "origin": "implicit_drop"
             }
           },
-          "origin": "implicit_drop"
-        }
+          {
+            "charge": {
+              "label": "rc_drop",
+              "amount": {
+                "app": {
+                  "fun": "vstd::cnt::drop_rc_drops",
+                  "args": [
+                    {
+                      "var": "f"
+                    }
+                  ],
+                  "typ_args": [
+                    "F"
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_drop",
+              "amount": {
+                "app": {
+                  "fun": "vstd::cnt::drop_arc_drops",
+                  "args": [
+                    {
+                      "var": "f"
+                    }
+                  ],
+                  "typ_args": [
+                    "F"
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
       }
     },
     {
