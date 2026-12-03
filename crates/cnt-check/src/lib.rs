@@ -13,6 +13,7 @@
 //! The backend is outside Verus's trusted base: Verus decides. A `refuted` on a function that Verus
 //! verified is a bug here (or a path that Verus knows to be infeasible).
 
+pub mod decls;
 pub mod lin;
 
 use cnt_exchange::{Arg, Body, Callee, Exchange, FunctionRec, Interval, RowVar, Term};
@@ -52,6 +53,9 @@ pub struct LabelResult {
     pub label: String,
     #[serde(flatten)]
     pub verdict: Verdict,
+    /// The declarations (`decls`) that the verdict trusts: `id: why`
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub trusted: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -92,6 +96,10 @@ impl Cost {
 
 struct Checker<'a> {
     funs: HashMap<&'a str, &'a FunctionRec>,
+    /// Declarations of external functions, by id
+    decls: HashMap<&'a str, Vec<&'a decls::Decl>>,
+    /// The declarations used for the current function and label
+    trusted: BTreeSet<String>,
     /// Why some part of the cost was given up, for the current function and label
     reasons: BTreeSet<String>,
     /// The values of the conditions that the current case assumes (keyed by their JSON)
@@ -319,8 +327,28 @@ impl<'a> Checker<'a> {
         } else {
             HashMap::new()
         };
-        let Some((lo, hi)) = row_terms(&callee.row, label) else {
-            return Cost::zero();
+        // a callee that states no bound for the label may do any number of them, unless a
+        // declaration bounds it
+        let declared = || {
+            let d = self
+                .decls
+                .get(callee.id.as_str())?
+                .iter()
+                .find(|d| d.applies(typ_args))?;
+            Some((*d, d.row.get(label)?))
+        };
+        let (lo, hi) = match row_terms(&callee.row, label) {
+            Some(b) => b,
+            None => match declared() {
+                Some((d, iv)) => {
+                    self.trusted.insert(format!("{}: {}", d.id, d.why));
+                    (iv.lo.clone(), iv.hi.clone())
+                }
+                None => {
+                    self.give_up(format!("`{}` states no bound on {label}", callee.id));
+                    return Cost::exact(Lower::zero(), Upper::Inf);
+                }
+            },
         };
         let mut map: HashMap<&str, Term> = HashMap::new();
         for (p, a) in callee.params.iter().zip(args.iter()) {
@@ -898,13 +926,24 @@ fn app_bounds(ex: &Exchange) -> AppBounds {
 
 /// Check every function of the export that has a body
 pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
+    check_with(ex, &decls::std().declarations)
+}
+
+/// [`check`] with these declarations of external functions (in place of [`decls::std`])
+pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
     let all_labels = labels(ex);
+    let mut decl_map: HashMap<&str, Vec<&decls::Decl>> = HashMap::new();
+    for d in decls {
+        decl_map.entry(d.id.as_str()).or_default().push(d);
+    }
     let mut funs: HashMap<&str, &FunctionRec> = HashMap::new();
     for f in ex.external_functions.iter().chain(ex.functions.iter()) {
         funs.insert(f.id.as_str(), f);
     }
     let mut checker = Checker {
         funs,
+        decls: decl_map,
+        trusted: BTreeSet::new(),
         reasons: BTreeSet::new(),
         env: HashMap::new(),
         undecided: RefCell::new(BTreeMap::new()),
@@ -934,9 +973,14 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
                 let labels = all_labels
                     .iter()
                     .filter(|l| LABELS.contains(&l.as_str()) || f.row.closed.other.contains_key(*l))
-                    .map(|l| LabelResult {
-                        label: l.to_string(),
-                        verdict: checker.check_label(f, body, l),
+                    .map(|l| {
+                        checker.trusted.clear();
+                        let verdict = checker.check_label(f, body, l);
+                        LabelResult {
+                            label: l.to_string(),
+                            verdict,
+                            trusted: std::mem::take(&mut checker.trusted).into_iter().collect(),
+                        }
                     })
                     .collect();
                 (Some(labels), None)

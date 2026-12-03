@@ -1,10 +1,15 @@
 //! `verus-cnt check <export.json>...`: check the bounds in exports written by the Verus fork's
 //! `-V emit-cnt=<path>`, and print a verdict per function and label
+//!
+//! `--decls <file>` adds declarations of external functions (`cnt_check::decls`) to the ones for
+//! the standard library; `--no-std-decls` leaves those out. Declarations are trusted.
 
 use cnt_check::{FunctionResult, Verdict};
 
 fn usage() -> ! {
-    eprintln!("usage: verus-cnt check [--json] <export.json>...");
+    eprintln!(
+        "usage: verus-cnt check [--json] [--no-std-decls] [--decls <file>]... <export.json>..."
+    );
     std::process::exit(2)
 }
 
@@ -14,13 +19,32 @@ fn main() {
         usage();
     }
     let mut json = false;
+    let mut std_decls = true;
+    let mut decl_files = Vec::new();
     let mut files = Vec::new();
-    for a in args {
-        if a == "--json" {
-            json = true;
-        } else {
-            files.push(a);
+    while let Some(a) = args.next() {
+        match a.as_str() {
+            "--json" => json = true,
+            "--no-std-decls" => std_decls = false,
+            "--decls" => decl_files.push(args.next().unwrap_or_else(|| usage())),
+            _ => files.push(a),
         }
+    }
+    let mut decls = if std_decls {
+        cnt_check::decls::std().declarations
+    } else {
+        Vec::new()
+    };
+    for f in decl_files {
+        let text = std::fs::read_to_string(&f).unwrap_or_else(|e| {
+            eprintln!("{f}: {e}");
+            std::process::exit(2)
+        });
+        let d = cnt_check::decls::read(&text).unwrap_or_else(|e| {
+            eprintln!("{f}: {e}");
+            std::process::exit(2)
+        });
+        decls.extend(d.declarations);
     }
     if files.is_empty() {
         usage();
@@ -36,7 +60,7 @@ fn main() {
             eprintln!("{f}: {e}");
             std::process::exit(2)
         });
-        let results = cnt_check::check(&ex);
+        let results = cnt_check::check_with(&ex, &decls);
         for r in results.iter() {
             for l in r.labels.iter().flatten() {
                 if matches!(l.verdict, Verdict::Refuted { .. }) {
@@ -60,7 +84,15 @@ fn main() {
                     (Some(ls), _) => {
                         for l in ls {
                             match &l.verdict {
-                                Verdict::Proved => println!("  {} {}: proved", r.id, l.label),
+                                Verdict::Proved if l.trusted.is_empty() => {
+                                    println!("  {} {}: proved", r.id, l.label)
+                                }
+                                Verdict::Proved => println!(
+                                    "  {} {}: proved, trusting {}",
+                                    r.id,
+                                    l.label,
+                                    l.trusted.join("; ")
+                                ),
                                 Verdict::Refuted { reason } => {
                                     println!("  {} {}: REFUTED: {}", r.id, l.label, reason)
                                 }

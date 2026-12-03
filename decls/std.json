@@ -1,0 +1,160 @@
+{
+  "version": "cnt-decls-1",
+  "declarations": [
+    {
+      "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "row": {
+        "rc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "rc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        }
+      },
+      "why": "rust 1.100.0 library/core/src/iter/traits/collect.rs:317-325: `impl<I: Iterator> IntoIterator for I`, `into_iter(self) -> I { self }` (moves only)"
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::new",
+      "row": {
+        "rc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "rc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        }
+      },
+      "why": "vstd/std_specs/iter.rs `VerusForLoopWrapper::new` (verified body): builds the struct from `iter` and ghost fields (moves only)"
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::next",
+      "typ_args": [
+        [
+          "core::ops::range::Range<u8>"
+        ],
+        [
+          "core::ops::range::Range<u16>"
+        ],
+        [
+          "core::ops::range::Range<u32>"
+        ],
+        [
+          "core::ops::range::Range<u64>"
+        ],
+        [
+          "core::ops::range::Range<u128>"
+        ],
+        [
+          "core::ops::range::Range<usize>"
+        ],
+        [
+          "core::ops::range::Range<i8>"
+        ],
+        [
+          "core::ops::range::Range<i16>"
+        ],
+        [
+          "core::ops::range::Range<i32>"
+        ],
+        [
+          "core::ops::range::Range<i64>"
+        ],
+        [
+          "core::ops::range::Range<i128>"
+        ],
+        [
+          "core::ops::range::Range<isize>"
+        ],
+        [
+          "core::ops::range::Range<char>"
+        ]
+      ],
+      "row": {
+        "rc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "rc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        }
+      },
+      "why": "vstd/std_specs/iter.rs `VerusForLoopWrapper::next` calls `self.iter.next()`; for `Range<A>` that is rust 1.100.0 library/core/src/iter/range.rs:1184-1190 and 1019-1031 (`Step::forward_checked` on a clone of `A`, `mem::replace`); `A` here is an integer or `char` (no Rc/Arc inside)"
+    }
+  ]
+}

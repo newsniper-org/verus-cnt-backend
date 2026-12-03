@@ -1,6 +1,6 @@
 //! Verdicts on hand-made exports, and the corpus criterion (no `refuted` on what Verus verified)
 
-use cnt_check::{FunctionResult, Verdict, check};
+use cnt_check::{FunctionResult, Verdict, check, check_with, decls};
 use cnt_exchange::{Exchange, read};
 use serde_json::{Value, json};
 
@@ -429,11 +429,12 @@ fn another_label_is_checked_where_it_is_bounded() {
         ),
         // the label is not bounded here: not checked
         fun("free", &[], int(0), Some(seq(vec![rc(int(1))]))),
+        // `unbounded` states no bound on the label, so it may do any number of them
+        bounded("calls_unbounded", 5, Some(call("unbounded", vec![]))),
     ]);
-    ex["external_functions"]
-        .as_array_mut()
-        .unwrap()
-        .push(dup_one);
+    let funs = ex["external_functions"].as_array_mut().unwrap();
+    funs.push(dup_one);
+    funs.push(fun("unbounded", &[], int(0), None));
     ex["labels"] = json!([
         { "name": "rc_dup", "algebra": "Nat", "kind": "additive", "lower": "allowed", "scope": "global" }
     ]);
@@ -453,6 +454,10 @@ fn another_label_is_checked_where_it_is_bounded() {
         "{r:?}"
     );
     assert!(verdict("free").is_none(), "{r:?}");
+    assert!(
+        matches!(verdict("calls_unbounded"), Some(Verdict::Unknown { .. })),
+        "{r:?}"
+    );
 }
 
 /// The RC ground truth set (fork `cnt_export_rc_counts`, format 1.2): the RC bounds of
@@ -507,4 +512,83 @@ fn rc_ground_truth() {
         }
     }
     assert_eq!(seen, 16);
+
+    // `loop_ok` calls the standard library (`into_iter`, the for loop's `next`), whose RC counts
+    // come from the declarations: without them it is not proved
+    let loop_ok = |r: Vec<FunctionResult>| {
+        r.into_iter()
+            .find(|f| f.id.ends_with("::loop_ok"))
+            .unwrap()
+            .labels
+            .unwrap()
+            .into_iter()
+            .find(|l| l.label == "rc_dup")
+            .unwrap()
+    };
+    let with = loop_ok(check(&ex));
+    assert!(
+        matches!(with.verdict, Verdict::Proved) && with.trusted.len() == 3,
+        "{with:?}"
+    );
+    let without = loop_ok(check_with(&ex, &[]));
+    assert!(
+        matches!(without.verdict, Verdict::Unknown { .. }),
+        "{without:?}"
+    );
+}
+
+/// A declaration bounds an external function where its record does not, for the instantiations
+/// it names, and the verdict lists it
+#[test]
+fn declarations_bound_external_functions() {
+    let mut caller = fun("caller", &[], int(0), Some(call("lib::f", vec![])));
+    caller["row"]["closed"]["other"] = json!({ "rc_dup": { "lo": int(0), "hi": int(1) } });
+    let mut ex = raw_export(vec![caller]);
+    ex["external_functions"]
+        .as_array_mut()
+        .unwrap()
+        .push(fun("lib::f", &[], int(0), None));
+    ex["labels"] = json!([
+        { "name": "rc_dup", "algebra": "Nat", "kind": "additive", "lower": "allowed", "scope": "global" }
+    ]);
+    let ex = read(&serde_json::to_string(&ex).unwrap()).unwrap();
+    let decl = |hi: i64, typ_args: Value| {
+        let text = json!({
+            "version": decls::VERSION,
+            "declarations": [{
+                "id": "lib::f",
+                "typ_args": typ_args,
+                "row": { "rc_dup": { "lo": int(0), "hi": int(hi) } },
+                "why": "test"
+            }]
+        });
+        decls::read(&text.to_string()).unwrap().declarations
+    };
+    let verdict = |d: &[decls::Decl]| {
+        check_with(&ex, d)
+            .into_iter()
+            .find(|f| f.id == "caller")
+            .unwrap()
+            .labels
+            .unwrap()
+            .into_iter()
+            .find(|l| l.label == "rc_dup")
+            .unwrap()
+    };
+    let r = verdict(&[]);
+    assert!(matches!(r.verdict, Verdict::Unknown { .. }), "{r:?}");
+    let r = verdict(&decl(1, Value::Null));
+    assert!(matches!(r.verdict, Verdict::Proved), "{r:?}");
+    assert_eq!(r.trusted, vec!["lib::f: test".to_string()]);
+    let r = verdict(&decl(2, Value::Null));
+    assert!(!matches!(r.verdict, Verdict::Proved), "{r:?}");
+    // a declaration for other instantiations does not apply (the call has no type arguments)
+    let r = verdict(&decl(1, json!([["u64"]])));
+    assert!(matches!(r.verdict, Verdict::Unknown { .. }), "{r:?}");
+    // alloc and dealloc are Verus's to check
+    let bad = json!({
+        "version": decls::VERSION,
+        "declarations": [{ "id": "lib::f", "row": { "alloc": { "lo": int(0), "hi": int(0) } }, "why": "" }]
+    });
+    assert!(decls::read(&bad.to_string()).is_err());
 }
