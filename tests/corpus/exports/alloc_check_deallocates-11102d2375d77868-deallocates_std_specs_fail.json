@@ -1833,40 +1833,6 @@
           },
           "stack": {
             "hi": null
-          },
-          "other": {
-            "arc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            },
-            "arc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            },
-            "rc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            },
-            "rc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            }
           }
         },
         "open_additive": [],
@@ -2001,40 +1967,6 @@
           },
           "stack": {
             "hi": null
-          },
-          "other": {
-            "arc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            },
-            "arc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            },
-            "rc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            },
-            "rc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
-            }
           }
         },
         "open_additive": [],
