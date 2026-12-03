@@ -293,7 +293,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(&u8) -> bool"
+                "crate::anonymous_closure%16"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
@@ -412,7 +412,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(&u8) -> bool"
+                "crate::anonymous_closure%14"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",

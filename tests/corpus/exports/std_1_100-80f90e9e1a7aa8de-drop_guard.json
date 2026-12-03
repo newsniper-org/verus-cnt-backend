@@ -128,7 +128,7 @@
               ],
               "typ_args": [
                 "u64",
-                "AnonymousClosure(FnOnce)(u64) -> ()"
+                "crate::anonymous_closure%9"
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
@@ -164,11 +164,11 @@
                 }
               ],
               "typ_args": [
-                "core::mem::drop_guard::DropGuard<u64, AnonymousClosure(FnOnce)(u64) -> ()>"
+                "core::mem::drop_guard::DropGuard<u64, crate::anonymous_closure%9>"
               ],
               "resolved_typ_args": [
                 "u64",
-                "AnonymousClosure(FnOnce)(u64) -> ()"
+                "crate::anonymous_closure%9"
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
@@ -205,7 +205,19 @@
               ],
               "typ_args": [
                 "u64",
-                "AnonymousClosure(FnOnce)(u64) -> ()"
+                "crate::anonymous_closure%9"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%9"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",

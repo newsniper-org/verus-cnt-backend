@@ -531,7 +531,19 @@
               "typ_args": [
                 "u8",
                 "u8",
-                "AnonymousClosure(FnOnce)(u8) -> u8"
+                "crate::anonymous_closure%14"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%14"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
@@ -877,7 +889,19 @@
               "typ_args": [
                 "u8",
                 "u8",
-                "AnonymousClosure(FnOnce)(u8) -> u8"
+                "crate::anonymous_closure%12"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%12"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",

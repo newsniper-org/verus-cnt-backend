@@ -383,6 +383,18 @@
               "typ_args": [
                 "Box<u64, alloc::alloc::Global>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs_fail/test.rs",
                 "line": 59,
@@ -498,6 +510,18 @@
           ],
           "typ_args": [
             "u64"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs_fail/test.rs",
@@ -877,6 +901,18 @@
           "typ_args": [
             "Box<u64, alloc::alloc::Global>"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs_fail/test.rs",
             "line": 37,
@@ -988,6 +1024,18 @@
           ],
           "typ_args": [
             "Box<u64, alloc::alloc::Global>"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs_fail/test.rs",
@@ -1144,6 +1192,18 @@
               "typ_args": [
                 "Box<u64, alloc::alloc::Global>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "Box<u64, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs_fail/test.rs",
                 "line": 44,
@@ -1249,6 +1309,18 @@
           ],
           "typ_args": [
             "u64"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs_fail/test.rs",

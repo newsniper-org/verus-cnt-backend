@@ -336,7 +336,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%12"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",

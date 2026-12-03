@@ -2008,7 +2008,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%27"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",

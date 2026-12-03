@@ -392,7 +392,7 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%9"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",

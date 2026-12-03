@@ -122,6 +122,18 @@
           "typ_args": [
             "Box<u64, alloc::alloc::Global>"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "Box<u64, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_mem_drop/test.rs",
             "line": 30,

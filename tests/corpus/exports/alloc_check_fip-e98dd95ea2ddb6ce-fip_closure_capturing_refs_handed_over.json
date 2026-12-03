@@ -158,7 +158,19 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%7"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%7"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
@@ -297,7 +309,19 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%9"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%9"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
@@ -436,7 +460,19 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%11"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%11"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",

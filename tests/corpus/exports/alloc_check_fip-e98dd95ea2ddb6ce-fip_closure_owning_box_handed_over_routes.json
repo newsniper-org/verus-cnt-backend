@@ -159,7 +159,7 @@
                 "u64",
                 "u64",
                 "u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%9"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -298,7 +298,7 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%13"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -413,7 +413,7 @@
               ],
               "typ_args": [
                 "u64",
-                "AnonymousClosure(Fn)() -> u64"
+                "crate::anonymous_closure%7"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -551,7 +551,7 @@
               ],
               "typ_args": [
                 "u64",
-                "AnonymousClosure(Fn)() -> u64"
+                "crate::anonymous_closure%11"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",

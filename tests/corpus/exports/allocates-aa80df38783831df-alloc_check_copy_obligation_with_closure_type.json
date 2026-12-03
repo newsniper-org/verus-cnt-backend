@@ -117,7 +117,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u8) -> u8"
+                "crate::anonymous_closure%25"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_obligation_with_closure_type/test.rs",

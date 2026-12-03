@@ -220,6 +220,18 @@
             "u64",
             "FnDef(test_crate::double)"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "FnDef(test_crate::double)"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 44,
@@ -336,6 +348,28 @@
                 "usize",
                 "FnDef(test_crate::len_of)"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "FnDef(test_crate::len_of)"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                 "line": 56,
@@ -377,6 +411,28 @@
                 "alloc::alloc::Global",
                 "usize",
                 "FnDef(test_crate::len_of)"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "FnDef(test_crate::len_of)"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
@@ -485,6 +541,18 @@
             "alloc::alloc::Global",
             "u128",
             "FnDef(test_crate::widen)"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "FnDef(test_crate::widen)"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
@@ -694,6 +762,18 @@
             "alloc::alloc::Global",
             "u64",
             "FnDef(test_crate::double)"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "FnDef(test_crate::double)"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",

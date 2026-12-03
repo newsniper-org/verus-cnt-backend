@@ -314,6 +314,18 @@
             "()",
             "FnDef(alloc::vec::impl&%1::clear)<test_crate::Bad, alloc::alloc::Global>"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "FnDef(alloc::vec::impl&%1::clear)<test_crate::Bad, alloc::alloc::Global>"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_fn_item_drops/test.rs",
             "line": 72,

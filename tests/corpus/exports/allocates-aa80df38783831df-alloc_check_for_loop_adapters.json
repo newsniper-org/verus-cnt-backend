@@ -208,7 +208,7 @@
               ],
               "typ_args": [
                 "core::slice::iter::Iter<u8>",
-                "AnonymousClosure(FnMut)(&&u8) -> bool"
+                "crate::anonymous_closure%14"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -244,10 +244,10 @@
                 }
               ],
               "typ_args": [
-                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
+                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
               ],
               "resolved_typ_args": [
-                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
+                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -283,7 +283,7 @@
                 }
               ],
               "typ_args": [
-                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
+                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -335,7 +335,7 @@
                                 }
                               ],
                               "typ_args": [
-                                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&&u8) -> bool>"
+                                "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -555,7 +555,7 @@
               "typ_args": [
                 "core::slice::iter::Iter<u8>",
                 "u8",
-                "AnonymousClosure(FnMut)(&u8) -> u8"
+                "crate::anonymous_closure%11"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -591,10 +591,10 @@
                 }
               ],
               "typ_args": [
-                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
               ],
               "resolved_typ_args": [
-                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -630,7 +630,7 @@
                 }
               ],
               "typ_args": [
-                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -682,7 +682,7 @@
                                 }
                               ],
                               "typ_args": [
-                                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",

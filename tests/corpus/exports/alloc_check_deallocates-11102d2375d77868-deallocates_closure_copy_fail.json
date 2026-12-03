@@ -138,7 +138,19 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(u64) -> u64>"
+                "test_crate::W<crate::anonymous_closure%32>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<crate::anonymous_closure%32>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -171,7 +183,11 @@
                   ],
                   "typ_args": [
                     "T"
-                  ]
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -283,7 +299,7 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(u64) -> u64>"
+                "test_crate::W<crate::anonymous_closure%40>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -425,7 +441,7 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(u64) -> u64>"
+                "test_crate::W<crate::anonymous_closure%43>"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -563,7 +579,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%46"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -801,6 +817,18 @@
               "typ_args": [
                 "test_crate::W<FnDef(test_crate::id)>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<FnDef(test_crate::id)>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
                 "line": 73,
@@ -834,6 +862,18 @@
               ],
               "typ_args": [
                 "test_crate::W<FnDef(test_crate::gid)<u8>>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<FnDef(test_crate::gid)<u8>>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -952,7 +992,19 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(u64) -> u64>"
+                "test_crate::W<crate::anonymous_closure%25>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<crate::anonymous_closure%25>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -975,7 +1027,11 @@
                   ],
                   "typ_args": [
                     "T"
-                  ]
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -1090,7 +1146,19 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%22"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%22"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -1113,7 +1181,11 @@
                   ],
                   "typ_args": [
                     "T"
-                  ]
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -1225,6 +1297,18 @@
               "typ_args": [
                 "test_crate::W<FnDef(test_crate::gid)<T>>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<FnDef(test_crate::gid)<T>>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
                 "line": 78,
@@ -1246,7 +1330,11 @@
                   ],
                   "typ_args": [
                     "T"
-                  ]
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
                 }
               },
               "origin": "implicit_drop"
@@ -1482,7 +1570,19 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(u64) -> u64>"
+                "test_crate::W<crate::anonymous_closure%17>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<crate::anonymous_closure%17>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -1590,7 +1690,19 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(u64) -> u64>"
+                "test_crate::W<crate::anonymous_closure%50>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<crate::anonymous_closure%50>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -1706,7 +1818,19 @@
                 }
               ],
               "typ_args": [
-                "test_crate::W<AnonymousClosure(Fn)(usize) -> usize>"
+                "test_crate::W<crate::anonymous_closure%19>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "test_crate::W<crate::anonymous_closure%19>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy_fail/test.rs",
@@ -1868,7 +1992,11 @@
               ],
               "typ_args": [
                 "T"
-              ]
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -2091,7 +2219,11 @@
               ],
               "typ_args": [
                 "T"
-              ]
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           },
           "origin": "implicit_drop"
@@ -2255,7 +2387,11 @@
               ],
               "typ_args": [
                 "T"
-              ]
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           },
           "origin": "implicit_drop"

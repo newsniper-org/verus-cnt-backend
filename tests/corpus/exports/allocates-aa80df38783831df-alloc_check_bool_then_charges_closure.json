@@ -205,7 +205,19 @@
               ],
               "typ_args": [
                 "Box<u8, alloc::alloc::Global>",
-                "AnonymousClosure(FnOnce)() -> Box<u8, alloc::alloc::Global>"
+                "crate::anonymous_closure%9"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%9"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
@@ -316,7 +328,19 @@
               ],
               "typ_args": [
                 "Box<u8, alloc::alloc::Global>",
-                "AnonymousClosure(FnOnce)() -> Box<u8, alloc::alloc::Global>"
+                "crate::anonymous_closure%11"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%11"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",

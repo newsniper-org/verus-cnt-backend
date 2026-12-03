@@ -520,7 +520,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)() -> bool"
+                "crate::anonymous_closure%19"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",

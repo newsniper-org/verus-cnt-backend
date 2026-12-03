@@ -370,7 +370,7 @@
                 }
               ],
               "typ_args": [
-                "(u8, core::option::Option<AnonymousClosure(Fn)() -> bool>)"
+                "(u8, core::option::Option<crate::anonymous_closure%18>)"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_nested_unbounded_closure/test.rs",

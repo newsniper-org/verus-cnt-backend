@@ -135,7 +135,19 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(FnOnce)(u64) -> u64"
+                "crate::anonymous_closure%7"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%7"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -245,6 +257,18 @@
             "u64",
             "u64",
             "FnDef(test_crate::id)"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "typ_args": [
+                "FnDef(test_crate::id)"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -443,7 +467,19 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(FnOnce)(u64) -> core::option::Option<u64>"
+                "crate::anonymous_closure%9"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%9"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -490,7 +526,19 @@
                 "u64",
                 "u64",
                 "u64",
-                "AnonymousClosure(FnOnce)(u64) -> u64"
+                "crate::anonymous_closure%10"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%10"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -533,7 +581,19 @@
               ],
               "typ_args": [
                 "u64",
-                "AnonymousClosure(FnOnce)() -> u64"
+                "crate::anonymous_closure%11"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%11"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
@@ -577,7 +637,19 @@
               "typ_args": [
                 "u64",
                 "u64",
-                "AnonymousClosure(FnOnce)() -> u64"
+                "crate::anonymous_closure%12"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "typ_args": [
+                    "crate::anonymous_closure%12"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",

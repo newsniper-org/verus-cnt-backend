@@ -218,7 +218,7 @@
               "typ_args": [
                 "core::slice::iter::Iter<u8>",
                 "u8",
-                "AnonymousClosure(FnMut)(&u8) -> u8"
+                "crate::anonymous_closure%7"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",
@@ -254,10 +254,10 @@
                 }
               ],
               "typ_args": [
-                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%7>"
               ],
               "resolved_typ_args": [
-                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%7>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",
@@ -293,7 +293,7 @@
                 }
               ],
               "typ_args": [
-                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%7>"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",
@@ -345,7 +345,7 @@
                                 }
                               ],
                               "typ_args": [
-                                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, AnonymousClosure(FnMut)(&u8) -> u8>"
+                                "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%7>"
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",

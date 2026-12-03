@@ -117,7 +117,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%18"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_bound_with_closure_type/test.rs",
@@ -227,7 +227,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%21"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_bound_with_closure_type/test.rs",

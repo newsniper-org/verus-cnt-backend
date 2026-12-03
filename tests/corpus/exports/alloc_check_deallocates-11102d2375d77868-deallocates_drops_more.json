@@ -621,7 +621,11 @@
               ],
               "typ_args": [
                 "T"
-              ]
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           },
           "origin": "implicit_drop"

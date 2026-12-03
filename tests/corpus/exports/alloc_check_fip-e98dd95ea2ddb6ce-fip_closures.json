@@ -538,7 +538,7 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%15"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
@@ -582,8 +582,8 @@
                 }
               ],
               "typ_args": [
-                "AnonymousClosure(Fn)(u64) -> u64",
-                "AnonymousClosure(Fn)(u64) -> u64"
+                "crate::anonymous_closure%15",
+                "crate::anonymous_closure%16"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
