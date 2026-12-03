@@ -334,6 +334,7 @@ pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upp
         Term::Var(x) => single(Lin::atom(Atom::Var(x.clone()))),
         Term::CallAllocations(rv) => single(Lin::atom(rv_atom("alloc", rv))),
         Term::CallDeallocations(rv) => single(Lin::atom(rv_atom("dealloc", rv))),
+        Term::CallCount { label, row } => single(Lin::atom(rv_atom(label, row))),
         Term::Add(ts) => {
             let mut lo = Lower::zero();
             let mut hi = Upper::zero();
@@ -571,6 +572,10 @@ pub fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
         Term::CallDeallocations(r) => Term::CallDeallocations(rv(r)),
         Term::CallAllocates(r) => Term::CallAllocates(rv(r)),
         Term::CallDeallocates(r) => Term::CallDeallocates(rv(r)),
+        Term::CallCount { label, row } => Term::CallCount {
+            label: label.clone(),
+            row: rv(row),
+        },
         Term::App {
             fun,
             args,

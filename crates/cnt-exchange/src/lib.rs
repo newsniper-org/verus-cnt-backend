@@ -151,6 +151,10 @@ pub struct ClosedRow {
     /// `hi` is "const" for `#[verifier::fip(strict)]` (constant stack, checked on the compiled
     /// program) and None otherwise
     pub stack: StackBound,
+    /// The other additive labels' intervals, by label (format 1.2): a label that a function
+    /// does not bound is absent
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub other: std::collections::BTreeMap<String, Interval>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -335,6 +339,12 @@ pub enum Term {
     CallDeallocations(RowVar),
     CallAllocates(RowVar),
     CallDeallocates(RowVar),
+    /// What the call of a row variable counts for a label other than `alloc` and `dealloc`
+    /// (format 1.2; those two are `call_allocations` and `call_deallocations`)
+    CallCount {
+        label: String,
+        row: RowVar,
+    },
     App {
         fun: String,
         args: Vec<Term>,

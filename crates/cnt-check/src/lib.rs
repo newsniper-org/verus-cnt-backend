@@ -27,6 +27,18 @@ pub const MAX_SPLIT: usize = 6;
 /// The labels that V2 checks
 pub const LABELS: [&str; 2] = ["alloc", "dealloc"];
 
+/// The labels to check in an export: `alloc` and `dealloc`, and the other additive labels with
+/// natural-number counts that it declares (format 1.2)
+pub fn labels(ex: &Exchange) -> Vec<String> {
+    let mut out: Vec<String> = LABELS.iter().map(|l| l.to_string()).collect();
+    for l in ex.labels.iter() {
+        if l.kind == "additive" && l.algebra == "Nat" && !out.contains(&l.name) {
+            out.push(l.name.clone());
+        }
+    }
+    out
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case", tag = "verdict")]
 pub enum Verdict {
@@ -104,15 +116,18 @@ fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Int
     match label {
         "alloc" => Some(&row.closed.alloc),
         "dealloc" => Some(&row.closed.dealloc),
-        _ => None,
+        _ => row.closed.other.get(label),
     }
 }
 
 fn counter_term(label: &str, rv: RowVar) -> Term {
-    if label == "alloc" {
-        Term::CallAllocations(rv)
-    } else {
-        Term::CallDeallocations(rv)
+    match label {
+        "alloc" => Term::CallAllocations(rv),
+        "dealloc" => Term::CallDeallocations(rv),
+        _ => Term::CallCount {
+            label: label.to_string(),
+            row: rv,
+        },
     }
 }
 
@@ -331,6 +346,10 @@ impl<'a> Checker<'a> {
                 match t {
                     Term::CallAllocations(r) => Term::CallAllocations(fix(r)),
                     Term::CallDeallocations(r) => Term::CallDeallocations(fix(r)),
+                    Term::CallCount { label, row } => Term::CallCount {
+                        label: label.clone(),
+                        row: fix(row),
+                    },
                     Term::Add(ts) => Term::Add(ts.iter().map(|t| go(t, map)).collect()),
                     Term::Mul(x, y) => Term::Mul(Box::new(go(x, map)), Box::new(go(y, map))),
                     Term::Sub(x, y) => Term::Sub(Box::new(go(x, map)), Box::new(go(y, map))),
@@ -879,6 +898,7 @@ fn app_bounds(ex: &Exchange) -> AppBounds {
 
 /// Check every function of the export that has a body
 pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
+    let all_labels = labels(ex);
     let mut funs: HashMap<&str, &FunctionRec> = HashMap::new();
     for f in ex.external_functions.iter().chain(ex.functions.iter()) {
         funs.insert(f.id.as_str(), f);
@@ -910,8 +930,10 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
         };
         let (labels, skipped) = match (skipped, &f.body) {
             (None, Some(body)) => {
-                let labels = LABELS
+                // (a label other than alloc and dealloc is checked where the function bounds it)
+                let labels = all_labels
                     .iter()
+                    .filter(|l| LABELS.contains(&l.as_str()) || f.row.closed.other.contains_key(*l))
                     .map(|l| LabelResult {
                         label: l.to_string(),
                         verdict: checker.check_label(f, body, l),

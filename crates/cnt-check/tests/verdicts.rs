@@ -404,3 +404,53 @@ fn corpus_verified_exports_are_never_refuted() {
     }
     assert!(verified > 100, "only {verified} verified exports");
 }
+
+/// A label other than alloc and dealloc (format 1.2): `rc_dup`, bounded by `row.closed.other`
+#[test]
+fn another_label_is_checked_where_it_is_bounded() {
+    let rc = |amount: Value| json!({ "charge": { "label": "rc_dup", "amount": amount, "origin": "test" } });
+    let bounded = |id: &str, hi: i64, body: Option<Value>| {
+        let mut f = fun(id, &[], int(0), body);
+        f["row"]["closed"]["other"] = json!({ "rc_dup": { "lo": int(0), "hi": int(hi) } });
+        f
+    };
+    let mut dup_one = bounded("dup_one", 1, None);
+    dup_one["row"]["closed"]["other"]["rc_dup"]["lo"] = int(1);
+    let mut ex = raw_export(vec![
+        bounded(
+            "two",
+            2,
+            Some(seq(vec![rc(int(1)), call("dup_one", vec![])])),
+        ),
+        bounded(
+            "one",
+            1,
+            Some(seq(vec![rc(int(1)), call("dup_one", vec![])])),
+        ),
+        // the label is not bounded here: not checked
+        fun("free", &[], int(0), Some(seq(vec![rc(int(1))]))),
+    ]);
+    ex["external_functions"]
+        .as_array_mut()
+        .unwrap()
+        .push(dup_one);
+    ex["labels"] = json!([
+        { "name": "rc_dup", "algebra": "Nat", "kind": "additive", "lower": "allowed", "scope": "global" }
+    ]);
+    let r = check(&read(&serde_json::to_string(&ex).unwrap()).unwrap());
+    let verdict = |id: &str| {
+        let f = r.iter().find(|f| f.id == id).unwrap();
+        f.labels
+            .as_ref()
+            .unwrap()
+            .iter()
+            .find(|l| l.label == "rc_dup")
+            .map(|l| l.verdict.clone())
+    };
+    assert!(matches!(verdict("two"), Some(Verdict::Proved)), "{r:?}");
+    assert!(
+        matches!(verdict("one"), Some(Verdict::Refuted { .. })),
+        "{r:?}"
+    );
+    assert!(verdict("free").is_none(), "{r:?}");
+}
