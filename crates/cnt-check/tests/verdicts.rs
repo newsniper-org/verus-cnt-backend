@@ -454,3 +454,57 @@ fn another_label_is_checked_where_it_is_bounded() {
     );
     assert!(verdict("free").is_none(), "{r:?}");
 }
+
+/// The RC ground truth set (fork `cnt_export_rc_counts`, format 1.2): the RC bounds of
+/// `*_ok` functions hold and are proved; those of `*_bad` and `*_np` do not hold, so they are
+/// never proved (`*_bad` are refuted, `*_np` are beyond the checker)
+#[test]
+fn rc_ground_truth() {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/corpus/rc/cnt_export_rc.json"
+    );
+    let ex = read(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let rc = ["rc_dup", "rc_drop", "arc_dup", "arc_drop"];
+    let mut seen = 0;
+    for f in check(&ex) {
+        let labels: Vec<_> = f
+            .labels
+            .iter()
+            .flatten()
+            .filter(|l| rc.contains(&l.label.as_str()))
+            .collect();
+        if labels.is_empty() {
+            continue;
+        }
+        seen += 1;
+        let name = f.id.rsplit("::").next().unwrap();
+        if name.ends_with("_ok") {
+            for l in labels {
+                assert!(
+                    matches!(l.verdict, Verdict::Proved),
+                    "{} {}: {:?}",
+                    f.id,
+                    l.label,
+                    l.verdict
+                );
+            }
+        } else if name.ends_with("_bad") {
+            assert!(
+                labels
+                    .iter()
+                    .any(|l| matches!(l.verdict, Verdict::Refuted { .. })),
+                "{}: {labels:?}",
+                f.id
+            );
+        } else {
+            assert!(name.ends_with("_np"), "{}", f.id);
+            assert!(
+                labels.iter().any(|l| !matches!(l.verdict, Verdict::Proved)),
+                "{}: {labels:?}",
+                f.id
+            );
+        }
+    }
+    assert_eq!(seen, 16);
+}
