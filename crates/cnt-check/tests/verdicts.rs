@@ -1,0 +1,273 @@
+//! Verdicts on hand-made exports, and the corpus criterion (no `refuted` on what Verus verified)
+
+use cnt_check::{FunctionResult, Verdict, check};
+use cnt_exchange::{Exchange, read};
+use serde_json::{Value, json};
+
+fn row(alloc_hi: Value) -> Value {
+    json!({
+        "closed": {
+            "alloc": { "lo": { "int": "0" }, "hi": alloc_hi },
+            "dealloc": { "lo": { "int": "0" }, "hi": { "int": "0" } },
+            "stack": { "hi": null }
+        },
+        "open_additive": [], "open_max": [], "residual": []
+    })
+}
+
+fn fun(id: &str, params: &[&str], alloc_hi: Value, body: Option<Value>) -> Value {
+    let params: Vec<Value> = params
+        .iter()
+        .enumerate()
+        .map(|(i, p)| {
+            json!({ "name": p, "index": i, "mode": "exec", "typ": "u64", "callable": false, "grade": null })
+        })
+        .collect();
+    json!({
+        "id": id, "kind": "static", "trait_method": null, "mode": "exec",
+        "attrs": {
+            "fip": false, "fip_strict": false, "allocator_runtime": false,
+            "encapsulates_alloc": false, "alloc_checked_crate": true,
+            "alloc_unmodeled_bounds": false, "trusted_only": false,
+            "external_body": body.is_none()
+        },
+        "params": params,
+        "row": row(alloc_hi),
+        "may": { "alloc": null, "dealloc": null },
+        "terminates": true,
+        "unwind": { "kind": "may", "cond": null },
+        "site": { "file": "test.rs", "line": 1, "col": 1 },
+        "body": body
+    })
+}
+
+fn call(id: &str, args: Vec<Value>) -> Value {
+    let args: Vec<Value> = args.into_iter().map(|t| json!({ "term": t })).collect();
+    json!({ "call": {
+        "callee": { "fun": { "id": id, "resolved": null } },
+        "args": args,
+        "site": { "file": "test.rs", "line": 1, "col": 1 },
+        "is_alloc_source": false
+    } })
+}
+
+fn int(n: i64) -> Value {
+    json!({ "int": n.to_string() })
+}
+
+fn var(x: &str) -> Value {
+    json!({ "var": x })
+}
+
+fn gt(a: Value, b: Value) -> Value {
+    json!({ "lt": [b, a] })
+}
+
+fn ite(c: Value, a: Value, b: Value) -> Value {
+    json!({ "ite": [c, a, b] })
+}
+
+/// An export of `functions`, with these external functions:
+/// - `alloc_one()`: allocates exactly 1;
+/// - `alloc_n(n)`: allocates exactly `n`;
+/// - `alloc_if(x)`: allocates `if x > 5 { 1 } else { 0 }`.
+fn export(functions: Vec<Value>) -> Exchange {
+    let exact = |id: &str, params: &[&str], t: Value| {
+        let mut f = fun(id, params, t.clone(), None);
+        f["row"]["closed"]["alloc"]["lo"] = t;
+        f
+    };
+    let ex = json!({
+        "format": "verus-cnt-exchange", "version": "1.0",
+        "producer": { "tool": "test", "flags": [] },
+        "crate": "test_crate",
+        "labels": [],
+        "functions": functions,
+        "external_functions": [
+            exact("alloc_one", &[], int(1)),
+            exact("alloc_n", &["n"], var("n")),
+            exact("alloc_if", &["x"], ite(gt(var("x"), int(5)), int(1), int(0))),
+        ],
+        "closures": [],
+        "drop_types": []
+    });
+    read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+}
+
+fn alloc_verdict(results: &[FunctionResult], id: &str) -> Verdict {
+    let f = results.iter().find(|r| r.id == id).expect("the function");
+    let labels = f.labels.as_ref().expect("checked");
+    labels
+        .iter()
+        .find(|l| l.label == "alloc")
+        .unwrap()
+        .verdict
+        .clone()
+}
+
+fn seq(bs: Vec<Value>) -> Value {
+    json!({ "seq": bs })
+}
+
+#[test]
+fn more_calls_than_the_bound_is_refuted() {
+    let ex = export(vec![fun(
+        "twice",
+        &[],
+        int(1),
+        Some(seq(vec![
+            call("alloc_one", vec![]),
+            call("alloc_one", vec![]),
+        ])),
+    )]);
+    let r = check(&ex);
+    assert!(
+        matches!(alloc_verdict(&r, "twice"), Verdict::Refuted { .. }),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn a_lower_bound_above_every_path_is_refuted() {
+    let mut f = fun(
+        "none",
+        &[],
+        int(3),
+        Some(seq(vec![call("alloc_one", vec![])])),
+    );
+    f["row"]["closed"]["alloc"]["lo"] = int(2);
+    let r = check(&export(vec![f]));
+    assert!(
+        matches!(alloc_verdict(&r, "none"), Verdict::Refuted { .. }),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn bounds_in_parameters_are_proved() {
+    // alloc_n(n); alloc_one() within n + 1
+    let ex = export(vec![fun(
+        "f",
+        &["n"],
+        json!({ "add": [var("n"), int(1)] }),
+        Some(seq(vec![
+            call("alloc_n", vec![var("n")]),
+            call("alloc_one", vec![]),
+        ])),
+    )]);
+    assert_eq!(alloc_verdict(&check(&ex), "f"), Verdict::Proved);
+}
+
+#[test]
+fn an_early_return_is_within_the_bound() {
+    // if x > 5 { return } ; alloc_one()  within 1, and not refuted for a lower bound 0
+    let ex = export(vec![fun(
+        "f",
+        &["x"],
+        int(1),
+        Some(seq(vec![
+            json!({ "if": { "cond": gt(var("x"), int(5)), "then": { "return": null }, "else": null } }),
+            call("alloc_one", vec![]),
+        ])),
+    )]);
+    assert_eq!(alloc_verdict(&check(&ex), "f"), Verdict::Proved);
+}
+
+#[test]
+fn a_constant_argument_decides_the_callee_condition() {
+    // alloc_if(3) allocates 0
+    let ex = export(vec![fun(
+        "f",
+        &[],
+        int(0),
+        Some(call("alloc_if", vec![int(3)])),
+    )]);
+    assert_eq!(alloc_verdict(&check(&ex), "f"), Verdict::Proved);
+}
+
+#[test]
+fn the_same_condition_has_the_same_value() {
+    // if x > 5 { alloc_one() } within `if x > 5 { 1 } else { 0 }`: proved by splitting on x > 5
+    let c = gt(var("x"), int(5));
+    let ex = export(vec![
+        fun(
+            "f",
+            &["x"],
+            ite(c.clone(), int(1), int(0)),
+            Some(
+                json!({ "if": { "cond": c.clone(), "then": call("alloc_one", vec![]), "else": null } }),
+            ),
+        ),
+        // the callee's condition, after substitution, is the same condition too
+        fun(
+            "g",
+            &["x"],
+            ite(c.clone(), int(1), int(0)),
+            Some(call("alloc_if", vec![var("x")])),
+        ),
+        // with another condition it is not proved
+        fun(
+            "h",
+            &["x"],
+            ite(gt(var("x"), int(6)), int(1), int(0)),
+            Some(json!({ "if": { "cond": c, "then": call("alloc_one", vec![]), "else": null } })),
+        ),
+    ]);
+    let r = check(&ex);
+    assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved);
+    assert_eq!(alloc_verdict(&r, "g"), Verdict::Proved);
+    assert!(
+        matches!(alloc_verdict(&r, "h"), Verdict::Unknown { .. }),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn an_opaque_condition_in_a_loop_is_not_split() {
+    // loop { if <opaque> { alloc_one() } } within 0: each iteration evaluates the condition
+    // again, so the case "always false" must not prove it
+    let c = json!({ "opaque": { "id": 0, "free_vars": ["i"], "site": { "file": "test.rs", "line": 2, "col": 1 } } });
+    let body = json!({ "loop": {
+        "label": "#0", "source": "loop", "decreases": false, "iters": null,
+        "inv_mentions_counter": false,
+        "body": { "if": { "cond": c, "then": call("alloc_one", vec![]), "else": null } }
+    } });
+    let r = check(&export(vec![fun("f", &[], int(0), Some(body))]));
+    assert!(
+        matches!(alloc_verdict(&r, "f"), Verdict::Unknown { .. }),
+        "{r:?}"
+    );
+}
+
+/// Criterion 3 of the plan: on the exports of the fork's alloc-check tests that Verus verified,
+/// no verdict is `refuted`
+#[test]
+fn corpus_verified_exports_are_never_refuted() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/corpus/exports");
+    let mut verified = 0;
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().and_then(|e| e.to_str()) != Some("json") {
+            continue;
+        }
+        let outcome = std::fs::read_to_string(path.with_extension("outcome")).unwrap();
+        if outcome.trim() != "verified" {
+            continue;
+        }
+        verified += 1;
+        let ex = read(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        for f in check(&ex) {
+            for l in f.labels.iter().flatten() {
+                assert!(
+                    !matches!(l.verdict, Verdict::Refuted { .. }),
+                    "{}: {} {}: {:?}",
+                    path.display(),
+                    f.id,
+                    l.label,
+                    l.verdict
+                );
+            }
+        }
+    }
+    assert!(verified > 100, "only {verified} verified exports");
+}

@@ -21,7 +21,11 @@ fn corpus_roundtrip() {
     for f in files {
         let text = std::fs::read_to_string(&f).unwrap();
         let ex = cnt_exchange::read(&text).unwrap_or_else(|e| panic!("{}: {e}", f.display()));
-        assert!(cnt_exchange::write(&ex) == text, "{}: not the same after a round trip", f.display());
+        assert!(
+            cnt_exchange::write(&ex) == text,
+            "{}: not the same after a round trip",
+            f.display()
+        );
     }
 }
 
@@ -30,7 +34,13 @@ fn rejects_other_formats_and_versions() {
     let f = &corpus()[0];
     let text = std::fs::read_to_string(f).unwrap();
     let other = text.replacen("\"verus-cnt-exchange\"", "\"something-else\"", 1);
-    assert!(matches!(cnt_exchange::read(&other), Err(cnt_exchange::ReadError::Format(_))));
+    assert!(matches!(
+        cnt_exchange::read(&other),
+        Err(cnt_exchange::ReadError::Format(_))
+    ));
     let v2 = text.replacen("\"version\": \"1.0\"", "\"version\": \"2.0\"", 1);
-    assert!(matches!(cnt_exchange::read(&v2), Err(cnt_exchange::ReadError::Version(_))));
+    assert!(matches!(
+        cnt_exchange::read(&v2),
+        Err(cnt_exchange::ReadError::Version(_))
+    ));
 }

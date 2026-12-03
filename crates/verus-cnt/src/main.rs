@@ -65,7 +65,12 @@ fn main() {
                                     println!("  {} {}: REFUTED: {}", r.id, l.label, reason)
                                 }
                                 Verdict::Unknown { reasons } => {
-                                    println!("  {} {}: unknown: {}", r.id, l.label, reasons.join("; "))
+                                    println!(
+                                        "  {} {}: unknown: {}",
+                                        r.id,
+                                        l.label,
+                                        reasons.join("; ")
+                                    )
                                 }
                             }
                         }

@@ -16,9 +16,13 @@
 pub mod lin;
 
 use cnt_exchange::{Arg, Body, Callee, Exchange, FunctionRec, Interval, RowVar, Term};
-use lin::{Lin, Lower, Upper, term_bounds};
+use lin::{Lin, Lower, Upper, term_bounds_with};
 use serde::Serialize;
-use std::collections::{BTreeSet, HashMap};
+use std::cell::RefCell;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+
+/// At most this many conditions are split into cases (2^n runs of a function's body)
+pub const MAX_SPLIT: usize = 6;
 
 /// The labels that V2 checks
 pub const LABELS: [&str; 2] = ["alloc", "dealloc"];
@@ -59,10 +63,18 @@ struct Cost {
 
 impl Cost {
     fn zero() -> Cost {
-        Cost { lo: Lower::zero(), hi: Upper::zero(), exits: false }
+        Cost {
+            lo: Lower::zero(),
+            hi: Upper::zero(),
+            exits: false,
+        }
     }
     fn exact(lo: Lower, hi: Upper) -> Cost {
-        Cost { lo, hi, exits: false }
+        Cost {
+            lo,
+            hi,
+            exits: false,
+        }
     }
 }
 
@@ -70,14 +82,43 @@ struct Checker<'a> {
     funs: HashMap<&'a str, &'a FunctionRec>,
     /// Why some part of the cost was given up, for the current function and label
     reasons: BTreeSet<String>,
+    /// The values of the conditions that the current case assumes (keyed by their JSON)
+    env: HashMap<String, bool>,
+    /// The conditions met that the current case does not decide
+    undecided: RefCell<BTreeMap<String, Term>>,
+    /// How many loops the current body node is in
+    loop_depth: usize,
 }
 
 fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
     let s = |t: &Term| subst(t, map);
     let b = |t: &Term| Box::new(subst(t, map));
-    let rv = |r: &RowVar| RowVar { param: r.param.clone(), args: r.args.iter().map(s).collect() };
+    let rv = |r: &RowVar| RowVar {
+        param: r.param.clone(),
+        args: r.args.iter().map(s).collect(),
+    };
     match t {
-        Term::Int(_) | Term::Bool(_) | Term::Opaque { .. } => t.clone(),
+        Term::Int(_) | Term::Bool(_) => t.clone(),
+        // an opaque term of the callee stands for a value of its free variables: record what
+        // they are bound to, so that opaque terms of two calls with other arguments stay apart
+        Term::Opaque {
+            id,
+            free_vars,
+            site,
+        } => Term::Opaque {
+            id: *id,
+            free_vars: free_vars
+                .iter()
+                .map(|x| match map.get(x.as_str()) {
+                    Some(v) => format!(
+                        "{x}:={}",
+                        serde_json::to_string(v).expect("terms serialize")
+                    ),
+                    None => x.clone(),
+                })
+                .collect(),
+            site: site.clone(),
+        },
         Term::Var(x) => map.get(x.as_str()).cloned().unwrap_or_else(|| t.clone()),
         Term::Add(ts) => Term::Add(ts.iter().map(s).collect()),
         Term::Sub(x, y) => Term::Sub(b(x), b(y)),
@@ -94,7 +135,10 @@ fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
         Term::CallDeallocations(r) => Term::CallDeallocations(rv(r)),
         Term::CallAllocates(r) => Term::CallAllocates(rv(r)),
         Term::CallDeallocates(r) => Term::CallDeallocates(rv(r)),
-        Term::App { fun, args } => Term::App { fun: fun.clone(), args: args.iter().map(s).collect() },
+        Term::App { fun, args } => Term::App {
+            fun: fun.clone(),
+            args: args.iter().map(s).collect(),
+        },
     }
 }
 
@@ -107,7 +151,11 @@ fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Int
 }
 
 fn counter_term(label: &str, rv: RowVar) -> Term {
-    if label == "alloc" { Term::CallAllocations(rv) } else { Term::CallDeallocations(rv) }
+    if label == "alloc" {
+        Term::CallAllocations(rv)
+    } else {
+        Term::CallDeallocations(rv)
+    }
 }
 
 /// A row's bound for a label as terms over the row's own parameters: (lower, upper); upper None
@@ -136,8 +184,42 @@ impl<'a> Checker<'a> {
         self.reasons.insert(why.into());
     }
 
+    /// The value of condition `c` in the current case, if it decides it.
+    ///
+    /// Two occurrences of the same condition have the same value: a term names only constants,
+    /// parameters that keep their entry value (`var`), spec functions of terms, and `opaque`
+    /// terms, each of which is one evaluation in the body (a fresh id per place) or a callee's
+    /// term of the values it was called with. In a loop an `opaque` place is evaluated once per
+    /// iteration, so a condition with one is not decided there.
+    fn cond_value(&self, c: &Term) -> Option<bool> {
+        if let Term::Not(x) = c {
+            return self.cond_value(x).map(|v| !v);
+        }
+        if let Some(v) = lin::const_bool(c) {
+            return Some(v);
+        }
+        let key = serde_json::to_string(c).expect("terms serialize");
+        if self.loop_depth > 0 && key.contains("\"opaque\"") {
+            return None;
+        }
+        match self.env.get(&key) {
+            Some(v) => Some(*v),
+            None => {
+                self.undecided
+                    .borrow_mut()
+                    .entry(key)
+                    .or_insert_with(|| c.clone());
+                None
+            }
+        }
+    }
+
+    fn term_bounds(&self, t: &Term) -> Option<(Lower, Upper)> {
+        term_bounds_with(t, &|c| self.cond_value(c))
+    }
+
     fn bounds(&mut self, t: &Term, what: &str) -> Option<(Lower, Upper)> {
-        let r = term_bounds(t);
+        let r = self.term_bounds(t);
         if r.is_none() {
             self.give_up(format!("{what} is not linear"));
         }
@@ -146,7 +228,9 @@ impl<'a> Checker<'a> {
 
     /// The cost of a call of `callee` (a function with a record) with `args`
     fn call_fun(&mut self, callee: &FunctionRec, args: &[Arg], label: &str) -> Cost {
-        let Some((lo, hi)) = row_terms(&callee.row, label) else { return Cost::zero() };
+        let Some((lo, hi)) = row_terms(&callee.row, label) else {
+            return Cost::zero();
+        };
         let mut map: HashMap<&str, Term> = HashMap::new();
         for (p, a) in callee.params.iter().zip(args.iter()) {
             let t = match a {
@@ -163,7 +247,10 @@ impl<'a> Checker<'a> {
                         Some(Term::Var(g)) => g.clone(),
                         _ => format!("?{}", r.param),
                     };
-                    RowVar { param, args: r.args.iter().map(|a| subst(a, map)).collect() }
+                    RowVar {
+                        param,
+                        args: r.args.iter().map(|a| subst(a, map)).collect(),
+                    }
                 };
                 match t {
                     Term::CallAllocations(r) => Term::CallAllocations(fix(r)),
@@ -219,41 +306,77 @@ impl<'a> Checker<'a> {
                 }
                 c
             }
-            Body::If { then, els, .. } => {
+            Body::If { cond, then, els } => {
+                match (self.cond_value(cond), els) {
+                    (Some(true), _) => return self.body(then, label),
+                    (Some(false), Some(e)) => return self.body(e, label),
+                    (Some(false), None) => return Cost::zero(),
+                    (None, _) => {}
+                }
                 let t = self.body(then, label);
                 let e = match els {
                     Some(e) => self.body(e, label),
                     None => Cost::zero(),
                 };
-                Cost { lo: t.lo.meet(&e.lo), hi: t.hi.join(&e.hi), exits: t.exits || e.exits }
+                Cost {
+                    lo: t.lo.meet(&e.lo),
+                    hi: t.hi.join(&e.hi),
+                    exits: t.exits || e.exits,
+                }
             }
             Body::Match { arms } => {
-                let mut it = arms.iter().map(|a| self.body(&a.body, label)).collect::<Vec<_>>().into_iter();
-                let Some(mut c) = it.next() else { return Cost::zero() };
+                let mut it = arms
+                    .iter()
+                    .map(|a| self.body(&a.body, label))
+                    .collect::<Vec<_>>()
+                    .into_iter();
+                let Some(mut c) = it.next() else {
+                    return Cost::zero();
+                };
                 for x in it {
-                    c = Cost { lo: c.lo.meet(&x.lo), hi: c.hi.join(&x.hi), exits: c.exits || x.exits };
+                    c = Cost {
+                        lo: c.lo.meet(&x.lo),
+                        hi: c.hi.join(&x.hi),
+                        exits: c.exits || x.exits,
+                    };
                 }
                 c
             }
             Body::Loop(l) => {
+                self.loop_depth += 1;
                 let x = self.body(&l.body, label);
+                self.loop_depth -= 1;
                 // without a bound on the iterations, a loop that costs something has no upper
                 // bound; it may run zero times
                 let hi = if x.hi.is_zero() {
                     Upper::zero()
                 } else {
-                    self.give_up(format!("loop `{}` costs something and has no iteration bound", l.label));
+                    self.give_up(format!(
+                        "loop `{}` costs something and has no iteration bound",
+                        l.label
+                    ));
                     Upper::Inf
                 };
-                Cost { lo: Lower::zero(), hi, exits: x.exits }
+                Cost {
+                    lo: Lower::zero(),
+                    hi,
+                    exits: x.exits,
+                }
             }
             Body::Call(c) => match &c.callee {
                 Callee::Fun { id, resolved } => {
-                    let rec = resolved
-                        .as_deref()
-                        .and_then(|r| self.funs.get(r))
-                        .or_else(|| self.funs.get(id.as_str()))
-                        .copied();
+                    // the impl that the call resolves to; when it states no upper bound for the
+                    // label, the trait method's declaration, whose bound the impl keeps
+                    let decl = self.funs.get(id.as_str()).copied();
+                    let imp = resolved.as_deref().and_then(|r| self.funs.get(r)).copied();
+                    let has_hi = |f: &FunctionRec| {
+                        row_terms(&f.row, label).is_some_and(|(_, hi)| hi.is_some())
+                    };
+                    let rec = match (imp, decl) {
+                        (Some(i), Some(d)) if !has_hi(i) && has_hi(d) => Some(d),
+                        (Some(i), _) => Some(i),
+                        (None, d) => d,
+                    };
                     match rec {
                         Some(rec) => self.call_fun(rec, &c.args, label),
                         None => {
@@ -271,7 +394,13 @@ impl<'a> Checker<'a> {
                             Arg::Term(t) => t.clone(),
                         })
                         .collect();
-                    let t = counter_term(label, RowVar { param: f.clone(), args });
+                    let t = counter_term(
+                        label,
+                        RowVar {
+                            param: f.clone(),
+                            args,
+                        },
+                    );
                     match self.bounds(&t, "a counter") {
                         Some((l, u)) => Cost::exact(l, u),
                         None => Cost::exact(Lower::zero(), Upper::Inf),
@@ -286,7 +415,11 @@ impl<'a> Checker<'a> {
                     Cost::exact(Lower::zero(), Upper::Inf)
                 }
             },
-            Body::Charge { label: l, amount, origin } => {
+            Body::Charge {
+                label: l,
+                amount,
+                origin,
+            } => {
                 if l != label {
                     return Cost::zero();
                 }
@@ -302,94 +435,171 @@ impl<'a> Checker<'a> {
                 }
             }
             Body::Closure(_) => Cost::zero(),
-            Body::Return | Body::Break(_) | Body::Continue(_) => {
-                Cost { lo: Lower::zero(), hi: Upper::zero(), exits: true }
-            }
+            Body::Return | Body::Break(_) | Body::Continue(_) => Cost {
+                lo: Lower::zero(),
+                hi: Upper::zero(),
+                exits: true,
+            },
         }
     }
 
-    fn check_label(&mut self, f: &FunctionRec, body: &Body, label: &str) -> Verdict {
+    /// The verdict for one label, in the current case (`self.env`)
+    fn check_case(&mut self, f: &FunctionRec, body: &Body, label: &str) -> (Verdict, String) {
         self.reasons.clear();
         let cost = self.body(body, label);
         let (dlo, dhi) = row_terms(&f.row, label).expect("a checked label");
+        let dhi = dhi.map(|t| self.term_bounds(&t));
+        let dlo = self.term_bounds(&dlo);
         let mut reasons: Vec<String> = Vec::new();
 
         // upper: every alternative of the computed upper bound is below every alternative of the
         // declared upper bound's lower view
         let hi_ok = match &dhi {
             None => true,
-            Some(dhi) => match (term_bounds(dhi), &cost.hi) {
-                (None, _) => {
-                    reasons.push("the declared upper bound is not linear".into());
-                    false
-                }
-                (Some(_), Upper::Inf) => false,
-                (Some((dl, du)), Upper::Max(us)) => {
-                    let ok = us.iter().all(|u| dl.0.iter().all(|d| d.sub(u).is_some_and(|x| x.surely_nonneg())));
-                    if !ok {
-                        // refuted when the body's every path costs more than the bound
-                        if let (Some(lo), Upper::Max(du)) = (min_const(&cost.lo), &du) {
-                            if let Some(d) = max_const(du) {
-                                if lo > d {
-                                    return Verdict::Refuted {
-                                        reason: format!(
-                                            "{label}: every path that returns normally costs at least {lo}, more than the declared upper bound {d}"
-                                        ),
-                                    };
-                                }
+            Some(None) => {
+                reasons.push("the declared upper bound is not linear".into());
+                false
+            }
+            Some(Some(_)) if cost.hi == Upper::Inf => false,
+            Some(Some((dl, du))) => {
+                let Upper::Max(us) = &cost.hi else {
+                    unreachable!()
+                };
+                let ok = us.iter().all(|u| {
+                    dl.0.iter()
+                        .all(|d| d.sub(u).is_some_and(|x| x.surely_nonneg()))
+                });
+                if !ok {
+                    // refuted when the body's every path costs more than the bound
+                    if let (Some(lo), Upper::Max(du)) = (min_const(&cost.lo), du) {
+                        if let Some(d) = max_const(du) {
+                            if lo > d {
+                                let reason = format!(
+                                    "{label}: every path that returns normally costs at least {lo}, more than the declared upper bound {d}"
+                                );
+                                return (Verdict::Refuted { reason }, String::new());
                             }
                         }
-                        reasons.push(format!("{label}: the computed upper bound is not shown to be within the declared one"));
                     }
-                    ok
+                    reasons.push(format!("{label}: the computed upper bound is not shown to be within the declared one"));
                 }
-            },
+                ok
+            }
         };
         // lower: every alternative of the computed lower bound is above every alternative of the
         // declared lower bound's upper view
-        let lo_ok = match term_bounds(&dlo) {
+        let lo_ok = match &dlo {
             None => {
                 reasons.push("the declared lower bound is not linear".into());
                 false
             }
             Some((_, Upper::Inf)) => false,
             Some((_, Upper::Max(ds))) => {
-                let ok = cost.lo.0.iter().all(|l| ds.iter().all(|d| l.sub(d).is_some_and(|x| x.surely_nonneg())));
+                // (a count is never negative, so a declared lower bound that is at most 0 holds)
+                let at_most_zero = |d: &Lin| d.scale(-1).is_some_and(|x| x.surely_nonneg());
+                let ok = cost.lo.0.iter().all(|l| {
+                    ds.iter()
+                        .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| x.surely_nonneg()))
+                });
                 if !ok {
-                    if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(&ds)) {
+                    if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(ds)) {
                         if let Some(h) = max_const(hs) {
                             if h < d {
-                                return Verdict::Refuted {
-                                    reason: format!(
-                                        "{label}: every path costs at most {h}, less than the declared lower bound {d}"
-                                    ),
-                                };
+                                let reason = format!(
+                                    "{label}: every path costs at most {h}, less than the declared lower bound {d}"
+                                );
+                                return (Verdict::Refuted { reason }, String::new());
                             }
                         }
                     }
-                    reasons.push(format!("{label}: the computed lower bound is not shown to reach the declared one"));
+                    reasons.push(format!(
+                        "{label}: the computed lower bound is not shown to reach the declared one"
+                    ));
                 }
                 ok
             }
         };
+        let declared_hi = match &dhi {
+            Some(Some((_, u))) => u.to_string(),
+            _ => "∞".into(),
+        };
+        let declared_lo = dlo.map_or("?".into(), |(l, _)| l.to_string());
+        let summary = format!(
+            "{label}: the body costs [{}, {}], the declared bound is [{declared_lo}, {declared_hi}]",
+            cost.lo, cost.hi
+        );
         if hi_ok && lo_ok {
-            return Verdict::Proved;
+            return (Verdict::Proved, summary);
         }
         reasons.extend(self.reasons.iter().cloned());
+        (Verdict::Unknown { reasons }, summary)
+    }
+
+    fn check_label(&mut self, f: &FunctionRec, body: &Body, label: &str) -> Verdict {
+        self.env.clear();
+        self.undecided.borrow_mut().clear();
+        let (verdict, summary) = self.check_case(f, body, label);
+        let Verdict::Unknown { mut reasons } = verdict else {
+            return verdict;
+        };
+        // split on the conditions met: the verdict holds when every case is proved (a case that
+        // no execution takes, such as two conditions that exclude each other both true, only
+        // makes this harder). A refuted case says nothing: it may be one that no execution takes.
+        let conds: Vec<String> = self.undecided.borrow().keys().cloned().collect();
+        if !conds.is_empty() && conds.len() <= MAX_SPLIT {
+            let mut all = true;
+            for bits in 0..(1u32 << conds.len()) {
+                self.env = conds
+                    .iter()
+                    .enumerate()
+                    .map(|(i, c)| (c.clone(), bits & (1 << i) != 0))
+                    .collect();
+                if self.check_case(f, body, label).0 != Verdict::Proved {
+                    all = false;
+                    break;
+                }
+            }
+            self.env.clear();
+            if all {
+                return Verdict::Proved;
+            }
+            reasons.push(format!(
+                "{label}: not proved in every case of {} condition(s)",
+                conds.len()
+            ));
+        } else if conds.len() > MAX_SPLIT {
+            reasons.push(format!(
+                "{label}: {} conditions, more than {MAX_SPLIT} to split on",
+                conds.len()
+            ));
+        }
+        reasons.push(summary);
         Verdict::Unknown { reasons }
     }
 }
 
 fn min_const(l: &Lower) -> Option<i128> {
-    l.0.iter().map(|x| x.as_constant()).collect::<Option<Vec<_>>>()?.into_iter().min()
+    l.0.iter()
+        .map(|x| x.as_constant())
+        .collect::<Option<Vec<_>>>()?
+        .into_iter()
+        .min()
 }
 
 fn min_const_lin(v: &[Lin]) -> Option<i128> {
-    v.iter().map(|x| x.as_constant()).collect::<Option<Vec<_>>>()?.into_iter().min()
+    v.iter()
+        .map(|x| x.as_constant())
+        .collect::<Option<Vec<_>>>()?
+        .into_iter()
+        .min()
 }
 
 fn max_const(v: &[Lin]) -> Option<i128> {
-    v.iter().map(|x| x.as_constant()).collect::<Option<Vec<_>>>()?.into_iter().max()
+    v.iter()
+        .map(|x| x.as_constant())
+        .collect::<Option<Vec<_>>>()?
+        .into_iter()
+        .max()
 }
 
 /// Check every function of the export that has a body
@@ -398,7 +608,13 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
     for f in ex.external_functions.iter().chain(ex.functions.iter()) {
         funs.insert(f.id.as_str(), f);
     }
-    let mut checker = Checker { funs, reasons: BTreeSet::new() };
+    let mut checker = Checker {
+        funs,
+        reasons: BTreeSet::new(),
+        env: HashMap::new(),
+        undecided: RefCell::new(BTreeMap::new()),
+        loop_depth: 0,
+    };
     let mut out = Vec::new();
     for f in ex.functions.iter() {
         let skipped = if f.body.is_none() {
@@ -412,13 +628,20 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
             (None, Some(body)) => {
                 let labels = LABELS
                     .iter()
-                    .map(|l| LabelResult { label: l.to_string(), verdict: checker.check_label(f, body, l) })
+                    .map(|l| LabelResult {
+                        label: l.to_string(),
+                        verdict: checker.check_label(f, body, l),
+                    })
                     .collect();
                 (Some(labels), None)
             }
             (s, _) => (None, s.map(String::from)),
         };
-        out.push(FunctionResult { id: f.id.clone(), labels, skipped });
+        out.push(FunctionResult {
+            id: f.id.clone(),
+            labels,
+            skipped,
+        });
     }
     out
 }

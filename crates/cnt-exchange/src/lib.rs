@@ -170,11 +170,21 @@ pub struct Site {
 #[serde(rename_all = "snake_case")]
 pub enum Body {
     Seq(Vec<Body>),
-    If { cond: Term, then: Box<Body>, els: Option<Box<Body>> },
-    Match { arms: Vec<Arm> },
+    If {
+        cond: Term,
+        then: Box<Body>,
+        els: Option<Box<Body>>,
+    },
+    Match {
+        arms: Vec<Arm>,
+    },
     Loop(Box<LoopRec>),
     Call(CallRec),
-    Charge { label: String, amount: Option<Term>, origin: String },
+    Charge {
+        label: String,
+        amount: Option<Term>,
+        origin: String,
+    },
     Closure(String),
     Return,
     Break(Option<String>),
@@ -213,7 +223,10 @@ pub struct CallRec {
 #[serde(rename_all = "snake_case")]
 pub enum Callee {
     /// A function; `resolved` is the impl a trait method call is known to resolve to
-    Fun { id: String, resolved: Option<String> },
+    Fun {
+        id: String,
+        resolved: Option<String>,
+    },
     /// A call of a function value that is a parameter
     Param(String),
     /// A call of a function value that is a local variable
@@ -278,8 +291,15 @@ pub enum Term {
     CallDeallocations(RowVar),
     CallAllocates(RowVar),
     CallDeallocates(RowVar),
-    App { fun: String, args: Vec<Term> },
-    Opaque { id: u64, free_vars: Vec<String>, site: Site },
+    App {
+        fun: String,
+        args: Vec<Term>,
+    },
+    Opaque {
+        id: u64,
+        free_vars: Vec<String>,
+        site: Site,
+    },
 }
 
 #[derive(Debug)]
@@ -295,7 +315,10 @@ impl std::fmt::Display for ReadError {
             ReadError::Json(e) => write!(f, "not a verus-cnt-exchange document: {e}"),
             ReadError::Format(s) => write!(f, "format is `{s}`, not `{FORMAT}`"),
             ReadError::Version(v) => {
-                write!(f, "version {v} is not supported (this reads {MAJOR_VERSION}.x)")
+                write!(
+                    f,
+                    "version {v} is not supported (this reads {MAJOR_VERSION}.x)"
+                )
             }
         }
     }

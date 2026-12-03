@@ -11,7 +11,11 @@ pub enum Atom {
     /// A counter of a call of a function value: `call_<label>(f, args)`, with the arguments
     /// printed as JSON (two row variables are the same atom when their printed forms are equal).
     /// A counter is never negative.
-    Counter { label: String, param: String, args: String },
+    Counter {
+        label: String,
+        param: String,
+        args: String,
+    },
     /// A spec function applied to terms (such as `drop_deallocations(x)`), printed as JSON: an
     /// uninterpreted value of unknown sign
     App(String),
@@ -32,15 +36,25 @@ pub struct Lin {
 
 impl Lin {
     pub fn constant(c: i128) -> Lin {
-        Lin { c, atoms: BTreeMap::new() }
+        Lin {
+            c,
+            atoms: BTreeMap::new(),
+        }
     }
 
     pub fn atom(a: Atom) -> Lin {
-        Lin { c: 0, atoms: BTreeMap::from([(a, 1)]) }
+        Lin {
+            c: 0,
+            atoms: BTreeMap::from([(a, 1)]),
+        }
     }
 
     pub fn as_constant(&self) -> Option<i128> {
-        if self.atoms.is_empty() { Some(self.c) } else { None }
+        if self.atoms.is_empty() {
+            Some(self.c)
+        } else {
+            None
+        }
     }
 
     pub fn add(&self, other: &Lin) -> Option<Lin> {
@@ -64,7 +78,10 @@ impl Lin {
         for (a, v) in self.atoms.iter() {
             atoms.insert(a.clone(), v.checked_mul(k)?);
         }
-        Some(Lin { c: self.c.checked_mul(k)?, atoms })
+        Some(Lin {
+            c: self.c.checked_mul(k)?,
+            atoms,
+        })
     }
 
     pub fn sub(&self, other: &Lin) -> Option<Lin> {
@@ -151,13 +168,22 @@ impl Lower {
         if self.0.len() + other.0.len() > MAX_ALTERNATIVES {
             return Lower::zero();
         }
-        Lower(dedup(self.0.iter().chain(other.0.iter()).cloned().collect()))
+        Lower(dedup(
+            self.0.iter().chain(other.0.iter()).cloned().collect(),
+        ))
     }
 }
 
 /// A term as bounds: `lower <= term <= upper`. None when the term is not (piecewise) linear in
 /// the variables and counters.
 pub fn term_bounds(t: &Term) -> Option<(Lower, Upper)> {
+    term_bounds_with(t, &|_| None)
+}
+
+/// [`term_bounds`], with the values of some conditions given by `cond` (an `ite` whose condition
+/// it decides takes that branch only)
+pub fn term_bounds_with(t: &Term, cond: &dyn Fn(&Term) -> Option<bool>) -> Option<(Lower, Upper)> {
+    let term_bounds = |t: &Term| term_bounds_with(t, cond);
     fn rv_atom(label: &str, rv: &RowVar) -> Atom {
         Atom::Counter {
             label: label.to_string(),
@@ -208,8 +234,13 @@ pub fn term_bounds(t: &Term) -> Option<(Lower, Upper)> {
                 Some((Lower(scale(&h)?), Upper::Max(scale(&l.0)?)))
             }
         }
-        Term::App { .. } => single(Lin::atom(Atom::App(serde_json::to_string(t).expect("terms serialize")))),
-        Term::Ite(_, a, b) => {
+        Term::App { .. } => single(Lin::atom(Atom::App(
+            serde_json::to_string(t).expect("terms serialize"),
+        ))),
+        Term::Ite(c, a, b) => {
+            if let Some(v) = const_bool(c).or_else(|| cond(c)) {
+                return term_bounds(if v { a } else { b });
+            }
             let (la, ha) = term_bounds(a)?;
             let (lb, hb) = term_bounds(b)?;
             Some((la.meet(&lb), ha.join(&hb)))
@@ -219,8 +250,126 @@ pub fn term_bounds(t: &Term) -> Option<(Lower, Upper)> {
 }
 
 fn const_of(t: &Term) -> Option<i128> {
+    const_int(t)
+}
+
+/// The value of an integer term made only of constants
+pub fn const_int(t: &Term) -> Option<i128> {
     match t {
         Term::Int(s) => s.parse().ok(),
+        Term::Add(ts) => ts
+            .iter()
+            .try_fold(0i128, |acc, t| acc.checked_add(const_int(t)?)),
+        Term::Sub(a, b) => const_int(a)?.checked_sub(const_int(b)?),
+        Term::Mul(a, b) => const_int(a)?.checked_mul(const_int(b)?),
+        Term::Ite(c, a, b) => const_int(if const_bool(c)? { a } else { b }),
         _ => None,
+    }
+}
+
+/// The value of a boolean term made only of constants (`and`/`or` also decide on one constant
+/// operand that settles them)
+pub fn const_bool(t: &Term) -> Option<bool> {
+    match t {
+        Term::Bool(b) => Some(*b),
+        Term::Not(a) => Some(!const_bool(a)?),
+        Term::And(ts) => {
+            let vs: Vec<Option<bool>> = ts.iter().map(const_bool).collect();
+            if vs.contains(&Some(false)) {
+                Some(false)
+            } else if vs.iter().all(|v| *v == Some(true)) {
+                Some(true)
+            } else {
+                None
+            }
+        }
+        Term::Or(ts) => {
+            let vs: Vec<Option<bool>> = ts.iter().map(const_bool).collect();
+            if vs.contains(&Some(true)) {
+                Some(true)
+            } else if vs.iter().all(|v| *v == Some(false)) {
+                Some(false)
+            } else {
+                None
+            }
+        }
+        Term::Implies(a, b) => match (const_bool(a), const_bool(b)) {
+            (Some(false), _) | (_, Some(true)) => Some(true),
+            (Some(true), Some(false)) => Some(false),
+            _ => None,
+        },
+        Term::Eq(a, b) => match (const_int(a), const_int(b)) {
+            (Some(x), Some(y)) => Some(x == y),
+            _ => Some(const_bool(a)? == const_bool(b)?),
+        },
+        Term::Le(a, b) => Some(const_int(a)? <= const_int(b)?),
+        Term::Lt(a, b) => Some(const_int(a)? < const_int(b)?),
+        Term::Ite(c, a, b) => const_bool(if const_bool(c)? { a } else { b }),
+        _ => None,
+    }
+}
+
+impl std::fmt::Display for Atom {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Atom::Var(x) => write!(f, "{x}"),
+            Atom::Counter { label, param, args } => write!(f, "call_{label}({param}, {args})"),
+            Atom::App(s) => write!(f, "{s}"),
+        }
+    }
+}
+
+impl std::fmt::Display for Lin {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut first = true;
+        if self.c != 0 || self.atoms.is_empty() {
+            write!(f, "{}", self.c)?;
+            first = false;
+        }
+        for (a, k) in self.atoms.iter() {
+            let (sign, k) = if *k < 0 { ("-", -k) } else { ("+", *k) };
+            if first {
+                if sign == "-" {
+                    write!(f, "-")?;
+                }
+            } else {
+                write!(f, " {sign} ")?;
+            }
+            first = false;
+            if k != 1 {
+                write!(f, "{k}·")?;
+            }
+            write!(f, "{a}")?;
+        }
+        Ok(())
+    }
+}
+
+fn list(f: &mut std::fmt::Formatter<'_>, op: &str, v: &[Lin]) -> std::fmt::Result {
+    if v.len() == 1 {
+        return write!(f, "{}", v[0]);
+    }
+    write!(f, "{op}(")?;
+    for (i, l) in v.iter().enumerate() {
+        if i > 0 {
+            write!(f, ", ")?;
+        }
+        write!(f, "{l}")?;
+    }
+    write!(f, ")")
+}
+
+impl std::fmt::Display for Upper {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Upper::Inf => write!(f, "∞"),
+            Upper::Max(v) => list(f, "max", v),
+        }
+    }
+}
+
+impl std::fmt::Display for Lower {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        list(f, "min", &self.0)
     }
 }
