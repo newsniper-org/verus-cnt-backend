@@ -119,7 +119,7 @@ struct Checker<'a> {
     /// How many loops the current body node is in
     loop_depth: usize,
     /// The definitions of spec functions
-    specs: HashMap<&'a str, (&'a [String], &'a Term)>,
+    specs: HashMap<&'a str, lin::SpecDef<'a>>,
     /// The conditions that the current function's `requires` state (conjuncts, and negated ones)
     given: HashMap<String, bool>,
     /// The bounds that the export gives applications (by [`lin::app_key`])
@@ -998,6 +998,10 @@ fn app_bounds(ex: &Exchange) -> AppBounds {
     for s in ex.spec_functions.iter() {
         add("", serde_json::to_value(s).expect("exports serialize"));
     }
+    // (a bound on an application in a generic definition holds at every type argument)
+    for s in ex.generic_spec_functions.iter() {
+        add("", serde_json::to_value(s).expect("exports serialize"));
+    }
     table
 }
 
@@ -1034,7 +1038,11 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         specs: ex
             .spec_functions
             .iter()
-            .map(|s| (s.id.as_str(), (s.params.as_slice(), &s.body)))
+            .map(|s| (s.id.as_str(), (&[][..], s.params.as_slice(), &s.body)))
+            .chain(ex.generic_spec_functions.iter().map(|s| {
+                let def = (s.typ_params.as_slice(), s.params.as_slice(), &s.body);
+                (s.id.as_str(), def)
+            }))
             .collect(),
         given: HashMap::new(),
         var_bounds: HashMap::new(),

@@ -693,3 +693,29 @@ fn call_bounds_bound_their_call() {
     g["body"]["seq"][1]["call"]["call_bounds"] = json!([bound_on_clone("T", int(0))]);
     assert_eq!(verdict(g), Verdict::Proved);
 }
+
+#[test]
+fn generic_spec_definitions_are_unfolded_at_the_type_arguments() {
+    // charge cost::<u8>(x) where cost<T>(y) = inner::<T>(y) + 1, and the export bounds
+    // inner::<u8>(x) by [0, 0] (and says nothing of inner::<u16>): within 1 at u8 only
+    let app = |f: &str, t: &str, bound: Option<Value>| {
+        let mut a = json!({ "app": { "fun": f, "args": [var("x")], "typ_args": [t] } });
+        if let Some(b) = bound {
+            a["app"]["bound"] = b;
+        }
+        a
+    };
+    let ex_at = |t: &str| {
+        let mut f = fun("f", &["x"], int(1), Some(charge(app("cost", t, None))));
+        f["requires"] =
+            json!([{ "lt": [int(-1), app("inner", "u8", Some(json!({ "lo": "0", "hi": "0" })))] }]);
+        let mut ex = raw_export(vec![f]);
+        ex["generic_spec_functions"] = json!([{
+            "id": "cost", "typ_params": ["T"], "params": ["y"],
+            "body": { "add": [{ "app": { "fun": "inner", "args": [var("y")], "typ_args": ["T"] } }, int(1)] }
+        }]);
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(alloc_verdict(&check(&ex_at("u8")), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_at("u16")), "f"), Verdict::Proved);
+}

@@ -28,12 +28,25 @@ pub struct Exchange {
     /// The definitions of the spec functions that terms apply (format 1.1)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub spec_functions: Vec<SpecFunRec>,
+    /// The definitions that mention their type parameters (format 2.2)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub generic_spec_functions: Vec<GenericSpecFunRec>,
 }
 
 /// A spec function's definition: `fun(params) = body`
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SpecFunRec {
     pub id: String,
+    pub params: Vec<String>,
+    pub body: Term,
+}
+
+/// A generic spec function's definition (format 2.2): the type parameters are replaced by an
+/// application's type arguments in the body's applications
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GenericSpecFunRec {
+    pub id: String,
+    pub typ_params: Vec<String>,
     pub params: Vec<String>,
     pub body: Term,
 }

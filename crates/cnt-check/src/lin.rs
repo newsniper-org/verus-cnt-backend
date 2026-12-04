@@ -92,7 +92,13 @@ pub fn subst_typs(t: &Term, tmap: &HashMap<String, String>) -> Term {
         let mut tok = String::new();
         let flush = |tok: &mut String, out: &mut String| {
             if !tok.is_empty() {
-                out.push_str(tmap.get(tok.as_str()).map_or(tok.as_str(), |v| v.as_str()));
+                // (a path's later segment, as in `crate::T`, is not a type parameter)
+                let to = if out.ends_with("::") {
+                    None
+                } else {
+                    tmap.get(tok.as_str())
+                };
+                out.push_str(to.map_or(tok.as_str(), |v| v.as_str()));
                 tok.clear();
             }
         };
@@ -293,7 +299,9 @@ impl Lower {
 pub const MAX_UNFOLD: usize = 8;
 
 /// A spec function's parameters and body, by its id
-pub type SpecLookup<'a> = dyn Fn(&str) -> Option<(&'a [String], &'a Term)> + 'a;
+/// A spec function's definition: type parameters (empty: not generic), parameters, body
+pub type SpecDef<'a> = (&'a [String], &'a [String], &'a Term);
+pub type SpecLookup<'a> = dyn Fn(&str) -> Option<SpecDef<'a>> + 'a;
 
 /// What [`term_bounds_with`] may use besides the term
 pub struct Ctx<'a> {
@@ -372,18 +380,31 @@ pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upp
                 Some((Lower(scale(&h)?), Upper::Max(scale(&l.0)?)))
             }
         }
-        Term::App { fun, args, .. } => {
-            // a definition: its body with the parameters replaced by the arguments
+        Term::App {
+            fun,
+            args,
+            typ_args,
+            ..
+        } => {
+            // a definition: its body with the parameters replaced by the arguments (and the type
+            // parameters by the type arguments)
             if depth < MAX_UNFOLD
-                && let Some((params, body)) = (ctx.spec)(fun)
+                && let Some((typ_params, params, body)) = (ctx.spec)(fun)
                 && params.len() == args.len()
+                && (typ_params.is_empty() || typ_params.len() == typ_args.len())
             {
                 let map: HashMap<&str, Term> = params
                     .iter()
                     .map(|p| p.as_str())
                     .zip(args.iter().cloned())
                     .collect();
-                if let Some(r) = term_bounds_with(&subst(body, &map), ctx, depth + 1) {
+                let tmap: HashMap<String, String> = typ_params
+                    .iter()
+                    .cloned()
+                    .zip(typ_args.iter().cloned())
+                    .collect();
+                let body = subst(&subst_typs(body, &tmap), &map);
+                if let Some(r) = term_bounds_with(&body, ctx, depth + 1) {
                     return Some(r);
                 }
             }
@@ -587,5 +608,25 @@ pub fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
             typ_args: typ_args.clone(),
             bound: bound.clone(),
         },
+    }
+}
+
+#[cfg(test)]
+mod subst_typs_tests {
+    use super::*;
+
+    #[test]
+    fn only_type_parameters_are_replaced() {
+        let t = Term::App {
+            fun: "g".into(),
+            args: vec![],
+            typ_args: vec!["alloc::vec::Vec<T, test_crate::T>".into()],
+            bound: None,
+        };
+        let tmap = HashMap::from([("T".to_string(), "u8".to_string())]);
+        let Term::App { typ_args, .. } = subst_typs(&t, &tmap) else {
+            unreachable!()
+        };
+        assert_eq!(typ_args, ["alloc::vec::Vec<u8, test_crate::T>"]);
     }
 }
