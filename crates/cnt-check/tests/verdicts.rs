@@ -650,3 +650,46 @@ fn declarations_bound_external_functions() {
     });
     assert!(decls::read(&bad.to_string()).is_err());
 }
+
+/// `clone(a)` twice, with bounds on the calls of `clone`
+fn two_clones(hi: i64) -> Value {
+    let c = |typ: &str| {
+        let mut c = call("clone", vec![var("x")]);
+        c["call"]["typ_args"] = json!([typ]);
+        c
+    };
+    fun("g", &["x"], int(hi), Some(seq(vec![c("T"), c("T")])))
+}
+
+fn bound_on_clone(typ: &str, hi: Value) -> Value {
+    json!({ "fun": "clone", "typ_args": [typ], "label": "alloc", "params": ["a"], "hi": hi })
+}
+
+#[test]
+fn method_bounds_bound_the_calls() {
+    let verdict = |f: Value| alloc_verdict(&check(&export(vec![f])), "g");
+    assert_ne!(verdict(two_clones(0)), Verdict::Proved);
+    let mut g = two_clones(0);
+    g["method_bounds"] = json!([bound_on_clone("T", int(0))]);
+    assert_eq!(verdict(g.clone()), Verdict::Proved);
+    // the bound's parameters are the call's arguments
+    g["method_bounds"] = json!([bound_on_clone("T", var("a"))]);
+    assert_ne!(verdict(g.clone()), Verdict::Proved);
+    g["requires"] = json!([{ "lt": [var("x"), int(3)] }]);
+    g["row"]["closed"]["alloc"]["hi"] = int(4);
+    assert_eq!(verdict(g.clone()), Verdict::Proved);
+    // at other type arguments it says nothing
+    g["method_bounds"] = json!([bound_on_clone("U", int(0))]);
+    assert_ne!(verdict(g), Verdict::Proved);
+}
+
+#[test]
+fn call_bounds_bound_their_call() {
+    let verdict = |f: Value| alloc_verdict(&check(&export(vec![f])), "g");
+    let mut g = two_clones(0);
+    g["body"]["seq"][0]["call"]["call_bounds"] = json!([bound_on_clone("T", int(0))]);
+    // only the first call has one
+    assert_ne!(verdict(g.clone()), Verdict::Proved);
+    g["body"]["seq"][1]["call"]["call_bounds"] = json!([bound_on_clone("T", int(0))]);
+    assert_eq!(verdict(g), Verdict::Proved);
+}

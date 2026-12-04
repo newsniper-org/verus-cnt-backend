@@ -131,6 +131,8 @@ struct Checker<'a> {
     /// Bounds on counters that the current function's `requires` state: `!call_allocates(f, a)`
     /// (the call of `f` on `a` allocates nothing) and `call_allocates(f, a)` (at least once)
     counter_bounds: BTreeMap<Atom, (Option<i128>, Option<i128>)>,
+    /// The current function's bound specifications (`FunctionRec::method_bounds`)
+    method_bounds: Vec<cnt_exchange::MethodBound>,
 }
 
 fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Interval> {
@@ -255,6 +257,7 @@ impl<'a> Checker<'a> {
         self.given.clear();
         self.var_bounds.clear();
         self.counter_bounds.clear();
+        self.method_bounds = f.method_bounds.clone();
         let mut conj: Vec<&Term> = f.requires.iter().collect();
         while let Some(t) = conj.pop() {
             match t {
@@ -550,6 +553,38 @@ impl<'a> Checker<'a> {
                 }
             }
             Body::Call(c) => match &c.callee {
+                // a bound specification of the function's type parameter that covers the call, or
+                // a vstd axiom on the call's type arguments (`call_bounds`)
+                Callee::Fun { id, .. }
+                    if let Some(mb) = self
+                        .method_bounds
+                        .iter()
+                        .chain(c.call_bounds.iter())
+                        .find(|m| {
+                            &m.fun == id
+                                && m.label == label
+                                && m.typ_args == c.typ_args
+                                && m.params.len() == c.args.len()
+                        }) =>
+                {
+                    let map: HashMap<&str, Term> = mb
+                        .params
+                        .iter()
+                        .zip(c.args.iter())
+                        .map(|(p, a)| {
+                            let t = match a {
+                                Arg::Graded(g) => Term::Var(g.clone()),
+                                Arg::Term(t) => t.clone(),
+                            };
+                            (p.as_str(), t)
+                        })
+                        .collect();
+                    let hi = subst(&mb.hi.clone(), &map);
+                    match self.bounds(&hi, "a bound specification") {
+                        Some((_, u)) => Cost::exact(Lower::zero(), u),
+                        None => Cost::exact(Lower::zero(), Upper::Inf),
+                    }
+                }
                 Callee::Fun { id, resolved } => {
                     // the impl that the call resolves to; when it states no upper bound for the
                     // label, the trait method's declaration, whose bound the impl keeps
@@ -1004,6 +1039,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         given: HashMap::new(),
         var_bounds: HashMap::new(),
         counter_bounds: BTreeMap::new(),
+        method_bounds: Vec::new(),
         app_bounds: app_bounds(ex),
         cur: String::new(),
     };

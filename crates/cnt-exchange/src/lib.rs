@@ -101,6 +101,11 @@ pub struct FunctionRec {
     /// The `requires` clauses, over the parameters' entry values (format 1.1)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub requires: Vec<Term>,
+    /// Bounds that the `requires` give the calls of a function for every argument (format 2.1):
+    /// a bound specification `T: Tr with { fn m(..) allocates e; }` is the requires
+    /// `forall|self_, ..| call_allocations(<T>::m, (self_, ..)) <= e`
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub method_bounds: Vec<MethodBound>,
     pub site: Site,
     /// None: no body to look into (trait method without a default, external, the allocator
     /// runtime's code, `encapsulates`)
@@ -131,6 +136,18 @@ pub struct ParamRec {
     /// How often the function calls this parameter (always None until the canonical grade
     /// builtins exist)
     pub grade: Option<Interval>,
+}
+
+/// `forall|params| call_<label>(<fun::<typ_args>>, (params,)) <= hi` (format 2.1)
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MethodBound {
+    pub fun: String,
+    pub typ_args: Vec<String>,
+    pub label: String,
+    /// The quantified variables, which are the call's arguments in order
+    pub params: Vec<String>,
+    /// Over `params` and the function's parameters' entry values
+    pub hi: Term,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -259,6 +276,10 @@ pub struct CallRec {
     /// mention its type parameters, at this call's type arguments (format 1.1)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub app_bounds: Vec<AppBound>,
+    /// Bounds on this call's count that vstd's axioms give for its type arguments (format 2.1),
+    /// such as `T: FbipClone` making `call_allocations(<T as Clone>::clone, (a,)) == 0`
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub call_bounds: Vec<MethodBound>,
     pub site: Site,
     /// The callee is the allocator runtime's code or `encapsulates` an allocator: each call is
     /// a source of the counted events
