@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::outer2",
+      "rust_path": "test_crate::outer2",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -142,10 +143,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -181,6 +182,7 @@
     },
     {
       "id": "test_crate::shrink_if_big",
+      "rust_path": "test_crate::shrink_if_big",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -238,10 +240,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -274,6 +276,7 @@
     },
     {
       "id": "test_crate::use_outer2_big",
+      "rust_path": "test_crate::use_outer2_big",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -305,10 +308,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

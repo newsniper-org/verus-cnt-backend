@@ -71,7 +71,11 @@ pub struct FunctionResult {
 #[derive(Debug, Clone)]
 struct Cost {
     lo: Lower,
+    /// Over every path, also those that leave early
     hi: Upper,
+    /// Over the paths that reach the end of the body (and so run what follows it in a
+    /// sequence); None: no path does
+    fall_hi: Option<Upper>,
     /// The body may leave early (`return`, `break`, `continue`): what follows it in a sequence
     /// may not run
     exits: bool,
@@ -79,25 +83,31 @@ struct Cost {
 
 impl Cost {
     fn zero() -> Cost {
-        Cost {
-            lo: Lower::zero(),
-            hi: Upper::zero(),
-            exits: false,
-        }
+        Cost::exact(Lower::zero(), Upper::zero())
     }
     fn exact(lo: Lower, hi: Upper) -> Cost {
         Cost {
             lo,
+            fall_hi: Some(hi.clone()),
             hi,
             exits: false,
         }
     }
 }
 
+/// The join of two optional upper bounds, None being no path
+fn join_opt(a: Option<Upper>, b: Option<Upper>) -> Option<Upper> {
+    match (a, b) {
+        (Some(a), Some(b)) => Some(a.join(&b)),
+        (a, b) => a.or(b),
+    }
+}
+
 struct Checker<'a> {
     funs: HashMap<&'a str, &'a FunctionRec>,
-    /// Declarations of external functions, by id
-    decls: HashMap<&'a str, Vec<&'a decls::Decl>>,
+    /// Declarations of external functions, by rust path and by id
+    decls_by_path: HashMap<&'a str, Vec<&'a decls::Decl>>,
+    decls_by_id: HashMap<&'a str, Vec<&'a decls::Decl>>,
     /// The declarations used for the current function and label
     trusted: BTreeSet<String>,
     /// Why some part of the cost was given up, for the current function and label
@@ -121,21 +131,13 @@ struct Checker<'a> {
 }
 
 fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Interval> {
-    match label {
-        "alloc" => Some(&row.closed.alloc),
-        "dealloc" => Some(&row.closed.dealloc),
-        _ => row.closed.other.get(label),
-    }
+    row.closed.get(label)
 }
 
 fn counter_term(label: &str, rv: RowVar) -> Term {
-    match label {
-        "alloc" => Term::CallAllocations(rv),
-        "dealloc" => Term::CallDeallocations(rv),
-        _ => Term::CallCount {
-            label: label.to_string(),
-            row: rv,
-        },
+    Term::CallCount {
+        label: label.to_string(),
+        row: rv,
     }
 }
 
@@ -330,10 +332,15 @@ impl<'a> Checker<'a> {
         // a callee that states no bound for the label may do any number of them, unless a
         // declaration bounds it
         let declared = || {
-            let d = self
-                .decls
-                .get(callee.id.as_str())?
-                .iter()
+            let by_path = callee
+                .rust_path
+                .as_deref()
+                .and_then(|p| self.decls_by_path.get(p));
+            let by_id = self.decls_by_id.get(callee.id.as_str());
+            let d = by_path
+                .into_iter()
+                .chain(by_id)
+                .flatten()
                 .find(|d| d.applies(typ_args))?;
             Some((*d, d.row.get(label)?))
         };
@@ -341,7 +348,7 @@ impl<'a> Checker<'a> {
             Some(b) => b,
             None => match declared() {
                 Some((d, iv)) => {
-                    self.trusted.insert(format!("{}: {}", d.id, d.why));
+                    self.trusted.insert(format!("{}: {}", d.name(), d.why));
                     (iv.lo.clone(), iv.hi.clone())
                 }
                 None => {
@@ -372,9 +379,11 @@ impl<'a> Checker<'a> {
                     }
                 };
                 match t {
-                    Term::CallAllocations(r) => Term::CallAllocations(fix(r)),
-                    Term::CallDeallocations(r) => Term::CallDeallocations(fix(r)),
                     Term::CallCount { label, row } => Term::CallCount {
+                        label: label.clone(),
+                        row: fix(row),
+                    },
+                    Term::CallBound { label, row } => Term::CallBound {
                         label: label.clone(),
                         row: fix(row),
                     },
@@ -415,9 +424,19 @@ impl<'a> Checker<'a> {
             Body::Seq(bs) => {
                 let mut c = Cost::zero();
                 let mut lo_open = true;
+                // the paths that left early (`return`, ..) cost at most `left`; those that are
+                // still running, at most `running` (None: there are none)
+                let mut left: Option<Upper> = None;
+                let mut running = Some(Upper::zero());
                 for b in bs {
+                    let Some(before) = running.clone() else {
+                        break; // what follows runs on no path
+                    };
                     let x = self.body(b, label);
-                    c.hi = c.hi.add(&x.hi);
+                    if x.exits {
+                        left = join_opt(left, Some(before.add(&x.hi)));
+                    }
+                    running = x.fall_hi.as_ref().map(|f| before.add(f));
                     if lo_open {
                         if x.exits {
                             lo_open = false;
@@ -427,6 +446,8 @@ impl<'a> Checker<'a> {
                     }
                     c.exits |= x.exits;
                 }
+                c.hi = join_opt(left, running.clone()).unwrap_or(Upper::zero());
+                c.fall_hi = running;
                 c
             }
             Body::If { cond, then, els } => {
@@ -444,6 +465,7 @@ impl<'a> Checker<'a> {
                 Cost {
                     lo: t.lo.meet(&e.lo),
                     hi: t.hi.join(&e.hi),
+                    fall_hi: join_opt(t.fall_hi, e.fall_hi),
                     exits: t.exits || e.exits,
                 }
             }
@@ -460,6 +482,7 @@ impl<'a> Checker<'a> {
                     c = Cost {
                         lo: c.lo.meet(&x.lo),
                         hi: c.hi.join(&x.hi),
+                        fall_hi: join_opt(c.fall_hi, x.fall_hi),
                         exits: c.exits || x.exits,
                     };
                 }
@@ -504,6 +527,7 @@ impl<'a> Checker<'a> {
                 };
                 Cost {
                     lo: Lower::zero(),
+                    fall_hi: Some(hi.clone()),
                     hi,
                     exits: x.exits,
                 }
@@ -583,6 +607,7 @@ impl<'a> Checker<'a> {
             Body::Return | Body::Break(_) | Body::Continue(_) => Cost {
                 lo: Lower::zero(),
                 hi: Upper::zero(),
+                fall_hi: None,
                 exits: true,
             },
         }
@@ -932,9 +957,14 @@ pub fn check(ex: &Exchange) -> Vec<FunctionResult> {
 /// [`check`] with these declarations of external functions (in place of [`decls::std`])
 pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
     let all_labels = labels(ex);
-    let mut decl_map: HashMap<&str, Vec<&decls::Decl>> = HashMap::new();
+    let mut decls_by_path: HashMap<&str, Vec<&decls::Decl>> = HashMap::new();
+    let mut decls_by_id: HashMap<&str, Vec<&decls::Decl>> = HashMap::new();
     for d in decls {
-        decl_map.entry(d.id.as_str()).or_default().push(d);
+        match (&d.rust_path, &d.id) {
+            (Some(p), _) => decls_by_path.entry(p.as_str()).or_default().push(d),
+            (None, Some(i)) => decls_by_id.entry(i.as_str()).or_default().push(d),
+            (None, None) => {}
+        }
     }
     let mut funs: HashMap<&str, &FunctionRec> = HashMap::new();
     for f in ex.external_functions.iter().chain(ex.functions.iter()) {
@@ -942,7 +972,8 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
     }
     let mut checker = Checker {
         funs,
-        decls: decl_map,
+        decls_by_path,
+        decls_by_id,
         trusted: BTreeSet::new(),
         reasons: BTreeSet::new(),
         env: HashMap::new(),
@@ -972,7 +1003,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
                 // (a label other than alloc and dealloc is checked where the function bounds it)
                 let labels = all_labels
                     .iter()
-                    .filter(|l| LABELS.contains(&l.as_str()) || f.row.closed.other.contains_key(*l))
+                    .filter(|l| LABELS.contains(&l.as_str()) || f.row.closed.contains_key(*l))
                     .map(|l| {
                         checker.trusted.clear();
                         let verdict = checker.check_label(f, body, l);

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::filtered",
+      "rust_path": "test_crate::filtered",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -100,10 +101,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -408,6 +409,7 @@
     },
     {
       "id": "test_crate::mapped",
+      "rust_path": "test_crate::mapped",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -446,10 +448,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -755,6 +757,7 @@
     },
     {
       "id": "test_crate::nested",
+      "rust_path": "test_crate::nested",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -793,10 +796,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1164,6 +1167,7 @@
     },
     {
       "id": "test_crate::zipped",
+      "rust_path": "test_crate::zipped",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1210,10 +1214,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1583,6 +1587,7 @@
   "external_functions": [
     {
       "id": "alloc::vec::impl&%10::deref",
+      "rust_path": "<alloc::vec::Vec<T, A> as core::ops::deref::Deref>::deref",
       "kind": "trait_method_impl",
       "trait_method": "core::ops::deref::Deref::deref",
       "mode": "exec",
@@ -1627,10 +1632,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1663,6 +1668,7 @@
     },
     {
       "id": "core::iter::traits::collect::IntoIterator::into_iter",
+      "rust_path": "core::iter::traits::collect::IntoIterator::into_iter",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1702,10 +1708,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1729,6 +1735,7 @@
     },
     {
       "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "rust_path": "<I as core::iter::traits::collect::IntoIterator>::into_iter",
       "kind": "trait_method_impl",
       "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
       "mode": "exec",
@@ -1772,10 +1779,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1808,6 +1815,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::filter",
+      "rust_path": "core::iter::traits::iterator::Iterator::filter",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1864,10 +1872,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1971,6 +1979,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::map",
+      "rust_path": "core::iter::traits::iterator::Iterator::map",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2028,10 +2037,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2122,6 +2131,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::rev",
+      "rust_path": "core::iter::traits::iterator::Iterator::rev",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2169,10 +2179,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2196,6 +2206,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::skip",
+      "rust_path": "core::iter::traits::iterator::Iterator::skip",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2251,10 +2262,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2278,6 +2289,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::take",
+      "rust_path": "core::iter::traits::iterator::Iterator::take",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2333,10 +2345,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2360,6 +2372,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::zip",
+      "rust_path": "core::iter::traits::iterator::Iterator::zip",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2433,10 +2446,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2460,6 +2473,7 @@
     },
     {
       "id": "core::ops::deref::Deref::deref",
+      "rust_path": "core::ops::deref::Deref::deref",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2499,10 +2513,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2526,6 +2540,7 @@
     },
     {
       "id": "core::slice::impl&%0::iter",
+      "rust_path": "core::slice::<impl [T]>::iter",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2569,10 +2584,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2605,6 +2620,7 @@
     },
     {
       "id": "vstd::std_specs::iter::impl&%12::new",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::new",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2648,10 +2664,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2684,6 +2700,7 @@
     },
     {
       "id": "vstd::std_specs::iter::impl&%12::next",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::next",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2767,10 +2784,10 @@
                 ]
               }
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2876,10 +2893,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2922,10 +2939,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::F::clone",
+      "rust_path": "<test_crate::F as core::clone::Clone>::clone",
       "kind": "trait_method_impl",
       "trait_method": "core::clone::Clone::clone",
       "mode": "exec",
@@ -102,10 +103,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -131,6 +132,7 @@
     },
     {
       "id": "test_crate::Q::clone",
+      "rust_path": "<test_crate::Q as core::clone::Clone>::clone",
       "kind": "trait_method_impl",
       "trait_method": "core::clone::Clone::clone",
       "mode": "exec",
@@ -171,10 +173,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -273,6 +275,7 @@
     },
     {
       "id": "test_crate::one",
+      "rust_path": "test_crate::one",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -313,10 +316,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -365,6 +368,7 @@
     },
     {
       "id": "test_crate::one_strict",
+      "rust_path": "test_crate::one_strict",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -405,10 +409,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -459,6 +463,7 @@
   "external_functions": [
     {
       "id": "core::clone::Clone::clone",
+      "rust_path": "core::clone::Clone::clone",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -498,10 +503,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -525,6 +530,7 @@
     },
     {
       "id": "core::clone::impls::impl&%16::clone",
+      "rust_path": "core::clone::impls::<impl core::clone::Clone for u32>::clone",
       "kind": "trait_method_impl",
       "trait_method": "core::clone::Clone::clone",
       "mode": "exec",
@@ -565,10 +571,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

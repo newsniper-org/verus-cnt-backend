@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "core::char::convert::impl&%0::from",
+      "rust_path": "core::char::convert::<impl core::convert::From<char> for u32>::from",
       "kind": "trait_method_impl",
       "trait_method": "core::convert::From::from",
       "mode": "exec",
@@ -102,10 +103,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -138,6 +139,7 @@
     },
     {
       "id": "core::char::methods::impl&%0::to_digit",
+      "rust_path": "core::char::methods::<impl char>::to_digit",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -186,10 +188,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -222,6 +224,7 @@
     },
     {
       "id": "core::hint::spin_loop",
+      "rust_path": "core::hint::spin_loop",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -253,10 +256,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -289,6 +292,7 @@
     },
     {
       "id": "core::num::impl&%6::is_ascii_digit",
+      "rust_path": "core::num::<impl u8>::is_ascii_digit",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -329,10 +333,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -365,6 +369,7 @@
     },
     {
       "id": "core::num::impl&%8::count_zeros",
+      "rust_path": "core::num::<impl u32>::count_zeros",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -405,10 +410,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -441,6 +446,7 @@
     },
     {
       "id": "test_crate::f",
+      "rust_path": "test_crate::f",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -481,10 +487,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -648,6 +654,7 @@
   "external_functions": [
     {
       "id": "core::convert::From::from",
+      "rust_path": "core::convert::From::from",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -688,10 +695,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

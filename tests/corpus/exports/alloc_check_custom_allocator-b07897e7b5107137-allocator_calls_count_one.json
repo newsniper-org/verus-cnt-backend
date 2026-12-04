@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::Arena::allocate",
+      "rust_path": "<test_crate::Arena as core::alloc::Allocator>::allocate",
       "kind": "trait_method_impl",
       "trait_method": "core::alloc::Allocator::allocate",
       "mode": "exec",
@@ -106,10 +107,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -133,6 +134,7 @@
     },
     {
       "id": "test_crate::Arena::deallocate",
+      "rust_path": "<test_crate::Arena as core::alloc::Allocator>::deallocate",
       "kind": "trait_method_impl",
       "trait_method": "core::alloc::Allocator::deallocate",
       "mode": "exec",
@@ -185,10 +187,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -212,6 +214,7 @@
     },
     {
       "id": "test_crate::Fwd::allocate",
+      "rust_path": "<test_crate::Fwd as core::alloc::Allocator>::allocate",
       "kind": "trait_method_impl",
       "trait_method": "core::alloc::Allocator::allocate",
       "mode": "exec",
@@ -256,10 +259,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -283,6 +286,7 @@
     },
     {
       "id": "test_crate::Fwd::deallocate",
+      "rust_path": "<test_crate::Fwd as core::alloc::Allocator>::deallocate",
       "kind": "trait_method_impl",
       "trait_method": "core::alloc::Allocator::deallocate",
       "mode": "exec",
@@ -335,10 +339,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -362,6 +366,7 @@
     },
     {
       "id": "test_crate::build",
+      "rust_path": "test_crate::build",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -391,10 +396,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -575,6 +580,7 @@
     },
     {
       "id": "test_crate::generic",
+      "rust_path": "test_crate::generic",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -616,10 +622,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -684,6 +690,7 @@
     },
     {
       "id": "test_crate::push_arena",
+      "rust_path": "test_crate::push_arena",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -722,10 +729,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -790,6 +797,7 @@
     },
     {
       "id": "test_crate::push_one",
+      "rust_path": "test_crate::push_one",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -828,10 +836,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -896,6 +904,7 @@
     },
     {
       "id": "test_crate::sizes",
+      "rust_path": "test_crate::sizes",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -925,10 +934,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1122,6 +1131,7 @@
   "external_functions": [
     {
       "id": "alloc::boxed::impl&%1::new_in",
+      "rust_path": "alloc::boxed::Box::<T, A>::new_in",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1197,10 +1207,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1233,6 +1243,7 @@
     },
     {
       "id": "alloc::vec::impl&%1::capacity",
+      "rust_path": "alloc::vec::Vec::<T, A>::capacity",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1277,10 +1288,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1313,6 +1324,7 @@
     },
     {
       "id": "alloc::vec::impl&%1::len",
+      "rust_path": "alloc::vec::Vec::<T, A>::len",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1357,10 +1369,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1393,6 +1405,7 @@
     },
     {
       "id": "alloc::vec::impl&%1::new_in",
+      "rust_path": "alloc::vec::Vec::<T, A>::new_in",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1437,10 +1450,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1473,6 +1486,7 @@
     },
     {
       "id": "alloc::vec::impl&%44::push",
+      "rust_path": "alloc::vec::Vec::<T, A>::push",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1583,10 +1597,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1636,6 +1650,7 @@
     },
     {
       "id": "alloc::vec::impl&%44::with_capacity_in",
+      "rust_path": "alloc::vec::Vec::<T, A>::with_capacity_in",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1725,10 +1740,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

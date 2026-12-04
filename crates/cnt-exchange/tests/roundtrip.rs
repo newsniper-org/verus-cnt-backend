@@ -38,9 +38,9 @@ fn rejects_other_formats_and_versions() {
         cnt_exchange::read(&other),
         Err(cnt_exchange::ReadError::Format(_))
     ));
-    let v2 = text.replacen("\"version\": \"1.", "\"version\": \"2.", 1);
+    let v3 = text.replacen("\"version\": \"2.", "\"version\": \"3.", 1);
     assert!(matches!(
-        cnt_exchange::read(&v2),
+        cnt_exchange::read(&v3),
         Err(cnt_exchange::ReadError::Version(_))
     ));
 }

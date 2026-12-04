@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::Tr::m",
+      "rust_path": "test_crate::Tr::m",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -101,10 +102,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -128,6 +129,7 @@
     },
     {
       "id": "test_crate::end_of_scope",
+      "rust_path": "test_crate::end_of_scope",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -166,10 +168,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -195,6 +197,7 @@
     },
     {
       "id": "test_crate::field",
+      "rust_path": "test_crate::field",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -233,10 +236,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -262,6 +265,7 @@
     },
     {
       "id": "test_crate::mem_drop",
+      "rust_path": "test_crate::mem_drop",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -300,10 +304,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -352,6 +356,7 @@
     },
     {
       "id": "test_crate::on_some_paths",
+      "rust_path": "test_crate::on_some_paths",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -398,10 +403,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -437,6 +442,7 @@
     },
     {
       "id": "test_crate::overwrite",
+      "rust_path": "test_crate::overwrite",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -483,10 +489,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -512,6 +518,7 @@
     },
     {
       "id": "test_crate::std_call",
+      "rust_path": "test_crate::std_call",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -550,10 +557,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -615,6 +622,7 @@
   "external_functions": [
     {
       "id": "alloc::vec::impl&%1::clear",
+      "rust_path": "alloc::vec::Vec::<T, A>::clear",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -749,10 +757,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -828,6 +836,7 @@
     },
     {
       "id": "core::mem::drop",
+      "rust_path": "core::mem::drop",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -881,10 +890,10 @@
                 ]
               }
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

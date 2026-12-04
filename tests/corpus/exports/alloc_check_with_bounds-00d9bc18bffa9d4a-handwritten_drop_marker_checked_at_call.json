@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::Loud::drop",
+      "rust_path": "<test_crate::Loud as core::ops::drop::Drop>::drop",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -100,10 +101,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -143,6 +144,7 @@
     },
     {
       "id": "test_crate::apply",
+      "rust_path": "test_crate::apply",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -192,10 +194,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [
           {
@@ -307,6 +309,7 @@
     },
     {
       "id": "test_crate::caller",
+      "rust_path": "test_crate::caller",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -343,10 +346,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -395,6 +398,7 @@
     },
     {
       "id": "test_crate::eat",
+      "rust_path": "test_crate::eat",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -436,10 +440,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -476,6 +480,7 @@
     },
     {
       "id": "test_crate::mk",
+      "rust_path": "test_crate::mk",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -505,10 +510,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

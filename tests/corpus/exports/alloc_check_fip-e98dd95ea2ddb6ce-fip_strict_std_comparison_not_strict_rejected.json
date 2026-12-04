@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::sort_it",
+      "rust_path": "test_crate::sort_it",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -105,10 +106,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -180,6 +181,7 @@
   "external_functions": [
     {
       "id": "core::slice::impl&%0::sort_unstable",
+      "rust_path": "core::slice::<impl [T]>::sort_unstable",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -333,10 +335,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

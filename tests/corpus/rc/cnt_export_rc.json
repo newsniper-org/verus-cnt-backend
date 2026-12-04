@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::arc_dup_ok",
+      "rust_path": "test_crate::arc_dup_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -93,33 +94,31 @@
             },
             "hi": null
           },
+          "arc_dup": {
+            "lo": {
+              "int": "1"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
           "dealloc": {
             "lo": {
               "int": "0"
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "arc_dup": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": {
-                "int": "1"
-              }
+          "rc_dup": {
+            "lo": {
+              "int": "0"
             },
-            "rc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
+            "hi": {
+              "int": "0"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -151,6 +150,7 @@
     },
     {
       "id": "test_crate::calls_ok",
+      "rust_path": "test_crate::calls_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -188,19 +188,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_dup": {
-              "lo": {
-                "int": "2"
-              },
-              "hi": {
-                "int": "2"
-              }
+          "rc_dup": {
+            "lo": {
+              "int": "2"
+            },
+            "hi": {
+              "int": "2"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -357,6 +355,7 @@
     },
     {
       "id": "test_crate::cond_np",
+      "rust_path": "test_crate::cond_np",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -402,17 +401,15 @@
             },
             "hi": null
           },
-          "stack": {
+          "rc_dup": {
+            "lo": {
+              "int": "1"
+            },
             "hi": null
-          },
-          "other": {
-            "rc_dup": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": null
-            }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -498,6 +495,7 @@
     },
     {
       "id": "test_crate::cond_ok",
+      "rust_path": "test_crate::cond_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -543,19 +541,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "1"
-              }
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -641,6 +637,7 @@
     },
     {
       "id": "test_crate::drop_bad",
+      "rust_path": "test_crate::drop_bad",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -678,19 +675,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -749,6 +744,7 @@
     },
     {
       "id": "test_crate::drop_box_ok",
+      "rust_path": "test_crate::drop_box_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -786,19 +782,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": {
-                "int": "1"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "1"
+            },
+            "hi": {
+              "int": "1"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -857,6 +851,7 @@
     },
     {
       "id": "test_crate::drop_nested_np",
+      "rust_path": "test_crate::drop_nested_np",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -894,19 +889,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": {
-                "int": "1"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "1"
+            },
+            "hi": {
+              "int": "1"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -979,6 +972,7 @@
     },
     {
       "id": "test_crate::drop_nested_ok",
+      "rust_path": "test_crate::drop_nested_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1016,19 +1010,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": {
-                "int": "2"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "1"
+            },
+            "hi": {
+              "int": "2"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1101,6 +1093,7 @@
     },
     {
       "id": "test_crate::drop_ok",
+      "rust_path": "test_crate::drop_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1132,33 +1125,31 @@
             },
             "hi": null
           },
+          "arc_drop": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
           "dealloc": {
             "lo": {
               "int": "0"
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "arc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "1"
             },
-            "rc_drop": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": {
-                "int": "1"
-              }
+            "hi": {
+              "int": "1"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1217,6 +1208,7 @@
     },
     {
       "id": "test_crate::drop_option_ok",
+      "rust_path": "test_crate::drop_option_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1254,19 +1246,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "1"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1339,6 +1329,7 @@
     },
     {
       "id": "test_crate::drop_pair_ok",
+      "rust_path": "test_crate::drop_pair_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1376,19 +1367,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "2"
-              },
-              "hi": {
-                "int": "2"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "2"
+            },
+            "hi": {
+              "int": "2"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1443,6 +1432,7 @@
     },
     {
       "id": "test_crate::dup_bad",
+      "rust_path": "test_crate::dup_bad",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1480,19 +1470,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1524,6 +1512,7 @@
     },
     {
       "id": "test_crate::dup_ok",
+      "rust_path": "test_crate::dup_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1561,27 +1550,25 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "0"
             },
-            "rc_dup": {
-              "lo": {
-                "int": "1"
-              },
-              "hi": {
-                "int": "1"
-              }
+            "hi": {
+              "int": "0"
+            }
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "1"
+            },
+            "hi": {
+              "int": "1"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1613,6 +1600,7 @@
     },
     {
       "id": "test_crate::loop_ok",
+      "rust_path": "test_crate::loop_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1658,19 +1646,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_dup": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "var": "n"
-              }
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "var": "n"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1948,6 +1934,7 @@
     },
     {
       "id": "test_crate::two_dups_ok",
+      "rust_path": "test_crate::two_dups_ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1985,27 +1972,25 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "2"
-              },
-              "hi": {
-                "int": "2"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "2"
             },
-            "rc_dup": {
-              "lo": {
-                "int": "2"
-              },
-              "hi": {
-                "int": "2"
-              }
+            "hi": {
+              "int": "2"
+            }
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "2"
+            },
+            "hi": {
+              "int": "2"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2134,6 +2119,7 @@
     },
     {
       "id": "test_crate::vec_np",
+      "rust_path": "test_crate::vec_np",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2171,19 +2157,17 @@
             },
             "hi": null
           },
-          "stack": {
-            "hi": null
-          },
-          "other": {
-            "rc_drop": {
-              "lo": {
-                "int": "0"
-              },
-              "hi": {
-                "int": "0"
-              }
+          "rc_drop": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
             }
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2254,6 +2238,7 @@
   "external_functions": [
     {
       "id": "core::iter::traits::collect::IntoIterator::into_iter",
+      "rust_path": "core::iter::traits::collect::IntoIterator::into_iter",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -2293,10 +2278,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2320,6 +2305,7 @@
     },
     {
       "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "rust_path": "<I as core::iter::traits::collect::IntoIterator>::into_iter",
       "kind": "trait_method_impl",
       "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
       "mode": "exec",
@@ -2363,10 +2349,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2399,6 +2385,7 @@
     },
     {
       "id": "vstd::std_specs::iter::impl&%12::new",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::new",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2442,10 +2429,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2478,6 +2465,7 @@
     },
     {
       "id": "vstd::std_specs::iter::impl&%12::next",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::next",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2561,10 +2549,10 @@
                 ]
               }
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

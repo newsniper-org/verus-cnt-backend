@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::m",
+      "rust_path": "test_crate::m",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -100,10 +101,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -188,6 +189,7 @@
     },
     {
       "id": "test_crate::q",
+      "rust_path": "test_crate::q",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -226,10 +228,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -458,6 +460,7 @@
   "external_functions": [
     {
       "id": "alloc::collections::vec_deque::impl&%6::len",
+      "rust_path": "alloc::collections::vec_deque::VecDeque::<T, A>::len",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -502,10 +505,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -538,6 +541,7 @@
     },
     {
       "id": "alloc::collections::vec_deque::impl&%6::pop_front",
+      "rust_path": "alloc::collections::vec_deque::VecDeque::<T, A>::pop_front",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -582,10 +586,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -618,6 +622,7 @@
     },
     {
       "id": "alloc::collections::vec_deque::impl&%6::push_back",
+      "rust_path": "alloc::collections::vec_deque::VecDeque::<T, A>::push_back",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -670,10 +675,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -706,6 +711,7 @@
     },
     {
       "id": "alloc::collections::vec_deque::impl&%6::push_front",
+      "rust_path": "alloc::collections::vec_deque::VecDeque::<T, A>::push_front",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -758,10 +764,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -794,6 +800,7 @@
     },
     {
       "id": "std::collections::hash::map::impl&%3::is_empty",
+      "rust_path": "std::collections::hash::map::HashMap::<K, V, S, A>::is_empty",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -840,10 +847,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -876,6 +883,7 @@
     },
     {
       "id": "std::collections::hash::map::impl&%3::len",
+      "rust_path": "std::collections::hash::map::HashMap::<K, V, S, A>::len",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -922,10 +930,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::range_index_mut",
+      "rust_path": "test_crate::range_index_mut",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -105,10 +106,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -268,6 +269,7 @@
     },
     {
       "id": "test_crate::via_index_mut",
+      "rust_path": "test_crate::via_index_mut",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -319,10 +321,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -486,6 +488,7 @@
   "external_functions": [
     {
       "id": "alloc::vec::impl&%16::index_mut",
+      "rust_path": "<alloc::vec::Vec<T, A> as core::ops::index::IndexMut<I>>::index_mut",
       "kind": "trait_method_impl",
       "trait_method": "core::ops::index::IndexMut::index_mut",
       "mode": "exec",
@@ -539,10 +542,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -575,6 +578,7 @@
     },
     {
       "id": "core::mem::swap",
+      "rust_path": "core::mem::swap",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -626,10 +630,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -662,6 +666,7 @@
     },
     {
       "id": "core::ops::index::IndexMut::index_mut",
+      "rust_path": "core::ops::index::IndexMut::index_mut",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -710,10 +715,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -766,6 +771,7 @@
     },
     {
       "id": "core::slice::impl&%0::len",
+      "rust_path": "core::slice::<impl [T]>::len",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -809,10 +815,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -845,6 +851,7 @@
     },
     {
       "id": "vstd::std_specs::vec::vec_index_mut",
+      "rust_path": "vstd::std_specs::vec::vec_index_mut",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -897,10 +904,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

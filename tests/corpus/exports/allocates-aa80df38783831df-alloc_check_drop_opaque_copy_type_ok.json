@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::C::clone",
+      "rust_path": "<test_crate::C as core::clone::Clone>::clone",
       "kind": "trait_method_impl",
       "trait_method": "core::clone::Clone::clone",
       "mode": "exec",
@@ -102,10 +103,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -131,6 +132,7 @@
     },
     {
       "id": "test_crate::p",
+      "rust_path": "test_crate::p",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -169,10 +171,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

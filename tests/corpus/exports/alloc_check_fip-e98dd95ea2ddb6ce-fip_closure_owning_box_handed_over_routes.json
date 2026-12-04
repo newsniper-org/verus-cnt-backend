@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::r_map_err",
+      "rust_path": "test_crate::r_map_err",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -110,10 +111,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -202,6 +203,7 @@
     },
     {
       "id": "test_crate::r_strict",
+      "rust_path": "test_crate::r_strict",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -250,10 +252,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -341,6 +343,7 @@
     },
     {
       "id": "test_crate::r_then",
+      "rust_path": "test_crate::r_then",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -381,10 +384,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -456,6 +459,7 @@
     },
     {
       "id": "test_crate::r_unwrap_or_else",
+      "rust_path": "test_crate::r_unwrap_or_else",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -504,10 +508,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -596,6 +600,7 @@
   "external_functions": [
     {
       "id": "core::bool::impl&%0::then",
+      "rust_path": "core::bool::<impl bool>::then",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -643,9 +648,12 @@
                   "var": "b"
                 },
                 {
-                  "call_allocations": {
-                    "param": "f",
-                    "args": []
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "f",
+                      "args": []
+                    }
                   }
                 },
                 {
@@ -666,9 +674,12 @@
                       "var": "b"
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": []
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": []
+                        }
                       }
                     },
                     {
@@ -691,10 +702,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -707,9 +718,12 @@
                   "var": "b"
                 },
                 {
-                  "call_allocations": {
-                    "param": "f",
-                    "args": []
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "f",
+                      "args": []
+                    }
                   }
                 },
                 {
@@ -728,9 +742,12 @@
                       "var": "b"
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": []
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": []
+                        }
                       }
                     },
                     {
@@ -771,9 +788,12 @@
                       "var": "b"
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": []
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": []
+                        }
                       }
                     },
                     {
@@ -848,6 +868,7 @@
     },
     {
       "id": "core::option::impl&%0::map",
+      "rust_path": "core::option::Option::<T>::map",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -906,23 +927,26 @@
                   }
                 },
                 {
-                  "call_allocations": {
-                    "param": "f",
-                    "args": [
-                      {
-                        "app": {
-                          "fun": "vstd::std_specs::option::spec_unwrap",
-                          "args": [
-                            {
-                              "var": "a"
-                            }
-                          ],
-                          "typ_args": [
-                            "T"
-                          ]
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "f",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::option::spec_unwrap",
+                            "args": [
+                              {
+                                "var": "a"
+                              }
+                            ],
+                            "typ_args": [
+                              "T"
+                            ]
+                          }
                         }
-                      }
-                    ]
+                      ]
+                    }
                   }
                 },
                 {
@@ -953,23 +977,26 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": [
-                          {
-                            "app": {
-                              "fun": "vstd::std_specs::option::spec_unwrap",
-                              "args": [
-                                {
-                                  "var": "a"
-                                }
-                              ],
-                              "typ_args": [
-                                "T"
-                              ]
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::std_specs::option::spec_unwrap",
+                                "args": [
+                                  {
+                                    "var": "a"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "T"
+                                ]
+                              }
                             }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     },
                     {
@@ -992,10 +1019,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1018,23 +1045,26 @@
                   }
                 },
                 {
-                  "call_allocations": {
-                    "param": "f",
-                    "args": [
-                      {
-                        "app": {
-                          "fun": "vstd::std_specs::option::spec_unwrap",
-                          "args": [
-                            {
-                              "var": "a"
-                            }
-                          ],
-                          "typ_args": [
-                            "T"
-                          ]
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "f",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::option::spec_unwrap",
+                            "args": [
+                              {
+                                "var": "a"
+                              }
+                            ],
+                            "typ_args": [
+                              "T"
+                            ]
+                          }
                         }
-                      }
-                    ]
+                      ]
+                    }
                   }
                 },
                 {
@@ -1063,23 +1093,26 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": [
-                          {
-                            "app": {
-                              "fun": "vstd::std_specs::option::spec_unwrap",
-                              "args": [
-                                {
-                                  "var": "a"
-                                }
-                              ],
-                              "typ_args": [
-                                "T"
-                              ]
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::std_specs::option::spec_unwrap",
+                                "args": [
+                                  {
+                                    "var": "a"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "T"
+                                ]
+                              }
                             }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     },
                     {
@@ -1130,23 +1163,26 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": [
-                          {
-                            "app": {
-                              "fun": "vstd::std_specs::option::spec_unwrap",
-                              "args": [
-                                {
-                                  "var": "a"
-                                }
-                              ],
-                              "typ_args": [
-                                "T"
-                              ]
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::std_specs::option::spec_unwrap",
+                                "args": [
+                                  {
+                                    "var": "a"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "T"
+                                ]
+                              }
                             }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     },
                     {
@@ -1233,6 +1269,7 @@
     },
     {
       "id": "core::option::impl&%0::unwrap_or_else",
+      "rust_path": "core::option::Option::<T>::unwrap_or_else",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1290,9 +1327,12 @@
                   }
                 },
                 {
-                  "call_allocations": {
-                    "param": "f",
-                    "args": []
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "f",
+                      "args": []
+                    }
                   }
                 },
                 {
@@ -1323,9 +1363,12 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": []
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": []
+                        }
                       }
                     },
                     {
@@ -1348,10 +1391,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1374,9 +1417,12 @@
                   }
                 },
                 {
-                  "call_allocations": {
-                    "param": "f",
-                    "args": []
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "f",
+                      "args": []
+                    }
                   }
                 },
                 {
@@ -1405,9 +1451,12 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": []
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": []
+                        }
                       }
                     },
                     {
@@ -1458,9 +1507,12 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "f",
-                        "args": []
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "f",
+                          "args": []
+                        }
                       }
                     },
                     {
@@ -1545,6 +1597,7 @@
     },
     {
       "id": "core::result::impl&%0::map_err",
+      "rust_path": "core::result::Result::<T, E>::map_err",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1605,25 +1658,28 @@
                   }
                 },
                 {
-                  "call_allocations": {
-                    "param": "op",
-                    "args": [
-                      {
-                        "app": {
-                          "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
-                          "args": [
-                            {
-                              "var": "result"
-                            }
-                          ],
-                          "typ_args": [
-                            "core::result::Result<T, E>",
-                            "T",
-                            "E"
-                          ]
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "op",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
+                            "args": [
+                              {
+                                "var": "result"
+                              }
+                            ],
+                            "typ_args": [
+                              "core::result::Result<T, E>",
+                              "T",
+                              "E"
+                            ]
+                          }
                         }
-                      }
-                    ]
+                      ]
+                    }
                   }
                 },
                 {
@@ -1655,25 +1711,28 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "op",
-                        "args": [
-                          {
-                            "app": {
-                              "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
-                              "args": [
-                                {
-                                  "var": "result"
-                                }
-                              ],
-                              "typ_args": [
-                                "core::result::Result<T, E>",
-                                "T",
-                                "E"
-                              ]
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "op",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
+                                "args": [
+                                  {
+                                    "var": "result"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "core::result::Result<T, E>",
+                                  "T",
+                                  "E"
+                                ]
+                              }
                             }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     },
                     {
@@ -1696,10 +1755,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1723,25 +1782,28 @@
                   }
                 },
                 {
-                  "call_allocations": {
-                    "param": "op",
-                    "args": [
-                      {
-                        "app": {
-                          "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
-                          "args": [
-                            {
-                              "var": "result"
-                            }
-                          ],
-                          "typ_args": [
-                            "core::result::Result<T, E>",
-                            "T",
-                            "E"
-                          ]
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "op",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
+                            "args": [
+                              {
+                                "var": "result"
+                              }
+                            ],
+                            "typ_args": [
+                              "core::result::Result<T, E>",
+                              "T",
+                              "E"
+                            ]
+                          }
                         }
-                      }
-                    ]
+                      ]
+                    }
                   }
                 },
                 {
@@ -1771,25 +1833,28 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "op",
-                        "args": [
-                          {
-                            "app": {
-                              "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
-                              "args": [
-                                {
-                                  "var": "result"
-                                }
-                              ],
-                              "typ_args": [
-                                "core::result::Result<T, E>",
-                                "T",
-                                "E"
-                              ]
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "op",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
+                                "args": [
+                                  {
+                                    "var": "result"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "core::result::Result<T, E>",
+                                  "T",
+                                  "E"
+                                ]
+                              }
                             }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     },
                     {
@@ -1841,25 +1906,28 @@
                       }
                     },
                     {
-                      "call_deallocations": {
-                        "param": "op",
-                        "args": [
-                          {
-                            "app": {
-                              "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
-                              "args": [
-                                {
-                                  "var": "result"
-                                }
-                              ],
-                              "typ_args": [
-                                "core::result::Result<T, E>",
-                                "T",
-                                "E"
-                              ]
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "op",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::std_specs::result::ResultAdditionalSpecFns::arrow_Err_0",
+                                "args": [
+                                  {
+                                    "var": "result"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "core::result::Result<T, E>",
+                                  "T",
+                                  "E"
+                                ]
+                              }
                             }
-                          }
-                        ]
+                          ]
+                        }
                       }
                     },
                     {
@@ -1982,10 +2050,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2035,10 +2103,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2079,10 +2147,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2123,10 +2191,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

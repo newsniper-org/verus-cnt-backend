@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "Path(test_crate, [\"impl&%0\" :: \"m\"])",
+      "rust_path": "<test_crate::S as test_crate::T>::m",
       "kind": "trait_method_impl",
       "trait_method": "test_crate::T::m",
       "mode": "exec",
@@ -106,10 +107,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -155,6 +156,7 @@
     },
     {
       "id": "Path(test_crate, [\"impl&%1\" :: \"m\"])",
+      "rust_path": "<test_crate::S as test_crate::U>::m",
       "kind": "trait_method_impl",
       "trait_method": "test_crate::U::m",
       "mode": "exec",
@@ -199,10 +201,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -248,6 +250,7 @@
     },
     {
       "id": "test_crate::T::m",
+      "rust_path": "test_crate::T::m",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -297,10 +300,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -333,6 +336,7 @@
     },
     {
       "id": "test_crate::U::m",
+      "rust_path": "test_crate::U::m",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -382,10 +386,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

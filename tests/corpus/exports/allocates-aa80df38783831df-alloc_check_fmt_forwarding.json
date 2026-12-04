@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::Inner::fmt",
+      "rust_path": "<test_crate::Inner as core::fmt::Display>::fmt",
       "kind": "trait_method_impl",
       "trait_method": "core::fmt::Display::fmt",
       "mode": "exec",
@@ -108,10 +109,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -157,6 +158,7 @@
     },
     {
       "id": "test_crate::UseWrap::fmt",
+      "rust_path": "<test_crate::UseWrap as core::fmt::Display>::fmt",
       "kind": "trait_method_impl",
       "trait_method": "core::fmt::Display::fmt",
       "mode": "exec",
@@ -203,10 +205,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -368,6 +370,7 @@
     },
     {
       "id": "test_crate::UseWrapWrong::fmt",
+      "rust_path": "<test_crate::UseWrapWrong as core::fmt::Display>::fmt",
       "kind": "trait_method_impl",
       "trait_method": "core::fmt::Display::fmt",
       "mode": "exec",
@@ -414,10 +417,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -579,6 +582,7 @@
     },
     {
       "id": "test_crate::Wrap::fmt",
+      "rust_path": "<test_crate::Wrap<U> as core::fmt::Display>::fmt",
       "kind": "trait_method_impl",
       "trait_method": "core::fmt::Display::fmt",
       "mode": "exec",
@@ -639,10 +643,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -805,6 +809,7 @@
     },
     {
       "id": "test_crate::mk",
+      "rust_path": "test_crate::mk",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -843,10 +848,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -872,6 +877,7 @@
   "external_functions": [
     {
       "id": "core::fmt::impl&%12::write_fmt",
+      "rust_path": "core::fmt::Formatter::<'a>::write_fmt",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -925,10 +931,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -952,6 +958,7 @@
     },
     {
       "id": "core::fmt::impl&%4::new",
+      "rust_path": "vstd::std_specs::fmt::arguments_new",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1004,10 +1011,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1040,6 +1047,7 @@
     },
     {
       "id": "core::fmt::rt::impl&%0::new_display",
+      "rust_path": "vstd::std_specs::fmt::rt::Argument::<'a>::new_display",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1083,10 +1091,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

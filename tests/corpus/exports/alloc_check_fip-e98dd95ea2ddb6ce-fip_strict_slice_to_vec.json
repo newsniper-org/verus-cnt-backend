@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::copy_boxed",
+      "rust_path": "test_crate::copy_boxed",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -142,10 +143,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -255,6 +256,7 @@
     },
     {
       "id": "test_crate::copy_gen",
+      "rust_path": "test_crate::copy_gen",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -335,10 +337,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -403,6 +405,7 @@
     },
     {
       "id": "test_crate::copy_to_vec",
+      "rust_path": "test_crate::copy_to_vec",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -480,10 +483,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -532,6 +535,7 @@
     },
     {
       "id": "test_crate::uses",
+      "rust_path": "test_crate::uses",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -580,10 +584,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -664,6 +668,7 @@
   "external_functions": [
     {
       "id": "alloc::boxed::convert::impl&%2::from",
+      "rust_path": "alloc::boxed::convert::<impl core::convert::From<&[T]> for alloc::boxed::Box<[T]>>::from",
       "kind": "trait_method_impl",
       "trait_method": "core::convert::From::from",
       "mode": "exec",
@@ -855,10 +860,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -892,6 +897,7 @@
     },
     {
       "id": "alloc::slice::impl&%0::into_vec",
+      "rust_path": "alloc::slice::<impl [T]>::into_vec",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -936,10 +942,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -972,6 +978,7 @@
     },
     {
       "id": "alloc::slice::impl&%0::to_vec",
+      "rust_path": "alloc::slice::<impl [T]>::to_vec",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1163,10 +1170,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1200,6 +1207,7 @@
     },
     {
       "id": "core::convert::From::from",
+      "rust_path": "core::convert::From::from",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1240,10 +1248,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

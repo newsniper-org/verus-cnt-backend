@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::f1",
+      "rust_path": "test_crate::f1",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -108,10 +109,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -165,6 +166,7 @@
     },
     {
       "id": "test_crate::f2",
+      "rust_path": "test_crate::f2",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -211,10 +213,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -277,6 +279,7 @@
     },
     {
       "id": "test_crate::f3",
+      "rust_path": "test_crate::f3",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -333,10 +336,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -407,6 +410,7 @@
     },
     {
       "id": "test_crate::f4",
+      "rust_path": "test_crate::f4",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -455,10 +459,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -512,6 +516,7 @@
     },
     {
       "id": "test_crate::f5",
+      "rust_path": "test_crate::f5",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -576,10 +581,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -702,6 +707,7 @@
   "external_functions": [
     {
       "id": "core::cmp::Ord::clamp",
+      "rust_path": "core::cmp::Ord::clamp",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -757,10 +763,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -810,6 +816,7 @@
     },
     {
       "id": "core::cmp::Ord::max",
+      "rust_path": "core::cmp::Ord::max",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -857,10 +864,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -884,6 +891,7 @@
     },
     {
       "id": "core::cmp::Ord::min",
+      "rust_path": "core::cmp::Ord::min",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -931,10 +939,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -958,6 +966,7 @@
     },
     {
       "id": "core::cmp::PartialOrd::lt",
+      "rust_path": "core::cmp::PartialOrd::lt",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1006,10 +1015,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1033,6 +1042,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%4::min",
+      "rust_path": "core::cmp::impls::<impl core::cmp::Ord for bool>::min",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::Ord::min",
       "mode": "exec",
@@ -1081,10 +1091,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1117,6 +1127,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%56::lt",
+      "rust_path": "core::cmp::impls::<impl core::cmp::PartialOrd for char>::lt",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::PartialOrd::lt",
       "mode": "exec",
@@ -1165,10 +1176,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1201,6 +1212,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%57::max",
+      "rust_path": "core::cmp::impls::<impl core::cmp::Ord for char>::max",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::Ord::max",
       "mode": "exec",
@@ -1249,10 +1261,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1285,6 +1297,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%59::clamp",
+      "rust_path": "core::cmp::impls::<impl core::cmp::Ord for usize>::clamp",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::Ord::clamp",
       "mode": "exec",
@@ -1341,10 +1354,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1377,6 +1390,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%59::min",
+      "rust_path": "core::cmp::impls::<impl core::cmp::Ord for usize>::min",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::Ord::min",
       "mode": "exec",
@@ -1425,10 +1439,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1461,6 +1475,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%61::max",
+      "rust_path": "core::cmp::impls::<impl core::cmp::Ord for u8>::max",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::Ord::max",
       "mode": "exec",
@@ -1509,10 +1524,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1545,6 +1560,7 @@
     },
     {
       "id": "core::cmp::impls::impl&%77::max",
+      "rust_path": "core::cmp::impls::<impl core::cmp::Ord for i32>::max",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::Ord::max",
       "mode": "exec",
@@ -1593,10 +1609,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

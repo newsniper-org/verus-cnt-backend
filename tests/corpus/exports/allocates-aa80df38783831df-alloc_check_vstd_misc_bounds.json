@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::contains",
+      "rust_path": "test_crate::contains",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -108,10 +109,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -166,6 +167,7 @@
     },
     {
       "id": "test_crate::conv",
+      "rust_path": "test_crate::conv",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -204,10 +206,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -257,6 +259,7 @@
     },
     {
       "id": "test_crate::deque",
+      "rust_path": "test_crate::deque",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -295,10 +298,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -351,6 +354,7 @@
     },
     {
       "id": "test_crate::opts",
+      "rust_path": "test_crate::opts",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -397,10 +401,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -428,6 +432,7 @@
   "external_functions": [
     {
       "id": "alloc::collections::vec_deque::impl&%0::clone",
+      "rust_path": "<alloc::collections::vec_deque::VecDeque<T, A> as core::clone::Clone>::clone",
       "kind": "trait_method_impl",
       "trait_method": "core::clone::Clone::clone",
       "mode": "exec",
@@ -611,10 +616,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -648,6 +653,7 @@
     },
     {
       "id": "core::clone::Clone::clone",
+      "rust_path": "core::clone::Clone::clone",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -687,10 +693,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -714,6 +720,7 @@
     },
     {
       "id": "core::convert::TryFrom::try_from",
+      "rust_path": "core::convert::TryFrom::try_from",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -754,10 +761,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -781,6 +788,7 @@
     },
     {
       "id": "core::convert::num::impl&%152::try_from",
+      "rust_path": "core::convert::num::<impl core::convert::TryFrom<u32> for u8>::try_from",
       "kind": "trait_method_impl",
       "trait_method": "core::convert::TryFrom::try_from",
       "mode": "exec",
@@ -821,10 +829,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -857,6 +865,7 @@
     },
     {
       "id": "core::ops::range::impl&%2::contains",
+      "rust_path": "core::ops::range::Range::<Idx>::contains",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1000,10 +1009,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

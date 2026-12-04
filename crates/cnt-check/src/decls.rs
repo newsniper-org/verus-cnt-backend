@@ -19,8 +19,13 @@ pub struct Decls {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Decl {
-    /// The function's id, as in exports
-    pub id: String,
+    /// The function's rust path (`FunctionRec::rust_path`), which does not depend on the order
+    /// of impls in their module; or else
+    #[serde(default)]
+    pub rust_path: Option<String>,
+    /// the function's id, as in exports
+    #[serde(default)]
+    pub id: Option<String>,
     /// The instantiations it holds for: alternatives, each a pattern per type argument (`*`
     /// matches any text). None: every instantiation
     #[serde(default)]
@@ -52,6 +57,14 @@ fn glob(pat: &str, text: &str) -> bool {
 }
 
 impl Decl {
+    /// The name the declaration is for (its rust path, or else its id)
+    pub fn name(&self) -> &str {
+        self.rust_path
+            .as_deref()
+            .or(self.id.as_deref())
+            .unwrap_or("")
+    }
+
     /// Whether the declaration holds for a call with these type arguments
     pub fn applies(&self, typ_args: &[String]) -> bool {
         match &self.typ_args {
@@ -74,9 +87,18 @@ pub fn read(text: &str) -> Result<Decls, String> {
         ));
     }
     for decl in d.declarations.iter() {
+        if decl.rust_path.is_some() == decl.id.is_some() {
+            return Err(format!(
+                "`{}`: give one of `rust_path` and `id`",
+                decl.name()
+            ));
+        }
         for l in ["alloc", "dealloc"] {
             if decl.row.contains_key(l) {
-                return Err(format!("`{}`: a declaration cannot give `{l}`", decl.id));
+                return Err(format!(
+                    "`{}`: a declaration cannot give `{l}`",
+                    decl.name()
+                ));
             }
         }
     }

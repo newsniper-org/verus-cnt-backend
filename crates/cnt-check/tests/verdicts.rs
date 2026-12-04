@@ -8,9 +8,9 @@ fn row(alloc_hi: Value) -> Value {
     json!({
         "closed": {
             "alloc": { "lo": { "int": "0" }, "hi": alloc_hi },
-            "dealloc": { "lo": { "int": "0" }, "hi": { "int": "0" } },
-            "stack": { "hi": null }
+            "dealloc": { "lo": { "int": "0" }, "hi": { "int": "0" } }
         },
+        "stack": { "hi": null },
         "open_additive": [], "open_max": [], "residual": []
     })
 }
@@ -78,7 +78,7 @@ fn export(functions: Vec<Value>) -> Exchange {
         f
     };
     let ex = json!({
-        "format": "verus-cnt-exchange", "version": "1.0",
+        "format": "verus-cnt-exchange", "version": "2.0",
         "producer": { "tool": "test", "flags": [] },
         "crate": "test_crate",
         "labels": [],
@@ -171,6 +171,29 @@ fn an_early_return_is_within_the_bound() {
         ])),
     )]);
     assert_eq!(alloc_verdict(&check(&ex), "f"), Verdict::Proved);
+}
+
+/// What follows an early return is not added to the path that returned (`early` in the fork's
+/// `deallocates_drops`: the drop before the return and the one at the end are on different paths)
+#[test]
+fn an_early_return_path_does_not_run_what_follows() {
+    // if x > 5 { alloc_one(); return } ; alloc_one()
+    let body = |n_then: usize| {
+        let mut then: Vec<Value> = (0..n_then).map(|_| call("alloc_one", vec![])).collect();
+        then.push(json!({ "return": null }));
+        seq(vec![
+            json!({ "if": { "cond": gt(var("x"), int(5)), "then": seq(then), "else": null } }),
+            call("alloc_one", vec![]),
+        ])
+    };
+    let ex = export(vec![
+        fun("one", &["x"], int(1), Some(body(1))),
+        // the returning path costs 2
+        fun("two", &["x"], int(1), Some(body(2))),
+    ]);
+    let r = check(&ex);
+    assert_eq!(alloc_verdict(&r, "one"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&r, "two"), Verdict::Proved);
 }
 
 #[test]
@@ -411,11 +434,11 @@ fn another_label_is_checked_where_it_is_bounded() {
     let rc = |amount: Value| json!({ "charge": { "label": "rc_dup", "amount": amount, "origin": "test" } });
     let bounded = |id: &str, hi: i64, body: Option<Value>| {
         let mut f = fun(id, &[], int(0), body);
-        f["row"]["closed"]["other"] = json!({ "rc_dup": { "lo": int(0), "hi": int(hi) } });
+        f["row"]["closed"]["rc_dup"] = json!({ "lo": int(0), "hi": int(hi) });
         f
     };
     let mut dup_one = bounded("dup_one", 1, None);
-    dup_one["row"]["closed"]["other"]["rc_dup"]["lo"] = int(1);
+    dup_one["row"]["closed"]["rc_dup"]["lo"] = int(1);
     let mut ex = raw_export(vec![
         bounded(
             "two",
@@ -542,7 +565,7 @@ fn rc_ground_truth() {
 #[test]
 fn declarations_bound_external_functions() {
     let mut caller = fun("caller", &[], int(0), Some(call("lib::f", vec![])));
-    caller["row"]["closed"]["other"] = json!({ "rc_dup": { "lo": int(0), "hi": int(1) } });
+    caller["row"]["closed"]["rc_dup"] = json!({ "lo": int(0), "hi": int(1) });
     let mut ex = raw_export(vec![caller]);
     ex["external_functions"]
         .as_array_mut()

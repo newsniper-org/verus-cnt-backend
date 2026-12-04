@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::L::eq",
+      "rust_path": "<test_crate::L as core::cmp::PartialEq>::eq",
       "kind": "trait_method_impl",
       "trait_method": "core::cmp::PartialEq::eq",
       "mode": "exec",
@@ -110,10 +111,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -139,6 +140,7 @@
     },
     {
       "id": "test_crate::ne",
+      "rust_path": "test_crate::ne",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -187,10 +189,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -247,6 +249,7 @@
   "external_functions": [
     {
       "id": "core::cmp::PartialEq::ne",
+      "rust_path": "core::cmp::PartialEq::ne",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -295,10 +298,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

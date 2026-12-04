@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::cont",
+      "rust_path": "test_crate::cont",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -100,10 +101,10 @@
             "hi": {
               "var": "n"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -263,6 +264,7 @@
     },
     {
       "id": "test_crate::generic",
+      "rust_path": "test_crate::generic",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -314,10 +316,10 @@
                 ]
               }
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -420,6 +422,7 @@
     },
     {
       "id": "test_crate::generic_fail",
+      "rust_path": "test_crate::generic_fail",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -461,10 +464,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -557,6 +560,7 @@
     },
     {
       "id": "test_crate::mk",
+      "rust_path": "test_crate::mk",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -586,10 +590,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -647,6 +651,7 @@
     },
     {
       "id": "test_crate::no_dealloc_generic",
+      "rust_path": "test_crate::no_dealloc_generic",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -688,10 +693,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -746,6 +751,7 @@
     },
     {
       "id": "test_crate::partial",
+      "rust_path": "test_crate::partial",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -775,10 +781,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -881,6 +887,7 @@
     },
     {
       "id": "test_crate::partial_fail",
+      "rust_path": "test_crate::partial_fail",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -910,10 +917,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1016,6 +1023,7 @@
     },
     {
       "id": "test_crate::question",
+      "rust_path": "test_crate::question",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1062,10 +1070,10 @@
             "hi": {
               "int": "2"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1328,6 +1336,7 @@
   "external_functions": [
     {
       "id": "alloc::boxed::impl&%0::new",
+      "rust_path": "alloc::boxed::Box::<T>::new",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1371,10 +1380,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1407,6 +1416,7 @@
     },
     {
       "id": "core::ops::try_trait::FromResidual::from_residual",
+      "rust_path": "core::ops::try_trait::FromResidual::from_residual",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1447,10 +1457,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1489,6 +1499,7 @@
     },
     {
       "id": "core::ops::try_trait::Try::branch",
+      "rust_path": "core::ops::try_trait::Try::branch",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1528,10 +1539,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1569,6 +1580,7 @@
     },
     {
       "id": "core::option::impl&%47::branch",
+      "rust_path": "<core::option::Option<T> as core::ops::try_trait::Try>::branch",
       "kind": "trait_method_impl",
       "trait_method": "core::ops::try_trait::Try::branch",
       "mode": "exec",
@@ -1612,10 +1624,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1662,6 +1674,7 @@
     },
     {
       "id": "core::option::impl&%48::from_residual",
+      "rust_path": "<core::option::Option<T> as core::ops::try_trait::FromResidual<core::option::Option<!>>>::from_residual",
       "kind": "trait_method_impl",
       "trait_method": "core::ops::try_trait::FromResidual::from_residual",
       "mode": "exec",
@@ -1705,10 +1718,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

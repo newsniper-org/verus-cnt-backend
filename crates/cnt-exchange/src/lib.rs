@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 /// The value of `Exchange::format`
 pub const FORMAT: &str = "verus-cnt-exchange";
 /// The major version this crate reads
-pub const MAJOR_VERSION: &str = "1";
+pub const MAJOR_VERSION: &str = "2";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Exchange {
@@ -76,6 +76,11 @@ pub struct Label {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FunctionRec {
     pub id: String,
+    /// rustc's definition path (`<I as core::iter::traits::collect::IntoIterator>::into_iter`),
+    /// which does not change when impls are added or moved, unlike the `impl&%n` in `id`;
+    /// absent when unknown or when two functions of the export have the same one
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rust_path: Option<String>,
     /// "static", "trait_method_decl", "trait_method_impl" or "foreign_trait_method_impl"
     pub kind: String,
     /// For a trait method impl: the id of the trait method it implements (whose record holds the
@@ -137,24 +142,17 @@ pub struct Interval {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Row {
-    pub closed: ClosedRow,
+    /// The intervals of the additive labels, by label. `alloc` and `dealloc` are always present
+    /// (no upper bound: `hi` absent); another label is present only where the function bounds
+    /// it, and an absent one is `[0, ∞]`
+    pub closed: std::collections::BTreeMap<String, Interval>,
+    /// `hi` is "const" for `#[verifier::fip(strict)]` (constant stack, checked on the compiled
+    /// program) and None otherwise
+    pub stack: StackBound,
     pub open_additive: Vec<OpenTerm>,
     pub open_max: Vec<OpenTerm>,
     /// Bounds that were not split into a closed part and row variables, as written
     pub residual: Vec<Residual>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct ClosedRow {
-    pub alloc: Interval,
-    pub dealloc: Interval,
-    /// `hi` is "const" for `#[verifier::fip(strict)]` (constant stack, checked on the compiled
-    /// program) and None otherwise
-    pub stack: StackBound,
-    /// The other additive labels' intervals, by label (format 1.2): a label that a function
-    /// does not bound is absent
-    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
-    pub other: std::collections::BTreeMap<String, Interval>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -335,13 +333,15 @@ pub enum Term {
     Eq(Box<Term>, Box<Term>),
     Le(Box<Term>, Box<Term>),
     Lt(Box<Term>, Box<Term>),
-    CallAllocations(RowVar),
-    CallDeallocations(RowVar),
-    CallAllocates(RowVar),
-    CallDeallocates(RowVar),
-    /// What the call of a row variable counts for a label other than `alloc` and `dealloc`
-    /// (format 1.2; those two are `call_allocations` and `call_deallocations`)
+    /// What the call of a row variable counts for a label (`call_allocations(f, args)` for
+    /// `alloc`)
     CallCount {
+        label: String,
+        row: RowVar,
+    },
+    /// The bound that the call of a row variable states for a label (`call_allocates(f, args)`
+    /// for `alloc`)
+    CallBound {
         label: String,
         row: RowVar,
     },

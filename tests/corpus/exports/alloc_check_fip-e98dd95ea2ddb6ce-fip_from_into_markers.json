@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::B::from",
+      "rust_path": "<test_crate::B as core::convert::From<test_crate::A>>::from",
       "kind": "trait_method_impl",
       "trait_method": "core::convert::From::from",
       "mode": "exec",
@@ -102,10 +103,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -131,6 +132,7 @@
     },
     {
       "id": "test_crate::by_from",
+      "rust_path": "test_crate::by_from",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -175,10 +177,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -228,6 +230,7 @@
     },
     {
       "id": "test_crate::by_into",
+      "rust_path": "test_crate::by_into",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -272,10 +275,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -329,6 +332,7 @@
     },
     {
       "id": "test_crate::by_into_bound",
+      "rust_path": "test_crate::by_into_bound",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -373,10 +377,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -426,6 +430,7 @@
     },
     {
       "id": "test_crate::by_into_bound_strict",
+      "rust_path": "test_crate::by_into_bound_strict",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -470,10 +475,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -523,6 +528,7 @@
     },
     {
       "id": "test_crate::by_into_strict",
+      "rust_path": "test_crate::by_into_strict",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -567,10 +573,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -624,6 +630,7 @@
     },
     {
       "id": "test_crate::counted",
+      "rust_path": "test_crate::counted",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -666,10 +673,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -723,6 +730,7 @@
     },
     {
       "id": "test_crate::uses",
+      "rust_path": "test_crate::uses",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -787,10 +795,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": "const"
           }
+        },
+        "stack": {
+          "hi": "const"
         },
         "open_additive": [],
         "open_max": [],
@@ -962,6 +970,7 @@
     },
     {
       "id": "test_crate::uses_counted",
+      "rust_path": "test_crate::uses_counted",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1000,10 +1009,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1053,6 +1062,7 @@
     },
     {
       "id": "test_crate::uses_fip",
+      "rust_path": "test_crate::uses_fip",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1109,10 +1119,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1222,6 +1232,7 @@
   "external_functions": [
     {
       "id": "core::convert::From::from",
+      "rust_path": "core::convert::From::from",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1262,10 +1273,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1289,6 +1300,7 @@
     },
     {
       "id": "core::convert::Into::into",
+      "rust_path": "core::convert::Into::into",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -1329,10 +1341,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1356,6 +1368,7 @@
     },
     {
       "id": "core::convert::impl&%3::into",
+      "rust_path": "<T as core::convert::Into<U>>::into",
       "kind": "trait_method_impl",
       "trait_method": "core::convert::Into::into",
       "mode": "exec",
@@ -1440,10 +1453,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

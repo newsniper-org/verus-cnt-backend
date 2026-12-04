@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::consume",
+      "rust_path": "test_crate::consume",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -100,10 +101,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -158,6 +159,7 @@
     },
     {
       "id": "test_crate::else_",
+      "rust_path": "test_crate::else_",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -196,10 +198,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -394,6 +396,7 @@
     },
     {
       "id": "test_crate::else_if",
+      "rust_path": "test_crate::else_if",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -440,10 +443,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -798,6 +801,7 @@
     },
     {
       "id": "test_crate::guard",
+      "rust_path": "test_crate::guard",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -836,10 +840,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1051,6 +1055,7 @@
     },
     {
       "id": "test_crate::if_let",
+      "rust_path": "test_crate::if_let",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1089,10 +1094,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1287,6 +1292,7 @@
     },
     {
       "id": "test_crate::in_closure",
+      "rust_path": "test_crate::in_closure",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1325,10 +1331,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1397,6 +1403,7 @@
     },
     {
       "id": "test_crate::in_loop",
+      "rust_path": "test_crate::in_loop",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1443,10 +1450,10 @@
             "hi": {
               "var": "n"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1680,6 +1687,7 @@
     },
     {
       "id": "test_crate::match_",
+      "rust_path": "test_crate::match_",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1718,10 +1726,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -1916,6 +1924,7 @@
     },
     {
       "id": "test_crate::residue",
+      "rust_path": "test_crate::residue",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -1954,10 +1963,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2152,6 +2161,7 @@
     },
     {
       "id": "test_crate::ret",
+      "rust_path": "test_crate::ret",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2190,10 +2200,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2376,6 +2386,7 @@
     },
     {
       "id": "test_crate::take",
+      "rust_path": "test_crate::take",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2414,10 +2425,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2611,6 +2622,7 @@
     },
     {
       "id": "test_crate::while_let_residue",
+      "rust_path": "test_crate::while_let_residue",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -2649,10 +2661,10 @@
             "hi": {
               "int": "200"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -2993,6 +3005,7 @@
   "external_functions": [
     {
       "id": "alloc::vec::impl&%1::pop",
+      "rust_path": "alloc::vec::Vec::<T, A>::pop",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -3037,10 +3050,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -3073,6 +3086,7 @@
     },
     {
       "id": "core::option::impl&%0::take",
+      "rust_path": "core::option::Option::<T>::take",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -3116,10 +3130,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -3180,10 +3194,10 @@
             "hi": {
               "int": "1"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

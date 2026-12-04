@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::copy",
+      "rust_path": "test_crate::copy",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -105,10 +106,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -159,6 +160,7 @@
   "external_functions": [
     {
       "id": "alloc::slice::impl&%0::to_vec",
+      "rust_path": "alloc::slice::<impl [T]>::to_vec",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -350,10 +352,10 @@
                 }
               ]
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],

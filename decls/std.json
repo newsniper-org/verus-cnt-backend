@@ -2,7 +2,7 @@
   "version": "cnt-decls-1",
   "declarations": [
     {
-      "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "rust_path": "<I as core::iter::traits::collect::IntoIterator>::into_iter",
       "row": {
         "rc_dup": {
           "lo": {
@@ -40,7 +40,86 @@
       "why": "rust 1.100.0 library/core/src/iter/traits/collect.rs:317-325: `impl<I: Iterator> IntoIterator for I`, `into_iter(self) -> I { self }` (moves only)"
     },
     {
-      "id": "vstd::std_specs::iter::impl&%12::new",
+      "rust_path": "core::iter::range::<impl core::iter::traits::iterator::Iterator for core::ops::range::Range<A>>::next",
+      "typ_args": [
+        [
+          "u8"
+        ],
+        [
+          "u16"
+        ],
+        [
+          "u32"
+        ],
+        [
+          "u64"
+        ],
+        [
+          "u128"
+        ],
+        [
+          "usize"
+        ],
+        [
+          "i8"
+        ],
+        [
+          "i16"
+        ],
+        [
+          "i32"
+        ],
+        [
+          "i64"
+        ],
+        [
+          "i128"
+        ],
+        [
+          "isize"
+        ],
+        [
+          "char"
+        ]
+      ],
+      "row": {
+        "rc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "rc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_dup": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        },
+        "arc_drop": {
+          "lo": {
+            "int": "0"
+          },
+          "hi": {
+            "int": "0"
+          }
+        }
+      },
+      "why": "rust 1.100.0 library/core/src/iter/range.rs:1184-1190 and 1019-1031 (`Step::forward_checked` on a clone of `A`, `mem::replace`); `A` is one of the listed integer types or `char`, whose `Step` impls (iter/range.rs:308-559, 713) touch no Rc/Arc"
+    },
+    {
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::new",
       "row": {
         "rc_dup": {
           "lo": {
@@ -78,7 +157,7 @@
       "why": "vstd/std_specs/iter.rs `VerusForLoopWrapper::new` (verified body): builds the struct from `iter` and ghost fields (moves only)"
     },
     {
-      "id": "vstd::std_specs::iter::impl&%12::next",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::next",
       "typ_args": [
         [
           "core::ops::range::Range<u8>"
@@ -154,7 +233,7 @@
           }
         }
       },
-      "why": "vstd/std_specs/iter.rs `VerusForLoopWrapper::next` calls `self.iter.next()`; for `Range<A>` that is rust 1.100.0 library/core/src/iter/range.rs:1184-1190 and 1019-1031 (`Step::forward_checked` on a clone of `A`, `mem::replace`); `A` here is an integer or `char` (no Rc/Arc inside)"
+      "why": "vstd/std_specs/iter.rs `VerusForLoopWrapper::next` (verified body) calls `self.iter.next()` and `Option::is_some`; for `Range<A>` that is rust 1.100.0 library/core/src/iter/range.rs:1184-1190 and 1019-1031; `A` is one of the listed integer types or `char`, whose `Step` impls (iter/range.rs:308-559, 713) touch no Rc/Arc"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "1.2",
+  "version": "2.0",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -62,6 +62,7 @@
   "functions": [
     {
       "id": "test_crate::bad",
+      "rust_path": "test_crate::bad",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -103,10 +104,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -155,6 +156,7 @@
     },
     {
       "id": "test_crate::concrete",
+      "rust_path": "test_crate::concrete",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -193,10 +195,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -325,6 +327,7 @@
     },
     {
       "id": "test_crate::ok",
+      "rust_path": "test_crate::ok",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -366,10 +369,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -431,6 +434,7 @@
   "external_functions": [
     {
       "id": "alloc::vec::impl&%10::deref",
+      "rust_path": "<alloc::vec::Vec<T, A> as core::ops::deref::Deref>::deref",
       "kind": "trait_method_impl",
       "trait_method": "core::ops::deref::Deref::deref",
       "mode": "exec",
@@ -475,10 +479,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -511,6 +515,7 @@
     },
     {
       "id": "core::iter::traits::iterator::Iterator::rev",
+      "rust_path": "core::iter::traits::iterator::Iterator::rev",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -558,10 +563,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -585,6 +590,7 @@
     },
     {
       "id": "core::ops::deref::Deref::deref",
+      "rust_path": "core::ops::deref::Deref::deref",
       "kind": "trait_method_decl",
       "trait_method": null,
       "mode": "exec",
@@ -624,10 +630,10 @@
               "int": "0"
             },
             "hi": null
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
@@ -651,6 +657,7 @@
     },
     {
       "id": "core::slice::impl&%0::iter",
+      "rust_path": "core::slice::<impl [T]>::iter",
       "kind": "static",
       "trait_method": null,
       "mode": "exec",
@@ -694,10 +701,10 @@
             "hi": {
               "int": "0"
             }
-          },
-          "stack": {
-            "hi": null
           }
+        },
+        "stack": {
+          "hi": null
         },
         "open_additive": [],
         "open_max": [],
