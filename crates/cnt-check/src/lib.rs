@@ -465,6 +465,24 @@ impl<'a> Checker<'a> {
         Cost::exact(lo, hi)
     }
 
+    /// An upper bound on `l` with each atom at its known bound (the upper one where its
+    /// coefficient is positive, the lower one where negative); `l` itself where one is unknown
+    fn at_extremes(&self, l: &Lin) -> Lin {
+        let mut c = l.c;
+        for (a, k) in l.atoms.iter() {
+            let (lo, hi) = self.atom_bounds(a);
+            let b = if *k > 0 { hi } else { lo };
+            match b
+                .and_then(|b| b.checked_mul(*k))
+                .and_then(|x| c.checked_add(x))
+            {
+                Some(x) => c = x,
+                None => return l.clone(),
+            }
+        }
+        Lin::constant(c)
+    }
+
     fn body(&mut self, b: &Body, label: &str) -> Cost {
         match b {
             Body::Seq(bs) => {
@@ -548,6 +566,10 @@ impl<'a> Checker<'a> {
                 let hi = if x.hi.is_zero() {
                     Upper::zero()
                 } else if let (Some((_, Upper::Max(n))), Upper::Max(per)) = (&iters, &x.hi) {
+                    // (an iteration's cost with its atoms at their known extremes, which is a
+                    // constant where they are all bounded: `drop_deallocations(b)` in [1, 1])
+                    let per: Vec<Lin> = per.iter().map(|l| self.at_extremes(l)).collect();
+                    let per = &per;
                     // at most `n` complete iterations, then a part of one up to where it leaves
                     // the loop (a `break`, or a `return`)
                     self.loop_depth += 1;

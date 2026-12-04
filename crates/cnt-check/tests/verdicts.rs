@@ -754,3 +754,25 @@ fn a_local_closure_call_uses_the_closure_bound() {
         Verdict::Proved
     );
 }
+
+#[test]
+fn an_iteration_cost_with_bounded_atoms_is_multiplied() {
+    // each iteration charges d(x), which the export bounds by [1, 1] (or [1, 2]): n of them are
+    // within n only in the first case
+    let body = |hi: &str| {
+        charge(
+            json!({ "app": { "fun": "d", "args": [var("x")], "typ_args": ["B"],
+            "bound": { "lo": "1", "hi": hi } } }),
+        )
+    };
+    let ex = |hi: &str| {
+        export(vec![fun(
+            "f",
+            &["n", "x"],
+            var("n"),
+            Some(for_loop(var("n"), body(hi))),
+        )])
+    };
+    assert_eq!(alloc_verdict(&check(&ex("1")), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex("2")), "f"), Verdict::Proved);
+}
