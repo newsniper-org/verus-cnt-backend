@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -164,7 +164,11 @@
                 ],
                 "typ_args": [
                   "Box<u64, alloc::alloc::Global>"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -456,7 +460,11 @@
                 ],
                 "typ_args": [
                   "T"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -518,7 +526,11 @@
                 ],
                 "typ_args": [
                   "T"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -556,7 +568,11 @@
                 "typ_args": [
                   "T",
                   "alloc::alloc::Global"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -571,5 +587,33 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::seq::impl&%2::spec_index",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "i"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::index",
+          "args": [
+            {
+              "var": "self"
+            },
+            {
+              "var": "i"
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      }
+    }
+  ]
 }

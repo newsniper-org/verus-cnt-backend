@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -3641,7 +3641,11 @@
                 ],
                 "typ_args": [
                   "(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>)"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {
@@ -4604,5 +4608,287 @@
       }
     }
   ],
-  "drop_types": []
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::iter::impl&%12::index",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 79,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/std_specs/iter.rs",
+            "line": 1341,
+            "col": 9
+          }
+        }
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::seq::impl&%2::take",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "n"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::subrange",
+          "args": [
+            {
+              "var": "self"
+            },
+            {
+              "int": "0"
+            },
+            {
+              "var": "n"
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%0::all",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "pred"
+      ],
+      "body": {
+        "opaque": {
+          "id": 78,
+          "free_vars": [
+            "i",
+            "pred",
+            "self"
+          ],
+          "site": {
+            "file": "vstd/seq_lib.rs",
+            "line": 131,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::wf",
+      "typ_params": [
+        "I"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "opaque": {
+                  "id": 72,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/iter.rs",
+                    "line": 1357,
+                    "col": 13
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::iter::impl&%12::wf_inner",
+                  "args": [
+                    {
+                      "var": "self"
+                    }
+                  ],
+                  "typ_args": [
+                    "I"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "implies": [
+              {
+                "app": {
+                  "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                  "args": [
+                    {
+                      "opaque": {
+                        "id": 73,
+                        "free_vars": [
+                          "self"
+                        ],
+                        "site": {
+                          "file": "vstd/std_specs/iter.rs",
+                          "line": 1359,
+                          "col": 13
+                        }
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "I"
+                  ]
+                }
+              },
+              {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "app": {
+                              "fun": "vstd::seq::Seq::len",
+                              "args": [
+                                {
+                                  "opaque": {
+                                    "id": 74,
+                                    "free_vars": [
+                                      "self"
+                                    ],
+                                    "site": {
+                                      "file": "vstd/std_specs/iter.rs",
+                                      "line": 1360,
+                                      "col": 21
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "<I as core::iter::traits::iterator::Iterator>::Item"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
+                            }
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::iter::impl&%12::index",
+                              "args": [
+                                {
+                                  "var": "self"
+                                }
+                              ],
+                              "typ_args": [
+                                "I"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "opaque": {
+                          "id": 75,
+                          "free_vars": [
+                            "i",
+                            "self"
+                          ],
+                          "site": {
+                            "file": "vstd/std_specs/iter.rs",
+                            "line": 1361,
+                            "col": 21
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq_lib::impl&%0::all",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::seq::impl&%2::take",
+                            "args": [
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::iter::IteratorSpec::produces",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 76,
+                                        "free_vars": [
+                                          "self"
+                                        ],
+                                        "site": {
+                                          "file": "vstd/std_specs/iter.rs",
+                                          "line": 1362,
+                                          "col": 21
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "I"
+                                  ]
+                                }
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::iter::impl&%12::index",
+                                  "args": [
+                                    {
+                                      "var": "self"
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "I"
+                                  ]
+                                }
+                              }
+                            ],
+                            "typ_args": [
+                              "bool"
+                            ]
+                          }
+                        },
+                        {
+                          "opaque": {
+                            "id": 77,
+                            "free_vars": [
+                              "p"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/iter.rs",
+                              "line": 1362,
+                              "col": 70
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "bool"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

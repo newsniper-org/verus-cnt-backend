@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [

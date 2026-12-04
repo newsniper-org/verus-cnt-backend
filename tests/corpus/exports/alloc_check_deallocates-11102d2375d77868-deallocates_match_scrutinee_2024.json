@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -2604,7 +2604,11 @@
                 ],
                 "typ_args": [
                   "(Box<u64, alloc::alloc::Global>, Box<u64, alloc::alloc::Global>)"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {

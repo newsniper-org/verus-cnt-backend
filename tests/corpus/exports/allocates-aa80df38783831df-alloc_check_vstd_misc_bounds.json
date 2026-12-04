@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -483,7 +483,11 @@
                             "typ_args": [
                               "T",
                               "A"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -536,7 +540,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -602,7 +610,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],

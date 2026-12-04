@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -703,7 +703,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -749,7 +753,11 @@
                     ],
                     "typ_args": [
                       "T"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 },
                 {
@@ -805,7 +813,11 @@
                     ],
                     "typ_args": [
                       "T"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]
@@ -887,7 +899,11 @@
                 ],
                 "typ_args": [
                   "T"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -916,7 +932,11 @@
                 ],
                 "typ_args": [
                   "T"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -940,6 +960,51 @@
     {
       "datatype": "test_crate::S",
       "drop_glue": null
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::alloc_check::seq_drop_deallocations",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "s"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::alloc_check::seq_prefix_drop_deallocations",
+          "args": [
+            {
+              "var": "s"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "var": "s"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      }
     }
   ]
 }

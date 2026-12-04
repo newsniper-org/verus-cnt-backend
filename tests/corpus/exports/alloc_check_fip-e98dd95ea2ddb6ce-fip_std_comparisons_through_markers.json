@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -2272,7 +2272,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -2400,7 +2404,11 @@
                       ],
                       "typ_args": [
                         "T"
-                      ]
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
                     }
                   }
                 ],
@@ -2468,7 +2476,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -2585,7 +2597,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -2608,7 +2624,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -2669,7 +2689,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 },
                                 {
@@ -2692,7 +2716,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ]
@@ -2717,7 +2745,11 @@
                                 ],
                                 "typ_args": [
                                   "T"
-                                ]
+                                ],
+                                "bound": {
+                                  "lo": "0",
+                                  "hi": null
+                                }
                               }
                             }
                           ],
@@ -2746,7 +2778,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -2804,7 +2840,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -2827,7 +2867,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -2888,7 +2932,11 @@
                                         ],
                                         "typ_args": [
                                           "T"
-                                        ]
+                                        ],
+                                        "bound": {
+                                          "lo": "0",
+                                          "hi": null
+                                        }
                                       }
                                     },
                                     {
@@ -2911,7 +2959,11 @@
                                         ],
                                         "typ_args": [
                                           "T"
-                                        ]
+                                        ],
+                                        "bound": {
+                                          "lo": "0",
+                                          "hi": null
+                                        }
                                       }
                                     }
                                   ]
@@ -2936,7 +2988,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ],
@@ -2965,7 +3021,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ],
@@ -3167,7 +3227,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -3290,7 +3354,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -3313,7 +3381,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -3375,7 +3447,11 @@
                                 ],
                                 "typ_args": [
                                   "T"
-                                ]
+                                ],
+                                "bound": {
+                                  "lo": "0",
+                                  "hi": null
+                                }
                               }
                             }
                           ],
@@ -3404,7 +3480,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -3462,7 +3542,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -3485,7 +3569,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -3547,7 +3635,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ],
@@ -3576,7 +3668,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ],
@@ -3658,6 +3754,306 @@
             "col": 5
           }
         }
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::laws_cmp::obeys_cmp",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "and": [
+                  {
+                    "app": {
+                      "fun": "vstd::laws_eq::obeys_eq",
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::laws_cmp::obeys_cmp_partial_ord",
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "app": {
+                  "fun": "vstd::laws_cmp::obeys_cmp_ord",
+                  "args": [],
+                  "typ_args": [
+                    "T"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "app": {
+              "fun": "vstd::laws_cmp::obeys_partial_cmp_spec_properties",
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::laws_cmp::obeys_cmp_ord",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::cmp::OrdSpec::obeys_cmp_spec",
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
+            }
+          },
+          {
+            "opaque": {
+              "id": 17,
+              "free_vars": [
+                "x",
+                "y"
+              ],
+              "site": {
+                "file": "vstd/laws_cmp.rs",
+                "line": 45,
+                "col": 9
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::laws_cmp::obeys_cmp_partial_ord",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "app": {
+                  "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                  "args": [],
+                  "typ_args": [
+                    "T",
+                    "T"
+                  ]
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::cmp::PartialOrdSpec::obeys_partial_cmp_spec",
+                  "args": [],
+                  "typ_args": [
+                    "T",
+                    "T"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "opaque": {
+              "id": 18,
+              "free_vars": [
+                "x",
+                "y"
+              ],
+              "site": {
+                "file": "vstd/laws_cmp.rs",
+                "line": 39,
+                "col": 9
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::laws_cmp::obeys_partial_cmp_spec_properties",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "opaque": {
+                          "id": 19,
+                          "free_vars": [
+                            "x",
+                            "y"
+                          ],
+                          "site": {
+                            "file": "vstd/laws_cmp.rs",
+                            "line": 17,
+                            "col": 9
+                          }
+                        }
+                      },
+                      {
+                        "opaque": {
+                          "id": 20,
+                          "free_vars": [
+                            "x",
+                            "y"
+                          ],
+                          "site": {
+                            "file": "vstd/laws_cmp.rs",
+                            "line": 19,
+                            "col": 9
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "opaque": {
+                      "id": 21,
+                      "free_vars": [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      "site": {
+                        "file": "vstd/laws_cmp.rs",
+                        "line": 23,
+                        "col": 9
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "opaque": {
+                  "id": 22,
+                  "free_vars": [
+                    "x",
+                    "y",
+                    "z"
+                  ],
+                  "site": {
+                    "file": "vstd/laws_cmp.rs",
+                    "line": 27,
+                    "col": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "app": {
+              "fun": "vstd::laws_eq::obeys_eq_spec_properties",
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::laws_eq::obeys_eq",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+              "args": [],
+              "typ_args": [
+                "T",
+                "T"
+              ]
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::laws_eq::obeys_eq_spec_properties",
+              "args": [],
+              "typ_args": [
+                "T"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::laws_eq::obeys_eq_spec_properties",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "and": [
+          {
+            "opaque": {
+              "id": 23,
+              "free_vars": [
+                "x",
+                "y"
+              ],
+              "site": {
+                "file": "vstd/laws_eq.rs",
+                "line": 16,
+                "col": 9
+              }
+            }
+          },
+          {
+            "opaque": {
+              "id": 24,
+              "free_vars": [
+                "x",
+                "y",
+                "z"
+              ],
+              "site": {
+                "file": "vstd/laws_eq.rs",
+                "line": 17,
+                "col": 9
+              }
+            }
+          }
+        ]
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -752,6 +752,229 @@
     {
       "datatype": "test_crate::Fwd",
       "drop_glue": null
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::vec::vec_has_buffer",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "body": {
+        "and": [
+          {
+            "lt": [
+              {
+                "int": "0"
+              },
+              {
+                "app": {
+                  "fun": "vstd::layout::size_of",
+                  "args": [],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "lt": [
+              {
+                "int": "0"
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                  "args": [
+                    {
+                      "var": "v"
+                    }
+                  ],
+                  "typ_args": [
+                    "T",
+                    "A"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_regrows",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v",
+        "additional"
+      ],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::vec_has_buffer",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ]
+            }
+          },
+          {
+            "lt": [
+              {
+                "sub": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "T",
+                        "A"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq::Seq::len",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::view::View::view",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, A>"
+                            ]
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "additional"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_reserve_cost",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v",
+        "additional"
+      ],
+      "body": {
+        "ite": [
+          {
+            "le": [
+              {
+                "var": "additional"
+              },
+              {
+                "sub": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "T",
+                        "A"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq::Seq::len",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::view::View::view",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, A>"
+                            ]
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "int": "0"
+          },
+          {
+            "int": "1"
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -638,7 +638,11 @@
                   {
                     "var": "dealloc"
                   }
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {
@@ -651,7 +655,11 @@
                 ],
                 "typ_args": [
                   "u8"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -665,7 +673,11 @@
                   {
                     "var": "dealloc"
                   }
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {
@@ -682,7 +694,11 @@
                   {
                     "var": "dealloc"
                   }
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {
@@ -728,7 +744,11 @@
                     {
                       "var": "dealloc"
                     }
-                  ]
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
                 }
               },
               {
@@ -738,7 +758,11 @@
                     {
                       "var": "dealloc"
                     }
-                  ]
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
                 }
               }
             ]
@@ -934,6 +958,30 @@
             "file": "vstd/raw_ptr.rs",
             "line": 952,
             "col": 9
+          }
+        }
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::raw_ptr::ptr_mut_specs::spec_addr",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "p"
+      ],
+      "body": {
+        "opaque": {
+          "id": 14,
+          "free_vars": [
+            "p"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 725,
+            "col": 95
           }
         }
       }

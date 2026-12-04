@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -161,7 +161,11 @@
                 ],
                 "typ_args": [
                   "u8"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -1320,7 +1324,11 @@
                 ],
                 "typ_args": [
                   "T"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -1360,7 +1368,11 @@
                 ],
                 "typ_args": [
                   "T"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -1375,5 +1387,33 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "core::slice::impl&%0::returns_clause_autospec%len",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      }
+    }
+  ]
 }

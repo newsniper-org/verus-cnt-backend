@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -517,7 +517,11 @@
                     ],
                     "typ_args": [
                       "F"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]
@@ -633,7 +637,11 @@
                     ],
                     "typ_args": [
                       "F"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]
@@ -703,7 +711,11 @@
                     ],
                     "typ_args": [
                       "F"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]
@@ -803,6 +815,31 @@
             "line": 119,
             "col": 5
           }
+        }
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::option::spec_unwrap",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::std_specs::option::OptionAdditionalFns::arrow_0",
+          "args": [
+            {
+              "var": "option"
+            }
+          ],
+          "typ_args": [
+            "core::option::Option<T>",
+            "T"
+          ]
         }
       }
     }

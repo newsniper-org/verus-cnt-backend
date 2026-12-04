@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1300,7 +1300,11 @@
                         ],
                         "typ_args": [
                           "u64"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -1324,7 +1328,11 @@
                         "typ_args": [
                           "u64",
                           "alloc::alloc::Global"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -1483,7 +1491,11 @@
                         ],
                         "typ_args": [
                           "u64"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -1507,7 +1519,11 @@
                         "typ_args": [
                           "u64",
                           "test_crate::Twice"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -1686,7 +1702,11 @@
                 ],
                 "typ_args": [
                   "u64"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {
@@ -1710,7 +1730,11 @@
                 "typ_args": [
                   "u64",
                   "alloc::alloc::Global"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -2850,6 +2874,509 @@
     {
       "datatype": "test_crate::Twice",
       "drop_glue": []
+    }
+  ],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::iter::impl&%12::index",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 33,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/std_specs/iter.rs",
+            "line": 1341,
+            "col": 9
+          }
+        }
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::seq::impl&%2::take",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "n"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::subrange",
+          "args": [
+            {
+              "var": "self"
+            },
+            {
+              "int": "0"
+            },
+            {
+              "var": "n"
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%0::all",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "pred"
+      ],
+      "body": {
+        "opaque": {
+          "id": 32,
+          "free_vars": [
+            "i",
+            "pred",
+            "self"
+          ],
+          "site": {
+            "file": "vstd/seq_lib.rs",
+            "line": 131,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::wf",
+      "typ_params": [
+        "I"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "opaque": {
+                  "id": 26,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/iter.rs",
+                    "line": 1357,
+                    "col": 13
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::iter::impl&%12::wf_inner",
+                  "args": [
+                    {
+                      "var": "self"
+                    }
+                  ],
+                  "typ_args": [
+                    "I"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "implies": [
+              {
+                "app": {
+                  "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                  "args": [
+                    {
+                      "opaque": {
+                        "id": 27,
+                        "free_vars": [
+                          "self"
+                        ],
+                        "site": {
+                          "file": "vstd/std_specs/iter.rs",
+                          "line": 1359,
+                          "col": 13
+                        }
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "I"
+                  ]
+                }
+              },
+              {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "app": {
+                              "fun": "vstd::seq::Seq::len",
+                              "args": [
+                                {
+                                  "opaque": {
+                                    "id": 28,
+                                    "free_vars": [
+                                      "self"
+                                    ],
+                                    "site": {
+                                      "file": "vstd/std_specs/iter.rs",
+                                      "line": 1360,
+                                      "col": 21
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "<I as core::iter::traits::iterator::Iterator>::Item"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
+                            }
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::iter::impl&%12::index",
+                              "args": [
+                                {
+                                  "var": "self"
+                                }
+                              ],
+                              "typ_args": [
+                                "I"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "opaque": {
+                          "id": 29,
+                          "free_vars": [
+                            "i",
+                            "self"
+                          ],
+                          "site": {
+                            "file": "vstd/std_specs/iter.rs",
+                            "line": 1361,
+                            "col": 21
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq_lib::impl&%0::all",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::seq::impl&%2::take",
+                            "args": [
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::iter::IteratorSpec::produces",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 30,
+                                        "free_vars": [
+                                          "self"
+                                        ],
+                                        "site": {
+                                          "file": "vstd/std_specs/iter.rs",
+                                          "line": 1362,
+                                          "col": 21
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "I"
+                                  ]
+                                }
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::iter::impl&%12::index",
+                                  "args": [
+                                    {
+                                      "var": "self"
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "I"
+                                  ]
+                                }
+                              }
+                            ],
+                            "typ_args": [
+                              "bool"
+                            ]
+                          }
+                        },
+                        {
+                          "opaque": {
+                            "id": 31,
+                            "free_vars": [
+                              "p"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/iter.rs",
+                              "line": 1362,
+                              "col": 70
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "bool"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_has_buffer",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "body": {
+        "and": [
+          {
+            "lt": [
+              {
+                "int": "0"
+              },
+              {
+                "app": {
+                  "fun": "vstd::layout::size_of",
+                  "args": [],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "lt": [
+              {
+                "int": "0"
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                  "args": [
+                    {
+                      "var": "v"
+                    }
+                  ],
+                  "typ_args": [
+                    "T",
+                    "A"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_regrows",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v",
+        "additional"
+      ],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::vec_has_buffer",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ]
+            }
+          },
+          {
+            "lt": [
+              {
+                "sub": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "T",
+                        "A"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq::Seq::len",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::view::View::view",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, A>"
+                            ]
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "additional"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_reserve_cost",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v",
+        "additional"
+      ],
+      "body": {
+        "ite": [
+          {
+            "le": [
+              {
+                "var": "additional"
+              },
+              {
+                "sub": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "T",
+                        "A"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq::Seq::len",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::view::View::view",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, A>"
+                            ]
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "int": "0"
+          },
+          {
+            "int": "1"
+          }
+        ]
+      }
     }
   ]
 }

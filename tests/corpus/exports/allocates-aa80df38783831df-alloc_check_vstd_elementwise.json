@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.1",
+  "version": "2.2",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -675,7 +675,11 @@
                 ],
                 "typ_args": [
                   "u8"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             },
             {
@@ -701,7 +705,11 @@
                     "typ_args": [
                       "u8",
                       "alloc::alloc::Global"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 },
                 {
@@ -725,7 +733,11 @@
                     "typ_args": [
                       "u8",
                       "alloc::alloc::Global"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]
@@ -1266,7 +1278,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -1419,7 +1435,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -1466,7 +1486,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -1523,7 +1547,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ],
@@ -1587,7 +1615,11 @@
                                   ],
                                   "typ_args": [
                                     "T"
-                                  ]
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
                                 }
                               }
                             ],
@@ -1642,7 +1674,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ],
@@ -1708,7 +1744,11 @@
                       ],
                       "typ_args": [
                         "T"
-                      ]
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
                     }
                   }
                 ],
@@ -1833,7 +1873,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -1895,7 +1939,11 @@
                                   ],
                                   "typ_args": [
                                     "T"
-                                  ]
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
                                 }
                               }
                             ]
@@ -1944,7 +1992,11 @@
                                 ],
                                 "typ_args": [
                                   "T"
-                                ]
+                                ],
+                                "bound": {
+                                  "lo": "0",
+                                  "hi": null
+                                }
                               }
                             }
                           ]
@@ -2022,7 +2074,11 @@
                                 ],
                                 "typ_args": [
                                   "T"
-                                ]
+                                ],
+                                "bound": {
+                                  "lo": "0",
+                                  "hi": null
+                                }
                               }
                             },
                             {
@@ -2082,7 +2138,11 @@
                                       ],
                                       "typ_args": [
                                         "T"
-                                      ]
+                                      ],
+                                      "bound": {
+                                        "lo": "0",
+                                        "hi": null
+                                      }
                                     }
                                   }
                                 ]
@@ -2135,7 +2195,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -2206,7 +2270,11 @@
                                         ],
                                         "typ_args": [
                                           "T"
-                                        ]
+                                        ],
+                                        "bound": {
+                                          "lo": "0",
+                                          "hi": null
+                                        }
                                       }
                                     }
                                   ],
@@ -2218,7 +2286,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -2231,7 +2303,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -2292,7 +2368,11 @@
                                           ],
                                           "typ_args": [
                                             "T"
-                                          ]
+                                          ],
+                                          "bound": {
+                                            "lo": "0",
+                                            "hi": null
+                                          }
                                         }
                                       }
                                     ]
@@ -2349,7 +2429,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ]
@@ -2436,7 +2520,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -2496,7 +2584,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ]
@@ -3224,7 +3316,11 @@
                       ],
                       "typ_args": [
                         "T"
-                      ]
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
                     }
                   }
                 ],
@@ -3292,7 +3388,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -3409,7 +3509,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -3432,7 +3536,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -3493,7 +3601,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 },
                                 {
@@ -3516,7 +3628,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ]
@@ -3541,7 +3657,11 @@
                                 ],
                                 "typ_args": [
                                   "T"
-                                ]
+                                ],
+                                "bound": {
+                                  "lo": "0",
+                                  "hi": null
+                                }
                               }
                             }
                           ],
@@ -3570,7 +3690,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -3628,7 +3752,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -3651,7 +3779,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -3712,7 +3844,11 @@
                                         ],
                                         "typ_args": [
                                           "T"
-                                        ]
+                                        ],
+                                        "bound": {
+                                          "lo": "0",
+                                          "hi": null
+                                        }
                                       }
                                     },
                                     {
@@ -3735,7 +3871,11 @@
                                         ],
                                         "typ_args": [
                                           "T"
-                                        ]
+                                        ],
+                                        "bound": {
+                                          "lo": "0",
+                                          "hi": null
+                                        }
                                       }
                                     }
                                   ]
@@ -3760,7 +3900,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ],
@@ -3789,7 +3933,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ],
@@ -3912,7 +4060,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     },
                     {
@@ -3935,7 +4087,11 @@
                         ],
                         "typ_args": [
                           "T"
-                        ]
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
                       }
                     }
                   ]
@@ -3997,7 +4153,11 @@
                                 ],
                                 "typ_args": [
                                   "T"
-                                ]
+                                ],
+                                "bound": {
+                                  "lo": "0",
+                                  "hi": null
+                                }
                               }
                             }
                           ],
@@ -4026,7 +4186,11 @@
                           ],
                           "typ_args": [
                             "T"
-                          ]
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": null
+                          }
                         }
                       }
                     ],
@@ -4084,7 +4248,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         },
                         {
@@ -4107,7 +4275,11 @@
                             ],
                             "typ_args": [
                               "T"
-                            ]
+                            ],
+                            "bound": {
+                              "lo": "0",
+                              "hi": null
+                            }
                           }
                         }
                       ]
@@ -4169,7 +4341,11 @@
                                     ],
                                     "typ_args": [
                                       "T"
-                                    ]
+                                    ],
+                                    "bound": {
+                                      "lo": "0",
+                                      "hi": null
+                                    }
                                   }
                                 }
                               ],
@@ -4198,7 +4374,11 @@
                               ],
                               "typ_args": [
                                 "T"
-                              ]
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
                             }
                           }
                         ],
@@ -4256,5 +4436,477 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "core::slice::impl&%0::returns_clause_autospec%len",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::alloc_check::seq_drop_deallocations",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "s"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::alloc_check::seq_prefix_drop_deallocations",
+          "args": [
+            {
+              "var": "s"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "var": "s"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::slice::seq_eq_allocates",
+      "typ_params": [
+        "T",
+        "U"
+      ],
+      "params": [
+        "a",
+        "b"
+      ],
+      "body": {
+        "ite": [
+          {
+            "eq": [
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "var": "a"
+                    }
+                  ],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "var": "b"
+                    }
+                  ],
+                  "typ_args": [
+                    "U"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "app": {
+              "fun": "vstd::std_specs::slice::seq_ne_allocates",
+              "args": [
+                {
+                  "var": "a"
+                },
+                {
+                  "var": "b"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "var": "a"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "T",
+                "U"
+              ]
+            }
+          },
+          {
+            "int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::slice::seq_eq_deallocations",
+      "typ_params": [
+        "T",
+        "U"
+      ],
+      "params": [
+        "a",
+        "b"
+      ],
+      "body": {
+        "ite": [
+          {
+            "eq": [
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "var": "a"
+                    }
+                  ],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "var": "b"
+                    }
+                  ],
+                  "typ_args": [
+                    "U"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "app": {
+              "fun": "vstd::std_specs::slice::seq_ne_deallocations",
+              "args": [
+                {
+                  "var": "a"
+                },
+                {
+                  "var": "b"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "var": "a"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "T",
+                "U"
+              ]
+            }
+          },
+          {
+            "int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_has_buffer",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "body": {
+        "and": [
+          {
+            "lt": [
+              {
+                "int": "0"
+              },
+              {
+                "app": {
+                  "fun": "vstd::layout::size_of",
+                  "args": [],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "lt": [
+              {
+                "int": "0"
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                  "args": [
+                    {
+                      "var": "v"
+                    }
+                  ],
+                  "typ_args": [
+                    "T",
+                    "A"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_regrows",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v",
+        "additional"
+      ],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::vec_has_buffer",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ]
+            }
+          },
+          {
+            "lt": [
+              {
+                "sub": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "T",
+                        "A"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq::Seq::len",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::view::View::view",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, A>"
+                            ]
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "var": "additional"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::vec_reserve_cost",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v",
+        "additional"
+      ],
+      "body": {
+        "ite": [
+          {
+            "le": [
+              {
+                "var": "additional"
+              },
+              {
+                "sub": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "T",
+                        "A"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq::Seq::len",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::view::View::view",
+                            "args": [
+                              {
+                                "var": "v"
+                              }
+                            ],
+                            "typ_args": [
+                              "alloc::vec::Vec<T, A>"
+                            ]
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "int": "0"
+          },
+          {
+            "int": "1"
+          }
+        ]
+      }
+    }
+  ]
 }
