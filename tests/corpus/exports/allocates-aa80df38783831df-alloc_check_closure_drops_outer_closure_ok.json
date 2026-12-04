@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -136,6 +136,7 @@
                 "local": "c2"
               },
               "args": [],
+              "closure": "test_crate::unchecked_outer@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_drops_outer_closure_ok/test.rs:32:14",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_drops_outer_closure_ok/test.rs",
                 "line": 33,

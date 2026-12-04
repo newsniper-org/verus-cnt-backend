@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -135,6 +135,7 @@
                 "local": "f"
               },
               "args": [],
+              "closure": "test_crate::closure_tail@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs:50:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
                 "line": 51,

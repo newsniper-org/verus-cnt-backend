@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -898,6 +898,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::direct@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:60:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
                 "line": 61,
@@ -918,6 +919,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::direct@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:60:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
                 "line": 62,

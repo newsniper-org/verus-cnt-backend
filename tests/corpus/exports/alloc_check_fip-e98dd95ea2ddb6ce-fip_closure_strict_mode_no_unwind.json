@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -133,6 +133,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::f@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_strict_mode_no_unwind/test.rs:35:33",
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_strict_mode_no_unwind/test.rs",
                 "line": 36,

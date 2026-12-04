@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -297,6 +297,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::f@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_attrs_agree/test.rs:33:38",
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_attrs_agree/test.rs",
                 "line": 35,
@@ -317,6 +318,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::f@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_attrs_agree/test.rs:34:58",
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_attrs_agree/test.rs",
                 "line": 35,

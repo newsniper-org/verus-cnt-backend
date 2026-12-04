@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -375,7 +375,45 @@
           "source": "while",
           "label": "#0",
           "decreases": true,
-          "iters": null,
+          "iters": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "le": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "sub": [
+                        {
+                          "var": "n"
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "sub": [
+                    {
+                      "var": "n"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
           "inv_mentions_counter": true,
           "body": {
             "seq": [
@@ -545,7 +583,45 @@
           "source": "while",
           "label": "#0",
           "decreases": true,
-          "iters": null,
+          "iters": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "le": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "sub": [
+                        {
+                          "var": "n"
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "sub": [
+                    {
+                      "var": "n"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
           "inv_mentions_counter": true,
           "body": {
             "seq": [
@@ -1146,7 +1222,52 @@
           "source": "while",
           "label": "#0",
           "decreases": true,
-          "iters": null,
+          "iters": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "le": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "sub": [
+                        {
+                          "int": "3"
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "add": [
+                    {
+                      "sub": [
+                        {
+                          "int": "3"
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    },
+                    {
+                      "int": "1"
+                    }
+                  ]
+                },
+                {
+                  "int": "1"
+                }
+              ]
+            }
+          },
           "inv_mentions_counter": true,
           "body": {
             "seq": [
@@ -1307,7 +1428,52 @@
           "source": "while",
           "label": "#0",
           "decreases": true,
-          "iters": null,
+          "iters": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "ite": [
+                {
+                  "le": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "sub": [
+                        {
+                          "int": "3"
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "add": [
+                    {
+                      "sub": [
+                        {
+                          "int": "3"
+                        },
+                        {
+                          "int": "0"
+                        }
+                      ]
+                    },
+                    {
+                      "int": "1"
+                    }
+                  ]
+                },
+                {
+                  "int": "1"
+                }
+              ]
+            }
+          },
           "inv_mentions_counter": true,
           "body": {
             "seq": [

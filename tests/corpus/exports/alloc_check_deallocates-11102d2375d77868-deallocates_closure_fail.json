@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -232,6 +232,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::call_it@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs:32:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs",
                 "line": 33,
@@ -358,6 +359,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::caller_too_small@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs:70:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs",
                 "line": 71,
@@ -615,6 +617,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs:37:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs",
                 "line": 38,
@@ -635,6 +638,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs:37:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs",
                 "line": 39,
@@ -761,6 +765,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::temps@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs:43:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_fail/test.rs",
                 "line": 44,

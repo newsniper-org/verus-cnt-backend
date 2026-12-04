@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -141,6 +141,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::closure_overclaims@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:83:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 84,
@@ -233,6 +234,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::counted@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:67:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 68,
@@ -263,6 +265,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::counted@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:67:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 69,
@@ -355,6 +358,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::direct@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:42:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 49,
@@ -640,6 +644,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::too_many@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:75:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 76,
@@ -670,6 +675,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::too_many@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:75:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 77,
@@ -762,6 +768,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::unbounded_closure@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:90:13",
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 91,

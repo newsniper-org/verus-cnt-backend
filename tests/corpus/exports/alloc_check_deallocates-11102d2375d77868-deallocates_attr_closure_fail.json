@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.2",
+  "version": "2.3",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -175,6 +175,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::block_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 45,
@@ -301,6 +302,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::caller_too_small@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 67,
@@ -427,6 +429,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::expr_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 39,
@@ -519,6 +522,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 51,
@@ -539,6 +543,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 52,
@@ -640,6 +645,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::no_drop@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 33,
