@@ -719,3 +719,38 @@ fn generic_spec_definitions_are_unfolded_at_the_type_arguments() {
     assert_eq!(alloc_verdict(&check(&ex_at("u8")), "f"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&ex_at("u16")), "f"), Verdict::Proved);
 }
+
+#[test]
+fn a_local_closure_call_uses_the_closure_bound() {
+    // `let f = |y| allocates y { .. }; f(2)` within 2 only when the call names the closure
+    let closure = json!({
+        "id": "f@c", "params": [{ "name": "y", "index": 0, "mode": "exec", "typ": "u64",
+            "callable": false, "grade": null }],
+        "captures": [], "row": row(var("y")),
+        "site": { "file": "test.rs", "line": 1, "col": 1 },
+        "body": { "seq": [] }
+    });
+    let ex_with = |name: Option<&str>| {
+        let mut c = json!({ "call": {
+            "callee": { "local": "f" },
+            "args": [{ "term": int(2) }],
+            "site": { "file": "test.rs", "line": 1, "col": 1 },
+            "is_alloc_source": false
+        } });
+        if let Some(n) = name {
+            c["call"]["closure"] = json!(n);
+        }
+        let mut ex = raw_export(vec![fun("g", &[], int(2), Some(c))]);
+        ex["closures"] = json!([closure.clone()]);
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(
+        alloc_verdict(&check(&ex_with(Some("f@c"))), "g"),
+        Verdict::Proved
+    );
+    assert_ne!(alloc_verdict(&check(&ex_with(None)), "g"), Verdict::Proved);
+    assert_ne!(
+        alloc_verdict(&check(&ex_with(Some("other"))), "g"),
+        Verdict::Proved
+    );
+}

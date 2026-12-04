@@ -293,6 +293,10 @@ pub struct CallRec {
     /// such as `T: FbipClone` making `call_allocations(<T as Clone>::clone, (a,)) == 0`
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub call_bounds: Vec<MethodBound>,
+    /// For a call of a local function value: the closure that the local always holds (format
+    /// 2.3)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub closure: Option<String>,
     pub site: Site,
     /// The callee is the allocator runtime's code or `encapsulates` an allocator: each call is
     /// a source of the counted events

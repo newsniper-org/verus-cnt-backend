@@ -133,6 +133,17 @@ struct Checker<'a> {
     counter_bounds: BTreeMap<Atom, (Option<i128>, Option<i128>)>,
     /// The current function's bound specifications (`FunctionRec::method_bounds`)
     method_bounds: Vec<cnt_exchange::MethodBound>,
+    /// The closures, by id
+    closures: HashMap<&'a str, &'a cnt_exchange::ClosureRec>,
+}
+
+/// What a call needs of its callee (a function's record or a closure's)
+struct CalleeRow<'r> {
+    id: &'r str,
+    rust_path: Option<&'r str>,
+    typ_params: &'r [String],
+    params: &'r [cnt_exchange::ParamRec],
+    row: &'r cnt_exchange::Row,
 }
 
 fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Interval> {
@@ -339,6 +350,24 @@ impl<'a> Checker<'a> {
         typ_args: &[String],
         label: &str,
     ) -> Cost {
+        let callee = CalleeRow {
+            id: &callee.id,
+            rust_path: callee.rust_path.as_deref(),
+            typ_params: &callee.typ_params,
+            params: &callee.params,
+            row: &callee.row,
+        };
+        self.call_row(&callee, args, typ_args, label)
+    }
+
+    /// A call of `callee` (a function or a closure) on `args`
+    fn call_row(
+        &mut self,
+        callee: &CalleeRow,
+        args: &[Arg],
+        typ_args: &[String],
+        label: &str,
+    ) -> Cost {
         let tmap: HashMap<String, String> = if callee.typ_params.len() == typ_args.len() {
             callee
                 .typ_params
@@ -352,11 +381,8 @@ impl<'a> Checker<'a> {
         // a callee that states no bound for the label may do any number of them, unless a
         // declaration bounds it
         let declared = || {
-            let by_path = callee
-                .rust_path
-                .as_deref()
-                .and_then(|p| self.decls_by_path.get(p));
-            let by_id = self.decls_by_id.get(callee.id.as_str());
+            let by_path = callee.rust_path.and_then(|p| self.decls_by_path.get(p));
+            let by_id = self.decls_by_id.get(callee.id);
             let d = by_path
                 .into_iter()
                 .chain(by_id)
@@ -364,7 +390,7 @@ impl<'a> Checker<'a> {
                 .find(|d| d.applies(typ_args))?;
             Some((*d, d.row.get(label)?))
         };
-        let (lo, hi) = match row_terms(&callee.row, label) {
+        let (lo, hi) = match row_terms(callee.row, label) {
             Some(b) => b,
             None => match declared() {
                 Some((d, iv)) => {
@@ -626,6 +652,20 @@ impl<'a> Checker<'a> {
                         Some((l, u)) => Cost::exact(l, u),
                         None => Cost::exact(Lower::zero(), Upper::Inf),
                     }
+                }
+                // a local that always holds this closure: the closure's own bound
+                Callee::Local(_)
+                    if let Some(cl) = c.closure.as_deref().and_then(|i| self.closures.get(i)) =>
+                {
+                    let cl = *cl;
+                    let callee = CalleeRow {
+                        id: &cl.id,
+                        rust_path: None,
+                        typ_params: &[],
+                        params: &cl.params,
+                        row: &cl.row,
+                    };
+                    self.call_row(&callee, &c.args, &[], label)
                 }
                 Callee::Local(x) => {
                     self.give_up(format!("call of the local function value `{x}`"));
@@ -1048,6 +1088,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         var_bounds: HashMap::new(),
         counter_bounds: BTreeMap::new(),
         method_bounds: Vec::new(),
+        closures: ex.closures.iter().map(|c| (c.id.as_str(), c)).collect(),
         app_bounds: app_bounds(ex),
         cur: String::new(),
     };
