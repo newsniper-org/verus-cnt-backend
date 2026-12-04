@@ -128,6 +128,9 @@ struct Checker<'a> {
     cur: String,
     /// Bounds on parameters that the current function's `requires` state (`x <= c`, ..)
     var_bounds: HashMap<String, (Option<i128>, Option<i128>)>,
+    /// Bounds on counters that the current function's `requires` state: `!call_allocates(f, a)`
+    /// (the call of `f` on `a` allocates nothing) and `call_allocates(f, a)` (at least once)
+    counter_bounds: BTreeMap<Atom, (Option<i128>, Option<i128>)>,
 }
 
 fn label_interval<'r>(row: &'r cnt_exchange::Row, label: &str) -> Option<&'r Interval> {
@@ -217,6 +220,10 @@ impl<'a> Checker<'a> {
     fn atom_bounds(&self, a: &Atom) -> (Option<i128>, Option<i128>) {
         match a {
             Atom::Var(x) => self.var_bounds.get(x).copied().unwrap_or((None, None)),
+            Atom::Counter { .. } => match self.counter_bounds.get(a) {
+                Some(b) => meet(lin::intrinsic_bounds(a), *b),
+                None => lin::intrinsic_bounds(a),
+            },
             Atom::App(key) => {
                 let Some(k) = serde_json::from_str::<Term>(key)
                     .ok()
@@ -235,7 +242,6 @@ impl<'a> Checker<'a> {
                     None => global,
                 }
             }
-            _ => lin::intrinsic_bounds(a),
         }
     }
 
@@ -248,13 +254,24 @@ impl<'a> Checker<'a> {
     fn assume_requires(&mut self, f: &FunctionRec) {
         self.given.clear();
         self.var_bounds.clear();
+        self.counter_bounds.clear();
         let mut conj: Vec<&Term> = f.requires.iter().collect();
         while let Some(t) = conj.pop() {
             match t {
                 Term::And(ts) => conj.extend(ts.iter()),
                 Term::Not(x) => {
+                    if let Term::CallBound { label, row } = &**x {
+                        let a = lin::rv_atom(label, row);
+                        self.counter_bounds.insert(a, (Some(0), Some(0)));
+                    }
                     self.given
                         .insert(serde_json::to_string(x).expect("terms serialize"), false);
+                }
+                Term::CallBound { label, row } => {
+                    let a = lin::rv_atom(label, row);
+                    self.counter_bounds.insert(a, (Some(1), None));
+                    self.given
+                        .insert(serde_json::to_string(t).expect("terms serialize"), true);
                 }
                 _ => {
                     self.given
@@ -986,6 +1003,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
             .collect(),
         given: HashMap::new(),
         var_bounds: HashMap::new(),
+        counter_bounds: BTreeMap::new(),
         app_bounds: app_bounds(ex),
         cur: String::new(),
     };

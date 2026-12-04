@@ -308,6 +308,41 @@ fn spec_definitions_are_unfolded() {
     );
 }
 
+/// `requires !f.allocates(x)` (`call_bound`): the call `f(x)` allocates nothing
+#[test]
+fn requires_bound_counters() {
+    let call_f = json!({ "call": {
+        "callee": { "param": "f" },
+        "args": [{ "term": var("x") }],
+        "site": { "file": "test.rs", "line": 1, "col": 1 },
+        "is_alloc_source": false
+    } });
+    let bound =
+        json!({ "call_bound": { "label": "alloc", "row": { "param": "f", "args": [var("x")] } } });
+    let mk = |requires: Value, hi: i64| {
+        let mut f = fun("f", &["f", "x"], int(hi), Some(call_f.clone()));
+        f["params"][0]["callable"] = json!(true);
+        f["requires"] = requires;
+        f
+    };
+    let verdict = |f: Value| alloc_verdict(&check(&export(vec![f])), "f");
+    assert_eq!(
+        verdict(mk(json!([{ "not": bound.clone() }]), 0)),
+        Verdict::Proved
+    );
+    assert_ne!(verdict(mk(json!([]), 0)), Verdict::Proved);
+    // on other arguments it says nothing
+    let other =
+        json!({ "call_bound": { "label": "alloc", "row": { "param": "f", "args": [int(1)] } } });
+    assert_ne!(verdict(mk(json!([{ "not": other }]), 0)), Verdict::Proved);
+    // `f.allocates(x)`: at least once, so a lower bound 1 (and no upper bound) holds
+    let mut g = mk(json!([bound]), 0);
+    g["row"]["closed"]["alloc"] = json!({ "lo": int(1), "hi": null });
+    assert_eq!(verdict(g.clone()), Verdict::Proved);
+    g["requires"] = json!([]);
+    assert_ne!(verdict(g), Verdict::Proved);
+}
+
 #[test]
 fn requires_bound_parameters() {
     // requires n <= 3; alloc_n(n) within 3

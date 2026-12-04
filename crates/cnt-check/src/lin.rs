@@ -317,17 +317,19 @@ pub fn term_bounds(t: &Term) -> Option<(Lower, Upper)> {
     )
 }
 
+/// The counter atom of a row variable for a label
+pub fn rv_atom(label: &str, rv: &RowVar) -> Atom {
+    Atom::Counter {
+        label: label.to_string(),
+        param: rv.param.clone(),
+        args: serde_json::to_string(&rv.args).expect("terms serialize"),
+    }
+}
+
 /// [`term_bounds`], with what `ctx` knows; `depth`: how many definitions are unfolded around `t`
 pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upper)> {
     let cond = ctx.cond;
     let term_bounds = |t: &Term| term_bounds_with(t, ctx, depth);
-    fn rv_atom(label: &str, rv: &RowVar) -> Atom {
-        Atom::Counter {
-            label: label.to_string(),
-            param: rv.param.clone(),
-            args: serde_json::to_string(&rv.args).expect("terms serialize"),
-        }
-    }
     let single = |l: Lin| Some((Lower(vec![l.clone()]), Upper::Max(vec![l])));
     match t {
         Term::Int(s) => single(Lin::constant(s.parse().ok()?)),
