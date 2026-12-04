@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -169,7 +169,7 @@
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure/test.rs",
                         "line": 33,
-                        "col": 13
+                        "col": 15
                       }
                     }
                   }
@@ -334,7 +334,7 @@
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure/test.rs",
                         "line": 57,
-                        "col": 13
+                        "col": 15
                       }
                     }
                   }
@@ -428,15 +428,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 7,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure/test.rs",
-                        "line": 38,
-                        "col": 13
-                      }
-                    }
+                    "int": "3"
                   }
                 }
               ],
@@ -456,15 +448,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 8,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure/test.rs",
-                        "line": 39,
-                        "col": 13
-                      }
-                    }
+                    "int": "4"
                   }
                 }
               ],
@@ -583,12 +567,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 9,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure/test.rs",
                         "line": 44,
-                        "col": 13
+                        "col": 15
                       }
                     }
                   }
@@ -752,7 +736,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 14,
+                      "id": 12,
                       "free_vars": [
                         "f"
                       ],
@@ -1134,7 +1118,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 9,
+                        "id": 7,
                         "free_vars": [
                           "tmp"
                         ],
@@ -1167,7 +1151,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 10,
+                        "id": 8,
                         "free_vars": [
                           "b"
                         ],
@@ -1245,7 +1229,7 @@
               "args": [
                 {
                   "opaque": {
-                    "id": 12,
+                    "id": 10,
                     "free_vars": [
                       "b"
                     ],
@@ -1321,7 +1305,7 @@
               "args": [
                 {
                   "opaque": {
-                    "id": 13,
+                    "id": 11,
                     "free_vars": [
                       "b"
                     ],

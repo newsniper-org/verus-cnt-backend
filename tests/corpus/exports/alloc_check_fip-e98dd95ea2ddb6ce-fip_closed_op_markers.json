@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -236,6 +236,23 @@
             "test_crate::L",
             "test_crate::L"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::PartialEq::ne",
+              "typ_args": [
+                "test_crate::L",
+                "test_crate::L"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
             "line": 48,
@@ -351,6 +368,23 @@
           "typ_args": [
             "test_crate::L",
             "test_crate::L"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::PartialEq::ne",
+              "typ_args": [
+                "test_crate::L",
+                "test_crate::L"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",

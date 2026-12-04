@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -218,6 +218,22 @@
           "typ_args": [
             "U",
             "T"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "v"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",

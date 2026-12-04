@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -158,7 +158,7 @@
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_body_checked/test.rs",
                         "line": 33,
-                        "col": 5
+                        "col": 7
                       }
                     }
                   }

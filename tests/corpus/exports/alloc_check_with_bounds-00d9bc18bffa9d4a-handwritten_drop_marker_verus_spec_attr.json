@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -202,17 +202,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [
-                    "x"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
-                    "line": 53,
-                    "col": 5
-                  }
-                }
+                "var": "x"
               }
             }
           ],
@@ -309,7 +299,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "v"
                       ],
@@ -428,7 +418,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 2,
                       "free_vars": [
                         "v",
                         "w"
@@ -616,7 +606,7 @@
               },
               {
                 "opaque": {
-                  "id": 4,
+                  "id": 3,
                   "free_vars": [
                     "x"
                   ],
@@ -651,17 +641,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 5,
-                      "free_vars": [
-                        "x"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
-                        "line": 42,
-                        "col": 5
-                      }
-                    }
+                    "var": "x"
                   }
                 }
               ],

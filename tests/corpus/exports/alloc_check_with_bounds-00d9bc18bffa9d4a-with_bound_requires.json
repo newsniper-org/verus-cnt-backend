@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -400,6 +400,22 @@
               "line": 36,
               "col": 29
             }
+          }
+        }
+      ],
+      "method_bounds": [
+        {
+          "fun": "test_crate::Get::get",
+          "typ_args": [
+            "T"
+          ],
+          "label": "alloc",
+          "params": [
+            "verus_bound_self",
+            "i"
+          ],
+          "hi": {
+            "int": "0"
           }
         }
       ],

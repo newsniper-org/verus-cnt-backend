@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -188,17 +188,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [
-                    "x"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
-                    "line": 48,
-                    "col": 5
-                  }
-                }
+                "var": "x"
               }
             }
           ],
@@ -351,7 +341,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "c"
                       ],
@@ -392,7 +382,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 2,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
@@ -431,7 +421,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 3,
                       "free_vars": [
                         "a"
                       ],
@@ -446,7 +436,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 4,
                       "free_vars": [
                         "b"
                       ],

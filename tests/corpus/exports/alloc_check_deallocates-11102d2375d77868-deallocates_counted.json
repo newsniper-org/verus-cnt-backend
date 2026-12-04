@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -773,15 +773,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_counted/test.rs",
-                    "line": 83,
-                    "col": 5
-                  }
-                }
+                "int": "1"
               }
             }
           ],
@@ -886,7 +878,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "i"
                       ],

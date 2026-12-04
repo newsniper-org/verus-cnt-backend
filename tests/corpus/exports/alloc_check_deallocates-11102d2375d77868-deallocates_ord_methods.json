@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -660,6 +660,23 @@
               "typ_args": [
                 "char",
                 "char"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::cmp::PartialOrd::lt",
+                  "typ_args": [
+                    "char",
+                    "char"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a",
+                    "b"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_ord_methods/test.rs",

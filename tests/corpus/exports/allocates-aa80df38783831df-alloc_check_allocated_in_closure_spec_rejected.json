@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -148,21 +148,7 @@
               "callee": {
                 "local": "c"
               },
-              "args": [
-                {
-                  "term": {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_allocated_in_closure_spec_rejected/test.rs",
-                        "line": 42,
-                        "col": 14
-                      }
-                    }
-                  }
-                }
-              ],
+              "args": [],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_allocated_in_closure_spec_rejected/test.rs",
                 "line": 42,

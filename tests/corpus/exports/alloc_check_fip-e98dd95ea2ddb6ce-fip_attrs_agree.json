@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -293,17 +293,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [
-                        "x"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_attrs_agree/test.rs",
-                        "line": 35,
-                        "col": 5
-                      }
-                    }
+                    "var": "x"
                   }
                 }
               ],
@@ -323,17 +313,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "x"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_attrs_agree/test.rs",
-                        "line": 35,
-                        "col": 23
-                      }
-                    }
+                    "var": "x"
                   }
                 }
               ],
@@ -357,7 +337,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 0,
                       "free_vars": [
                         "c",
                         "x"
@@ -373,7 +353,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [
                         "d",
                         "x"

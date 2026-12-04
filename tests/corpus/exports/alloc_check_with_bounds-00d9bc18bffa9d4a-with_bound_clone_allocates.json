@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -319,6 +319,21 @@
           ]
         }
       ],
+      "method_bounds": [
+        {
+          "fun": "core::clone::Clone::clone",
+          "typ_args": [
+            "T"
+          ],
+          "label": "alloc",
+          "params": [
+            "verus_bound_self"
+          ],
+          "hi": {
+            "int": "0"
+          }
+        }
+      ],
       "site": {
         "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_clone_allocates/test.rs",
         "line": 31,
@@ -493,6 +508,21 @@
               }
             }
           ]
+        }
+      ],
+      "method_bounds": [
+        {
+          "fun": "core::clone::Clone::clone",
+          "typ_args": [
+            "T"
+          ],
+          "label": "alloc",
+          "params": [
+            "verus_bound_self"
+          ],
+          "hi": {
+            "int": "0"
+          }
         }
       ],
       "site": {

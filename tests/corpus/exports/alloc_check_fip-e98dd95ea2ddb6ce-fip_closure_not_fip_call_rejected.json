@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -130,15 +130,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_not_fip_call_rejected/test.rs",
-                        "line": 34,
-                        "col": 5
-                      }
-                    }
+                    "int": "4"
                   }
                 }
               ],

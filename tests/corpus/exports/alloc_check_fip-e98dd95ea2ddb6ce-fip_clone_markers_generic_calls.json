@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -215,6 +215,21 @@
           "typ_args": [
             "T"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
             "line": 44,
@@ -313,6 +328,21 @@
               "typ_args": [
                 "T"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "T"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
                 "line": 49,
@@ -338,6 +368,21 @@
               ],
               "typ_args": [
                 "T"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "T"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",
@@ -436,6 +481,21 @@
           ],
           "typ_args": [
             "T"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_clone_markers_generic_calls/test.rs",

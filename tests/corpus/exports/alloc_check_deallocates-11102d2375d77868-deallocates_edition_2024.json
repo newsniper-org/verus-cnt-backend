@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -134,21 +134,7 @@
               "callee": {
                 "local": "f"
               },
-              "args": [
-                {
-                  "term": {
-                    "opaque": {
-                      "id": 2,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2024/test.rs",
-                        "line": 51,
-                        "col": 5
-                      }
-                    }
-                  }
-                }
-              ],
+              "args": [],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2024/test.rs",
                 "line": 51,
@@ -352,7 +338,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 2,
                       "free_vars": [
                         "v"
                       ],
@@ -396,7 +382,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 4,
+                              "id": 3,
                               "free_vars": [
                                 "x"
                               ],
@@ -431,7 +417,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 5,
+                                  "id": 4,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -448,7 +434,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 6,
+                                        "id": 5,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -489,7 +475,7 @@
                             {
                               "term": {
                                 "opaque": {
-                                  "id": 7,
+                                  "id": 6,
                                   "free_vars": [
                                     "w"
                                   ],
@@ -533,7 +519,7 @@
                                     {
                                       "term": {
                                         "opaque": {
-                                          "id": 8,
+                                          "id": 7,
                                           "free_vars": [
                                             "y"
                                           ],
@@ -566,7 +552,7 @@
                                     "ite": [
                                       {
                                         "opaque": {
-                                          "id": 9,
+                                          "id": 8,
                                           "free_vars": [
                                             "tmp"
                                           ],
@@ -583,7 +569,7 @@
                                           "args": [
                                             {
                                               "opaque": {
-                                                "id": 10,
+                                                "id": 9,
                                                 "free_vars": [
                                                   "tmp"
                                                 ],
@@ -712,7 +698,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 10,
                       "free_vars": [
                         "VERUS_iter_init"
                       ],
@@ -751,7 +737,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 12,
+                      "id": 11,
                       "free_vars": [
                         "VERUS_exec_iter"
                       ],
@@ -834,7 +820,7 @@
                                 {
                                   "term": {
                                     "opaque": {
-                                      "id": 13,
+                                      "id": 12,
                                       "free_vars": [
                                         "VERUS_ghost_iter"
                                       ],
@@ -978,7 +964,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 14,
+                      "id": 13,
                       "free_vars": [
                         "v"
                       ],
@@ -1022,7 +1008,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 15,
+                              "id": 14,
                               "free_vars": [
                                 "x"
                               ],
@@ -1055,7 +1041,7 @@
                         "ite": [
                           {
                             "opaque": {
-                              "id": 16,
+                              "id": 15,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -1072,7 +1058,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 17,
+                                    "id": 16,
                                     "free_vars": [
                                       "tmp"
                                     ],
@@ -1195,7 +1181,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 18,
+                      "id": 17,
                       "free_vars": [
                         "v"
                       ],
@@ -1242,7 +1228,7 @@
                         "ite": [
                           {
                             "opaque": {
-                              "id": 19,
+                              "id": 18,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -1259,7 +1245,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 20,
+                                    "id": 19,
                                     "free_vars": [
                                       "tmp"
                                     ],
@@ -1382,7 +1368,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 21,
+                      "id": 20,
                       "free_vars": [
                         "v"
                       ],
@@ -1426,7 +1412,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 22,
+                              "id": 21,
                               "free_vars": [
                                 "x"
                               ],
@@ -1459,7 +1445,7 @@
                         "ite": [
                           {
                             "opaque": {
-                              "id": 23,
+                              "id": 22,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -1476,7 +1462,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 24,
+                                    "id": 23,
                                     "free_vars": [
                                       "tmp"
                                     ],
@@ -1599,7 +1585,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 25,
+                      "id": 24,
                       "free_vars": [
                         "v"
                       ],
@@ -1640,7 +1626,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 26,
+                                "id": 25,
                                 "free_vars": [
                                   "tmp"
                                 ],
@@ -1678,7 +1664,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 27,
+                                "id": 26,
                                 "free_vars": [
                                   "tmp"
                                 ],
@@ -1796,7 +1782,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 28,
+                      "id": 27,
                       "free_vars": [
                         "v"
                       ],
@@ -1842,7 +1828,7 @@
                             {
                               "term": {
                                 "opaque": {
-                                  "id": 29,
+                                  "id": 28,
                                   "free_vars": [
                                     "x"
                                   ],
@@ -1870,7 +1856,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 30,
+                                  "id": 29,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -1887,7 +1873,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 31,
+                                        "id": 30,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -1932,7 +1918,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 32,
+                                  "id": 31,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -1949,7 +1935,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 33,
+                                        "id": 32,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -1985,7 +1971,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 34,
+                                  "id": 33,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -2002,7 +1988,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 35,
+                                        "id": 34,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -2127,7 +2113,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 36,
+                      "id": 35,
                       "free_vars": [
                         "v"
                       ],
@@ -2173,7 +2159,7 @@
                             {
                               "term": {
                                 "opaque": {
-                                  "id": 37,
+                                  "id": 36,
                                   "free_vars": [
                                     "x"
                                   ],
@@ -2209,7 +2195,7 @@
                         "ite": [
                           {
                             "opaque": {
-                              "id": 38,
+                              "id": 37,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -2226,7 +2212,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 39,
+                                    "id": 38,
                                     "free_vars": [
                                       "tmp"
                                     ],
@@ -2349,7 +2335,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 40,
+                      "id": 39,
                       "free_vars": [
                         "v"
                       ],
@@ -2395,7 +2381,7 @@
                             {
                               "term": {
                                 "opaque": {
-                                  "id": 41,
+                                  "id": 40,
                                   "free_vars": [
                                     "x"
                                   ],
@@ -2423,7 +2409,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 42,
+                                  "id": 41,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -2440,7 +2426,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 43,
+                                        "id": 42,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -2486,7 +2472,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 44,
+                                  "id": 43,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -2503,7 +2489,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 45,
+                                        "id": 44,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -2539,7 +2525,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 46,
+                                  "id": 45,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -2556,7 +2542,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 47,
+                                        "id": 46,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -2681,7 +2667,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 48,
+                      "id": 47,
                       "free_vars": [
                         "v"
                       ],
@@ -2725,7 +2711,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 49,
+                              "id": 48,
                               "free_vars": [
                                 "x"
                               ],
@@ -2758,7 +2744,7 @@
                         "ite": [
                           {
                             "opaque": {
-                              "id": 50,
+                              "id": 49,
                               "free_vars": [
                                 "tmp"
                               ],
@@ -2775,7 +2761,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 51,
+                                    "id": 50,
                                     "free_vars": [
                                       "tmp"
                                     ],
@@ -3014,7 +3000,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 52,
+                      "id": 51,
                       "free_vars": [
                         "tmp"
                       ],
@@ -3044,7 +3030,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 53,
+                        "id": 52,
                         "free_vars": [
                           "tmp"
                         ],
@@ -3077,7 +3063,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 54,
+                        "id": 53,
                         "free_vars": [
                           "a"
                         ],
@@ -3290,7 +3276,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 55,
+                          "id": 54,
                           "free_vars": [
                             "tmp"
                           ],
@@ -3320,7 +3306,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 56,
+                            "id": 55,
                             "free_vars": [
                               "tmp"
                             ],
@@ -3464,7 +3450,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 57,
+                      "id": 56,
                       "free_vars": [
                         "tmp"
                       ],
@@ -3494,7 +3480,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 58,
+                        "id": 57,
                         "free_vars": [
                           "tmp"
                         ],
@@ -3527,7 +3513,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 59,
+                        "id": 58,
                         "free_vars": [
                           "a"
                         ],
@@ -3635,7 +3621,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 60,
+                            "id": 59,
                             "free_vars": [
                               "v"
                             ],
@@ -3690,7 +3676,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 61,
+                          "id": 60,
                           "free_vars": [
                             "v"
                           ],
@@ -3736,7 +3722,7 @@
                                 {
                                   "term": {
                                     "opaque": {
-                                      "id": 62,
+                                      "id": 61,
                                       "free_vars": [
                                         "x"
                                       ],
@@ -3764,7 +3750,7 @@
                                 "ite": [
                                   {
                                     "opaque": {
-                                      "id": 63,
+                                      "id": 62,
                                       "free_vars": [
                                         "tmp"
                                       ],
@@ -3781,7 +3767,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 64,
+                                            "id": 63,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -3826,7 +3812,7 @@
                                 "ite": [
                                   {
                                     "opaque": {
-                                      "id": 65,
+                                      "id": 64,
                                       "free_vars": [
                                         "tmp"
                                       ],
@@ -3843,7 +3829,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 66,
+                                            "id": 65,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -3879,7 +3865,7 @@
                                 "ite": [
                                   {
                                     "opaque": {
-                                      "id": 67,
+                                      "id": 66,
                                       "free_vars": [
                                         "tmp"
                                       ],
@@ -3896,7 +3882,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 68,
+                                            "id": 67,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -4370,7 +4356,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 69,
+                      "id": 68,
                       "free_vars": [
                         "self"
                       ],
@@ -4398,7 +4384,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 70,
+                      "id": 69,
                       "free_vars": [
                         "self"
                       ],
@@ -4437,7 +4423,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 72,
+                      "id": 71,
                       "free_vars": [
                         "self"
                       ],
@@ -4469,7 +4455,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 71,
+                  "id": 70,
                   "free_vars": [
                     "self"
                   ],

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -226,6 +226,21 @@
               "typ_args": [
                 "u32"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "u32"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_level_is_lowest/test.rs",
                 "line": 48,
@@ -261,6 +276,21 @@
               ],
               "typ_args": [
                 "test_crate::F"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "test_crate::F"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_level_is_lowest/test.rs",
@@ -357,6 +387,21 @@
           "typ_args": [
             "test_crate::Q"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::Q"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_level_is_lowest/test.rs",
             "line": 57,
@@ -449,6 +494,21 @@
           ],
           "typ_args": [
             "test_crate::Q"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::Q"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_level_is_lowest/test.rs",

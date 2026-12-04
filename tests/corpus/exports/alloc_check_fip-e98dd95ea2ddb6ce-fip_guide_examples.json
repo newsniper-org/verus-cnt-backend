@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -265,6 +265,23 @@
           "resolved_typ_args": [
             "T",
             "T"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "&T",
+                "&T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_guide_examples/test.rs",
@@ -724,6 +741,23 @@
                 "T",
                 "T"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::cmp::PartialOrd::lt",
+                  "typ_args": [
+                    "&T",
+                    "&T"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a",
+                    "b"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_guide_examples/test.rs",
                 "line": 103,
@@ -863,6 +897,23 @@
           "resolved_typ_args": [
             "T",
             "T"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::PartialOrd::lt",
+              "typ_args": [
+                "&T",
+                "&T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_guide_examples/test.rs",

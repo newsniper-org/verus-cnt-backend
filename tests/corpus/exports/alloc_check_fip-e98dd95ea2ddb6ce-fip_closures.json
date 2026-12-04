@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -210,17 +210,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [
-                    "x"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
-                    "line": 39,
-                    "col": 5
-                  }
-                }
+                "var": "x"
               }
             }
           ],
@@ -344,7 +334,7 @@
               },
               {
                 "opaque": {
-                  "id": 2,
+                  "id": 1,
                   "free_vars": [
                     "x"
                   ],
@@ -365,7 +355,7 @@
         },
         {
           "opaque": {
-            "id": 3,
+            "id": 2,
             "free_vars": [
               "g",
               "y"
@@ -394,7 +384,7 @@
         },
         {
           "opaque": {
-            "id": 4,
+            "id": 3,
             "free_vars": [
               "g",
               "y"
@@ -408,7 +398,7 @@
         },
         {
           "opaque": {
-            "id": 5,
+            "id": 4,
             "free_vars": [
               "g",
               "y"
@@ -436,17 +426,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 6,
-                      "free_vars": [
-                        "x"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
-                        "line": 53,
-                        "col": 13
-                      }
-                    }
+                    "var": "x"
                   }
                 }
               ],
@@ -467,14 +447,14 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 5,
                       "free_vars": [
                         "y"
                       ],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
                         "line": 54,
-                        "col": 5
+                        "col": 7
                       }
                     }
                   }
@@ -600,7 +580,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 7,
                       "free_vars": [
                         "inc"
                       ],
@@ -638,15 +618,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 10,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closures/test.rs",
-                        "line": 63,
-                        "col": 13
-                      }
-                    }
+                    "int": "4"
                   }
                 }
               ],
@@ -670,7 +642,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 8,
                       "free_vars": [
                         "a"
                       ],
@@ -685,7 +657,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 12,
+                      "id": 9,
                       "free_vars": [
                         "b"
                       ],
@@ -718,7 +690,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 13,
+                      "id": 10,
                       "free_vars": [
                         "a",
                         "b"
@@ -734,7 +706,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 14,
+                      "id": 11,
                       "free_vars": [
                         "c"
                       ],
@@ -951,7 +923,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 8,
+                  "id": 6,
                   "free_vars": [
                     "y"
                   ],

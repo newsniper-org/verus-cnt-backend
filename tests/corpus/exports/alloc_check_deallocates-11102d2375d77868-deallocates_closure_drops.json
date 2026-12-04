@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -239,17 +239,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [
-                    "x"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
-                    "line": 70,
-                    "col": 5
-                  }
-                }
+                "var": "x"
               }
             }
           ],
@@ -357,7 +347,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "x"
                       ],
@@ -493,7 +483,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 2,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -634,7 +624,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 3,
                       "free_vars": [
                         "g"
                       ],
@@ -778,7 +768,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 4,
                       "free_vars": [
                         "k"
                       ],
@@ -896,15 +886,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 6,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
-                        "line": 61,
-                        "col": 13
-                      }
-                    }
+                    "int": "1"
                   }
                 }
               ],
@@ -924,15 +906,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 7,
-                      "free_vars": [],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
-                        "line": 62,
-                        "col": 13
-                      }
-                    }
+                    "int": "2"
                   }
                 }
               ],
@@ -1037,7 +1011,7 @@
             {
               "term": {
                 "opaque": {
-                  "id": 8,
+                  "id": 5,
                   "free_vars": [],
                   "site": {
                     "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -1225,7 +1199,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 6,
                       "free_vars": [
                         "c"
                       ],
@@ -1643,7 +1617,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 10,
+                      "id": 7,
                       "free_vars": [
                         "a"
                       ],
@@ -1973,7 +1947,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 11,
+                      "id": 8,
                       "free_vars": [],
                       "site": {
                         "file": "vstd/std_specs/option.rs",
@@ -2289,7 +2263,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 12,
+          "id": 9,
           "free_vars": [
             "option"
           ],
@@ -2308,7 +2282,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 13,
+          "id": 10,
           "free_vars": [
             "option"
           ],

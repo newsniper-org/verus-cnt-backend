@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.0",
+  "version": "2.1",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -227,6 +227,21 @@
           "typ_args": [
             "T"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
             "line": 34,
@@ -332,6 +347,21 @@
               "typ_args": [
                 "u32"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "u32"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
                 "line": 54,
@@ -367,6 +397,21 @@
               ],
               "typ_args": [
                 "bool"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "bool"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -404,6 +449,21 @@
               "typ_args": [
                 "test_crate::C"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "test_crate::C"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
                 "line": 54,
@@ -439,6 +499,21 @@
               ],
               "typ_args": [
                 "f64"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "f64"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -541,6 +616,21 @@
           "resolved_typ_args": [
             "T"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::E<T>"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
             "line": 64,
@@ -634,6 +724,21 @@
           ],
           "resolved_typ_args": [
             "u8"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::E<u8>"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
@@ -855,6 +960,21 @@
           ],
           "typ_args": [
             "test_crate::P"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::P"
+              ],
+              "label": "alloc",
+              "params": [
+                "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
