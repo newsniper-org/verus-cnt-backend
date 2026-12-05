@@ -204,6 +204,18 @@ impl<'a> Checker<'a> {
         if let Some(v) = self.given.get(&key) {
             return Some(*v);
         }
+        // a boolean `g::<..>()` whose value the export gives (as the bound 1 or 0 of the
+        // application)
+        if let Term::App { args, .. } = c
+            && args.is_empty()
+            && let Some(k) = lin::app_typ_key(c)
+        {
+            match self.app_typ_bounds(&k) {
+                (Some(1), Some(1)) => return Some(true),
+                (Some(0), Some(0)) => return Some(false),
+                _ => {}
+            }
+        }
         if self.loop_depth > 0 && key.contains("\"opaque\"") {
             return None;
         }
@@ -247,17 +259,22 @@ impl<'a> Checker<'a> {
                 else {
                     return (None, None);
                 };
-                let global = self
-                    .app_bounds
-                    .global
-                    .get(&k)
-                    .copied()
-                    .unwrap_or((None, None));
-                match self.app_bounds.local.get(&self.cur).and_then(|m| m.get(&k)) {
-                    Some(l) => meet(global, *l),
-                    None => global,
-                }
+                self.app_typ_bounds(&k)
             }
+        }
+    }
+
+    /// The bounds that the export gives an application (by [`lin::app_typ_key`])
+    fn app_typ_bounds(&self, k: &str) -> (Option<i128>, Option<i128>) {
+        let global = self
+            .app_bounds
+            .global
+            .get(k)
+            .copied()
+            .unwrap_or((None, None));
+        match self.app_bounds.local.get(&self.cur).and_then(|m| m.get(k)) {
+            Some(l) => meet(global, *l),
+            None => global,
         }
     }
 

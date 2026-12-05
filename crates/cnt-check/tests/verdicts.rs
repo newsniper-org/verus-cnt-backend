@@ -858,3 +858,33 @@ fn a_loop_exit_bound_is_not_used_where_it_does_not_apply() {
     let r = check(&ex);
     assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
 }
+
+/// `flagged::<T>()` allocates `if flag::<T>() { 0 } else { 1 }`; `f` calls it at `X`, with the
+/// export giving `flag::<X>()` the value `flag` (as the application's bound 1 or 0) or none
+fn flag_export(flag: Option<bool>) -> Exchange {
+    let app = json!({ "app": { "fun": "flag", "args": [], "typ_args": ["T"] } });
+    let mut callee = fun("flagged", &[], ite(app, int(0), int(1)), None);
+    callee["typ_params"] = json!(["T"]);
+    let mut c = call("flagged", vec![]);
+    c["call"]["typ_args"] = json!(["X"]);
+    if let Some(v) = flag {
+        let n = if v { "1" } else { "0" };
+        c["call"]["app_bounds"] =
+            json!([{ "fun": "flag", "typ_args": ["X"], "bound": { "lo": n, "hi": n } }]);
+    }
+    let mut ex = export(vec![fun("f", &[], int(0), Some(seq(vec![c])))]);
+    let callee: cnt_exchange::FunctionRec = serde_json::from_value(callee).unwrap();
+    ex.external_functions.push(callee);
+    ex
+}
+
+#[test]
+fn a_boolean_application_that_the_export_decides_is_a_condition() {
+    let r = check(&flag_export(Some(true)));
+    assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+    // (`flagged` may then allocate 1, more than `f`'s bound)
+    let r = check(&flag_export(Some(false)));
+    assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+    let r = check(&flag_export(None));
+    assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+}

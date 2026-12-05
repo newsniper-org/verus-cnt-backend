@@ -103,7 +103,8 @@ pub fn subst_typs(t: &Term, tmap: &HashMap<String, String>) -> Term {
             }
         };
         for ch in s.chars() {
-            if ch.is_alphanumeric() || ch == '_' {
+            // (`%` is part of a name: a trait's `Self%`)
+            if ch.is_alphanumeric() || ch == '_' || ch == '%' {
                 tok.push(ch);
             } else {
                 flush(&mut tok, &mut out);
