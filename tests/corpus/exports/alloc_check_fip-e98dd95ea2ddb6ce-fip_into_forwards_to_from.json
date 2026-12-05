@@ -259,6 +259,28 @@
           "resolved_typ_args": [
             "i32"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_allocates",
+              "typ_args": [
+                "i32"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "i32"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
             "line": 52,
@@ -417,6 +439,18 @@
               ],
               "resolved_typ_args": [
                 "T"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::clone::seq_clone_allocates",
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",

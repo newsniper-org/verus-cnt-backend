@@ -902,6 +902,18 @@
             "test_crate::C",
             "alloc::alloc::Global"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_allocates",
+              "typ_args": [
+                "test_crate::C"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_callbacks/test.rs",
             "line": 111,

@@ -343,6 +343,28 @@
             "u8",
             "alloc::alloc::Global"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_allocates",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
             "line": 41,

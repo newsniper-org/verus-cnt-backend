@@ -368,6 +368,28 @@
             "u8",
             "test_crate::Twice"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_allocates",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 64,
@@ -589,6 +611,28 @@
           "resolved_typ_args": [
             "u8",
             "test_crate::Twice"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_allocates",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",

@@ -872,6 +872,18 @@
           "typ_args": [
             "test_crate::P"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_allocates",
+              "typ_args": [
+                "test_crate::P"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone/test.rs",
             "line": 83,
