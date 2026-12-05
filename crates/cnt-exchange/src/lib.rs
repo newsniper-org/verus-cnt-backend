@@ -260,6 +260,9 @@ pub enum Body {
 pub struct Arm {
     pub guard: Term,
     pub body: Body,
+    /// A condition that holds exactly when this arm runs (format 2.5)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub taken: Option<Term>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -312,6 +315,9 @@ pub struct CallRec {
     /// 2.3)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub closure: Option<String>,
+    /// For each argument (where any is one): the closure that it is, by id (format 2.5)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub arg_closures: Vec<Option<String>>,
     pub site: Site,
     /// The callee is the allocator runtime's code or `encapsulates` an allocator: each call is
     /// a source of the counted events

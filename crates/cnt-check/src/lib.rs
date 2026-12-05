@@ -25,6 +25,10 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 /// At most this many conditions are split into cases (2^n runs of a function's body)
 pub const MAX_SPLIT: usize = 6;
 
+/// How a counter of a closure that a call passes is named while the callee's bound is renamed
+/// to the caller (the closure's id follows)
+const CLOSURE_PREFIX: &str = "<closure>";
+
 /// The labels that V2 checks
 pub const LABELS: [&str; 2] = ["alloc", "dealloc"];
 
@@ -197,6 +201,18 @@ impl<'a> Checker<'a> {
         if let Term::Not(x) = c {
             return self.cond_value(x).map(|v| !v);
         }
+        // (every operand is looked at, so that the case split meets each condition in it)
+        if let Term::And(xs) | Term::Or(xs) = c {
+            let is_and = matches!(c, Term::And(_));
+            let vs: Vec<Option<bool>> = xs.iter().map(|x| self.cond_value(x)).collect();
+            if vs.iter().any(|v| *v == Some(!is_and)) {
+                return Some(!is_and);
+            }
+            if vs.iter().all(|v| *v == Some(is_and)) {
+                return Some(is_and);
+            }
+            return None;
+        }
         if let Some(v) = lin::const_bool(c) {
             return Some(v);
         }
@@ -367,6 +383,7 @@ impl<'a> Checker<'a> {
         &mut self,
         callee: &FunctionRec,
         args: &[Arg],
+        arg_closures: &[Option<String>],
         typ_args: &[String],
         label: &str,
     ) -> Cost {
@@ -377,7 +394,7 @@ impl<'a> Checker<'a> {
             params: &callee.params,
             row: &callee.row,
         };
-        self.call_row(&callee, args, typ_args, label)
+        self.call_row(&callee, args, arg_closures, typ_args, label)
     }
 
     /// A call of `callee` (a function or a closure) on `args`
@@ -385,6 +402,7 @@ impl<'a> Checker<'a> {
         &mut self,
         callee: &CalleeRow,
         args: &[Arg],
+        arg_closures: &[Option<String>],
         typ_args: &[String],
         label: &str,
     ) -> Cost {
@@ -424,10 +442,15 @@ impl<'a> Checker<'a> {
             },
         };
         let mut map: HashMap<&str, Term> = HashMap::new();
-        for (p, a) in callee.params.iter().zip(args.iter()) {
-            let t = match a {
-                Arg::Graded(g) => Term::Var(g.clone()),
-                Arg::Term(t) => t.clone(),
+        for (i, (p, a)) in callee.params.iter().zip(args.iter()).enumerate() {
+            let t = match (a, arg_closures.get(i).and_then(|c| c.as_ref())) {
+                // (a closure passed as the argument: its counters are named after it, and
+                // `closure_counters` gives them the closure's own bounds)
+                (_, Some(id)) if self.closures.contains_key(id.as_str()) => {
+                    Term::Var(format!("{CLOSURE_PREFIX}{id}"))
+                }
+                (Arg::Graded(g), _) => Term::Var(g.clone()),
+                (Arg::Term(t), _) => t.clone(),
             };
             map.insert(p.name.as_str(), t);
         }
@@ -467,12 +490,16 @@ impl<'a> Checker<'a> {
             go(t, &map)
         };
         let lo = subst_typs(&rename(&lo), &tmap);
+        let lo = self.closure_counters(&lo, false).unwrap_or(lo);
         let what = format!("the bound of `{}`", callee.id);
         let lo = match self.bounds(&lo, &what) {
             Some((l, _)) => l,
             None => Lower::zero(),
         };
-        let hi = match hi.map(|h| subst_typs(&rename(&h), &tmap)) {
+        let hi = match hi.map(|h| {
+            let h = subst_typs(&rename(&h), &tmap);
+            self.closure_counters(&h, true).unwrap_or(h)
+        }) {
             None => {
                 self.give_up(format!("`{}` has no upper bound", callee.id));
                 Upper::Inf
@@ -483,6 +510,69 @@ impl<'a> Checker<'a> {
             },
         };
         Cost::exact(lo, hi)
+    }
+
+    /// `t` (a callee's bound, renamed to the caller) with the counters of a closure that the
+    /// caller passed replaced by that closure's own bound for them, its parameters being the
+    /// counter's arguments: in an upper bound (`hi`), the closure's upper bound where the counter
+    /// counts positively and its lower bound where negatively; the other way round in a lower
+    /// bound. `call_<label>` (the bound that the call states) is the closure's upper bound.
+    /// None where a counter is anywhere else (a condition, a product with a non-constant), or
+    /// the closure states no such bound: then `t` stays as it is.
+    fn closure_counters(&self, t: &Term, hi: bool) -> Option<Term> {
+        fn has(t: &Term) -> bool {
+            serde_json::to_string(t).is_ok_and(|s| s.contains(CLOSURE_PREFIX))
+        }
+        if !has(t) {
+            return Some(t.clone());
+        }
+        let row_of = |label: &str, row: &RowVar, upper: bool| -> Option<Term> {
+            let id = row.param.strip_prefix(CLOSURE_PREFIX)?;
+            let cl = self.closures.get(id)?;
+            if cl.params.len() != row.args.len() {
+                return None;
+            }
+            let (lo, hi) = row_terms(&cl.row, label)?;
+            let b = if upper { hi? } else { lo };
+            let map: HashMap<&str, Term> = cl
+                .params
+                .iter()
+                .map(|p| p.name.as_str())
+                .zip(row.args.iter().cloned())
+                .collect();
+            let b = subst(&b, &map);
+            (!has(&b)).then_some(b)
+        };
+        match t {
+            Term::CallCount { label, row } => row_of(label, row, hi),
+            Term::CallBound { label, row } => row_of(label, row, true),
+            Term::Add(ts) => Some(Term::Add(
+                ts.iter()
+                    .map(|x| self.closure_counters(x, hi))
+                    .collect::<Option<_>>()?,
+            )),
+            Term::Sub(a, b) => Some(Term::Sub(
+                Box::new(self.closure_counters(a, hi)?),
+                Box::new(self.closure_counters(b, !hi)?),
+            )),
+            Term::Mul(a, b) => match (lin::const_int(a), lin::const_int(b)) {
+                (Some(k), _) if k >= 0 => Some(Term::Mul(
+                    a.clone(),
+                    Box::new(self.closure_counters(b, hi)?),
+                )),
+                (_, Some(k)) if k >= 0 => Some(Term::Mul(
+                    Box::new(self.closure_counters(a, hi)?),
+                    b.clone(),
+                )),
+                _ => None,
+            },
+            Term::Ite(c, a, b) if !has(c) => Some(Term::Ite(
+                c.clone(),
+                Box::new(self.closure_counters(a, hi)?),
+                Box::new(self.closure_counters(b, hi)?),
+            )),
+            _ => None,
+        }
     }
 
     /// An upper bound on `l` with each atom at its known bound (the upper one where its
@@ -575,9 +665,22 @@ impl<'a> Checker<'a> {
                 }
             }
             Body::Match { arms } => {
+                // an arm whose condition (`taken`) the current case decides: only that arm runs
+                // (true), or it does not (false)
+                let taken: Vec<Option<bool>> = arms
+                    .iter()
+                    .map(|a| a.taken.as_ref().and_then(|t| self.cond_value(t)))
+                    .collect();
+                let only = taken.iter().position(|t| *t == Some(true));
                 let mut it = arms
                     .iter()
-                    .map(|a| self.body(&a.body, label))
+                    .zip(taken.iter())
+                    .enumerate()
+                    .filter(|(i, (_, t))| match only {
+                        Some(j) => *i == j,
+                        None => **t != Some(false),
+                    })
+                    .map(|(_, (a, _))| self.body(&a.body, label))
                     .collect::<Vec<_>>()
                     .into_iter();
                 let Some(mut c) = it.next() else {
@@ -688,7 +791,9 @@ impl<'a> Checker<'a> {
                         (None, d) => d.map(|d| (d, &c.typ_args)),
                     };
                     match rec {
-                        Some((rec, typs)) => self.call_fun(rec, &c.args, typs, label),
+                        Some((rec, typs)) => {
+                            self.call_fun(rec, &c.args, &c.arg_closures, typs, label)
+                        }
                         None => {
                             self.give_up(format!("no record of `{id}`"));
                             Cost::exact(Lower::zero(), Upper::Inf)
@@ -728,7 +833,7 @@ impl<'a> Checker<'a> {
                         params: &cl.params,
                         row: &cl.row,
                     };
-                    self.call_row(&callee, &c.args, &[], label)
+                    self.call_row(&callee, &c.args, &c.arg_closures, &[], label)
                 }
                 Callee::Local(x) => {
                     self.give_up(format!("call of the local function value `{x}`"));

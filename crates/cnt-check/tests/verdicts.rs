@@ -888,3 +888,77 @@ fn a_boolean_application_that_the_export_decides_is_a_condition() {
     let r = check(&flag_export(None));
     assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
 }
+
+#[test]
+fn a_match_arm_condition_selects_the_arm() {
+    // `match .. { arm A => alloc_one(), _ => {} }` then a charge of 1 unless arm A ran (a drop
+    // flag cleared by a move in arm A): within 1 only when the arms carry their conditions
+    let a = json!({ "opaque": { "id": 0, "free_vars": ["match_arm"],
+        "site": { "file": "test.rs", "line": 1, "col": 1 } } });
+    let not_a = json!({ "not": a.clone() });
+    let ex_with = |taken: bool| {
+        let mut arms = json!([
+            { "guard": { "bool": true }, "body": call("alloc_one", vec![]) },
+            { "guard": { "bool": true }, "body": seq(vec![]) }
+        ]);
+        if taken {
+            arms[0]["taken"] = a.clone();
+            arms[1]["taken"] = not_a.clone();
+        }
+        let flag = json!({ "and": [not_a.clone(), { "bool": true }] });
+        export(vec![fun(
+            "f",
+            &[],
+            int(1),
+            Some(seq(vec![
+                json!({ "match": { "arms": arms } }),
+                charge(ite(flag, int(1), int(0))),
+            ])),
+        )])
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with(true)), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with(false)), "f"), Verdict::Proved);
+}
+
+#[test]
+fn a_closure_argument_bounds_the_callee_counter() {
+    // `apply(f)` allocates `call_allocations(f, (2,))`; `g` passes `|y| allocates y { .. }`:
+    // within 2, not within 1, and nothing without the closure's name
+    let closure = json!({
+        "id": "g@c", "params": [{ "name": "y", "index": 0, "mode": "exec", "typ": "u64",
+            "callable": false, "grade": null }],
+        "captures": [], "row": row(var("y")),
+        "site": { "file": "test.rs", "line": 1, "col": 1 },
+        "body": { "seq": [] }
+    });
+    let count =
+        json!({ "call_count": { "label": "alloc", "row": { "param": "f", "args": [int(2)] } } });
+    let ex_with = |bound: i64, name: Option<&str>| {
+        let mut apply = fun("apply", &["f"], count.clone(), None);
+        apply["params"][0]["callable"] = json!(true);
+        let mut c = call(
+            "apply",
+            vec![json!({ "opaque": { "id": 0, "free_vars": [],
+            "site": { "file": "test.rs", "line": 1, "col": 1 } } })],
+        );
+        if let Some(n) = name {
+            c["call"]["arg_closures"] = json!([n]);
+        }
+        let mut ex = raw_export(vec![fun("g", &[], int(bound), Some(c))]);
+        ex["closures"] = json!([closure.clone()]);
+        ex["external_functions"].as_array_mut().unwrap().push(apply);
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(
+        alloc_verdict(&check(&ex_with(2, Some("g@c"))), "g"),
+        Verdict::Proved
+    );
+    assert_ne!(
+        alloc_verdict(&check(&ex_with(1, Some("g@c"))), "g"),
+        Verdict::Proved
+    );
+    assert_ne!(
+        alloc_verdict(&check(&ex_with(2, None)), "g"),
+        Verdict::Proved
+    );
+}
