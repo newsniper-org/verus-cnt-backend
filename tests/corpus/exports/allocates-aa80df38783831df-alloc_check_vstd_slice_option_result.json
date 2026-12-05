@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -171,29 +171,31 @@
           ]
         },
         {
-          "opaque": {
-            "id": 1,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_slice_option_result/test.rs",
-              "line": 34,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         },
         {
-          "opaque": {
-            "id": 2,
-            "free_vars": [
-              "r"
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "r"
+              }
             ],
-            "site": {
-              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_slice_option_result/test.rs",
-              "line": 35,
-              "col": 9
-            }
+            "typ_args": [
+              "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
+            ]
           }
         }
       ],
@@ -216,7 +218,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [
                         "s"
                       ],
@@ -315,7 +317,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 2,
                       "free_vars": [
                         "s"
                       ],
@@ -343,7 +345,7 @@
             "if": {
               "cond": {
                 "opaque": {
-                  "id": 5,
+                  "id": 3,
                   "free_vars": [
                     "s"
                   ],
@@ -371,7 +373,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 6,
+                              "id": 4,
                               "free_vars": [
                                 "s"
                               ],
@@ -407,7 +409,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 7,
+                              "id": 5,
                               "free_vars": [
                                 "s"
                               ],
@@ -473,7 +475,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 6,
                       "free_vars": [
                         "s"
                       ],
@@ -843,15 +845,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 9,
-            "free_vars": [
-              "option"
-            ],
-            "site": {
-              "file": "vstd/std_specs/option.rs",
-              "line": 174,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "option"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -939,16 +943,16 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 10,
-            "free_vars": [
-              "result"
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "result"
+              }
             ],
-            "site": {
-              "file": "vstd/std_specs/result.rs",
-              "line": 193,
-              "col": 9
-            }
+            "typ_args": [
+              "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
+            ]
           }
         }
       ],
@@ -1304,7 +1308,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 11,
+                            "id": 7,
                             "free_vars": [
                               "slice"
                             ],
@@ -1348,7 +1352,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 12,
+                            "id": 8,
                             "free_vars": [
                               "slice"
                             ],

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -2088,6 +2088,10 @@
               ],
               "typ_args": [
                 "crate::anonymous_closure%27"
+              ],
+              "arg_closures": [
+                "test_crate::use_apply@<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16",
+                null
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",

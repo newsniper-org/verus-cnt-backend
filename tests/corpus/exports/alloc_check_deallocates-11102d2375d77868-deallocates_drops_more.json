@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1263,17 +1263,7 @@
                           "amount": {
                             "ite": [
                               {
-                                "opaque": {
-                                  "id": 7,
-                                  "free_vars": [
-                                    "tmp"
-                                  ],
-                                  "site": {
-                                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_more/test.rs",
-                                    "line": 49,
-                                    "col": 9
-                                  }
-                                }
+                                "bool": false
                               },
                               {
                                 "app": {
@@ -1281,7 +1271,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 8,
+                                        "id": 7,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -1357,7 +1347,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 9,
+                        "id": 8,
                         "free_vars": [
                           "x"
                         ],

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -382,6 +382,19 @@
                       },
                       "is_alloc_source": false
                     }
+                  },
+                  "taken": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "match_arm"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                        "line": 47,
+                        "col": 42
+                      }
+                    }
                   }
                 },
                 {
@@ -390,6 +403,21 @@
                   },
                   "body": {
                     "seq": []
+                  },
+                  "taken": {
+                    "not": {
+                      "opaque": {
+                        "id": 3,
+                        "free_vars": [
+                          "match_arm"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                          "line": 47,
+                          "col": 42
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -403,30 +431,49 @@
                   {
                     "and": [
                       {
-                        "opaque": {
-                          "id": 3,
-                          "free_vars": [
-                            "drop_flag"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 46,
-                            "col": 51
+                        "not": {
+                          "opaque": {
+                            "id": 3,
+                            "free_vars": [
+                              "match_arm"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                              "line": 47,
+                              "col": 42
+                            }
                           }
                         }
                       },
                       {
-                        "opaque": {
-                          "id": 4,
-                          "free_vars": [
-                            "tmp"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 46,
-                            "col": 51
+                        "or": [
+                          {
+                            "opaque": {
+                              "id": 3,
+                              "free_vars": [
+                                "match_arm"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                                "line": 47,
+                                "col": 42
+                              }
+                            }
+                          },
+                          {
+                            "opaque": {
+                              "id": 5,
+                              "free_vars": [
+                                "unknown"
+                              ],
+                              "site": {
+                                "file": "",
+                                "line": 0,
+                                "col": 0
+                              }
+                            }
                           }
-                        }
+                        ]
                       }
                     ]
                   },
@@ -436,7 +483,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 5,
+                            "id": 6,
                             "free_vars": [
                               "tmp"
                             ],
@@ -555,7 +602,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 7,
                       "free_vars": [
                         "v"
                       ],
@@ -599,7 +646,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 7,
+                              "id": 8,
                               "free_vars": [
                                 "x"
                               ],
@@ -619,6 +666,19 @@
                       },
                       "is_alloc_source": false
                     }
+                  },
+                  "taken": {
+                    "opaque": {
+                      "id": 9,
+                      "free_vars": [
+                        "match_arm"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                        "line": 34,
+                        "col": 30
+                      }
+                    }
                   }
                 },
                 {
@@ -627,6 +687,21 @@
                   },
                   "body": {
                     "seq": []
+                  },
+                  "taken": {
+                    "not": {
+                      "opaque": {
+                        "id": 9,
+                        "free_vars": [
+                          "match_arm"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                          "line": 34,
+                          "col": 30
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -640,15 +715,17 @@
                   {
                     "and": [
                       {
-                        "opaque": {
-                          "id": 8,
-                          "free_vars": [
-                            "drop_flag"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 33,
-                            "col": 52
+                        "not": {
+                          "opaque": {
+                            "id": 9,
+                            "free_vars": [
+                              "match_arm"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                              "line": 34,
+                              "col": 30
+                            }
                           }
                         }
                       },
@@ -656,12 +733,12 @@
                         "opaque": {
                           "id": 9,
                           "free_vars": [
-                            "tmp"
+                            "match_arm"
                           ],
                           "site": {
                             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 33,
-                            "col": 52
+                            "line": 34,
+                            "col": 30
                           }
                         }
                       }
@@ -856,6 +933,19 @@
                       },
                       "is_alloc_source": false
                     }
+                  },
+                  "taken": {
+                    "opaque": {
+                      "id": 13,
+                      "free_vars": [
+                        "match_arm"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                        "line": 38,
+                        "col": 38
+                      }
+                    }
                   }
                 },
                 {
@@ -864,6 +954,21 @@
                   },
                   "body": {
                     "seq": []
+                  },
+                  "taken": {
+                    "not": {
+                      "opaque": {
+                        "id": 13,
+                        "free_vars": [
+                          "match_arm"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                          "line": 38,
+                          "col": 38
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -877,30 +982,49 @@
                   {
                     "and": [
                       {
-                        "opaque": {
-                          "id": 13,
-                          "free_vars": [
-                            "drop_flag"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 37,
-                            "col": 61
+                        "not": {
+                          "opaque": {
+                            "id": 13,
+                            "free_vars": [
+                              "match_arm"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                              "line": 38,
+                              "col": 38
+                            }
                           }
                         }
                       },
                       {
-                        "opaque": {
-                          "id": 14,
-                          "free_vars": [
-                            "tmp"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 37,
-                            "col": 61
+                        "or": [
+                          {
+                            "opaque": {
+                              "id": 13,
+                              "free_vars": [
+                                "match_arm"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                                "line": 38,
+                                "col": 38
+                              }
+                            }
+                          },
+                          {
+                            "opaque": {
+                              "id": 15,
+                              "free_vars": [
+                                "unknown"
+                              ],
+                              "site": {
+                                "file": "",
+                                "line": 0,
+                                "col": 0
+                              }
+                            }
                           }
-                        }
+                        ]
                       }
                     ]
                   },
@@ -910,7 +1034,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 15,
+                            "id": 16,
                             "free_vars": [
                               "tmp"
                             ],
@@ -1029,7 +1153,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 16,
+                      "id": 17,
                       "free_vars": [
                         "v"
                       ],
@@ -1073,7 +1197,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 17,
+                              "id": 18,
                               "free_vars": [
                                 "x"
                               ],
@@ -1093,6 +1217,19 @@
                       },
                       "is_alloc_source": false
                     }
+                  },
+                  "taken": {
+                    "opaque": {
+                      "id": 19,
+                      "free_vars": [
+                        "match_arm"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                        "line": 43,
+                        "col": 35
+                      }
+                    }
                   }
                 },
                 {
@@ -1101,6 +1238,21 @@
                   },
                   "body": {
                     "seq": []
+                  },
+                  "taken": {
+                    "not": {
+                      "opaque": {
+                        "id": 19,
+                        "free_vars": [
+                          "match_arm"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                          "line": 43,
+                          "col": 35
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1114,30 +1266,49 @@
                   {
                     "and": [
                       {
-                        "opaque": {
-                          "id": 18,
-                          "free_vars": [
-                            "drop_flag"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 42,
-                            "col": 66
+                        "not": {
+                          "opaque": {
+                            "id": 19,
+                            "free_vars": [
+                              "match_arm"
+                            ],
+                            "site": {
+                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                              "line": 43,
+                              "col": 35
+                            }
                           }
                         }
                       },
                       {
-                        "opaque": {
-                          "id": 19,
-                          "free_vars": [
-                            "tmp"
-                          ],
-                          "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                            "line": 42,
-                            "col": 66
+                        "or": [
+                          {
+                            "opaque": {
+                              "id": 19,
+                              "free_vars": [
+                                "match_arm"
+                              ],
+                              "site": {
+                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                                "line": 43,
+                                "col": 35
+                              }
+                            }
+                          },
+                          {
+                            "opaque": {
+                              "id": 21,
+                              "free_vars": [
+                                "unknown"
+                              ],
+                              "site": {
+                                "file": "",
+                                "line": 0,
+                                "col": 0
+                              }
+                            }
                           }
-                        }
+                        ]
                       }
                     ]
                   },
@@ -1147,7 +1318,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 20,
+                            "id": 22,
                             "free_vars": [
                               "tmp"
                             ],
@@ -1182,17 +1353,34 @@
               "amount": {
                 "ite": [
                   {
-                    "opaque": {
-                      "id": 21,
-                      "free_vars": [
-                        "tmp"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
-                        "line": 42,
-                        "col": 66
+                    "or": [
+                      {
+                        "opaque": {
+                          "id": 19,
+                          "free_vars": [
+                            "match_arm"
+                          ],
+                          "site": {
+                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_fails/test.rs",
+                            "line": 43,
+                            "col": 35
+                          }
+                        }
+                      },
+                      {
+                        "opaque": {
+                          "id": 21,
+                          "free_vars": [
+                            "unknown"
+                          ],
+                          "site": {
+                            "file": "",
+                            "line": 0,
+                            "col": 0
+                          }
+                        }
                       }
-                    }
+                    ]
                   },
                   {
                     "app": {
@@ -1200,7 +1388,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 22,
+                            "id": 23,
                             "free_vars": [
                               "tmp"
                             ],

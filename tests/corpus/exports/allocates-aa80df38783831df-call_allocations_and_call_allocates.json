@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -362,6 +362,10 @@
               "typ_args": [
                 "crate::anonymous_closure%12"
               ],
+              "arg_closures": [
+                "test_crate::use_it@<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13",
+                null
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                 "line": 53,
@@ -400,6 +404,10 @@
               ],
               "typ_args": [
                 "FnDef(test_crate::zero)"
+              ],
+              "arg_closures": [
+                "fn:test_crate::zero",
+                null
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",

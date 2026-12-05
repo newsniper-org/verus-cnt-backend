@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -234,6 +234,19 @@
                         }
                       }
                     ]
+                  },
+                  "taken": {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "match_arm"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                        "line": 36,
+                        "col": 25
+                      }
+                    }
                   }
                 },
                 {
@@ -242,6 +255,21 @@
                   },
                   "body": {
                     "seq": []
+                  },
+                  "taken": {
+                    "not": {
+                      "opaque": {
+                        "id": 2,
+                        "free_vars": [
+                          "match_arm"
+                        ],
+                        "site": {
+                          "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                          "line": 36,
+                          "col": 25
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -491,7 +519,7 @@
             "eq": [
               {
                 "opaque": {
-                  "id": 2,
+                  "id": 3,
                   "free_vars": [
                     "ptr"
                   ],

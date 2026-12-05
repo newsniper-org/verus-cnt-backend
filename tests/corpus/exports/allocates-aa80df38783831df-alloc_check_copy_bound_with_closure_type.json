@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -148,6 +148,9 @@
               "typ_args": [
                 "crate::anonymous_closure%18"
               ],
+              "arg_closures": [
+                "test_crate::f@<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_bound_with_closure_type/test.rs:36:13"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_bound_with_closure_type/test.rs",
                 "line": 37,
@@ -258,6 +261,9 @@
               ],
               "typ_args": [
                 "crate::anonymous_closure%21"
+              ],
+              "arg_closures": [
+                "test_crate::g@<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_bound_with_closure_type/test.rs:40:13"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_bound_with_closure_type/test.rs",

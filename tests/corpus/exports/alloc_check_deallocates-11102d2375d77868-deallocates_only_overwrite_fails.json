@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1319,15 +1319,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 10,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

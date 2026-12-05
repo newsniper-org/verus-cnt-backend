@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -385,6 +385,10 @@
                   }
                 }
               ],
+              "arg_closures": [
+                null,
+                "test_crate::b1@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:33:11"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
                 "line": 33,
@@ -517,6 +521,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::b3@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:37:22"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -662,6 +670,10 @@
                   }
                 }
               ],
+              "arg_closures": [
+                null,
+                "test_crate::captures_copy@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:45:13"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
                 "line": 46,
@@ -805,6 +817,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::captures_ref@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:41:11"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -1049,6 +1065,10 @@
               }
             }
           ],
+          "arg_closures": [
+            null,
+            "fn:test_crate::id"
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
             "line": 55,
@@ -1241,6 +1261,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                "test_crate::use_apply@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs:74:13",
+                null
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops/test.rs",
@@ -2296,16 +2320,16 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 9,
-          "free_vars": [
-            "option"
+        "app": {
+          "fun": "is_variant",
+          "args": [
+            {
+              "var": "option"
+            }
           ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 136,
-            "col": 5
-          }
+          "typ_args": [
+            "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+          ]
         }
       }
     },
@@ -2315,15 +2339,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 10,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

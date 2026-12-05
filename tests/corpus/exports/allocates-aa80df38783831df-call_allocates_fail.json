@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -343,6 +343,10 @@
           ],
           "typ_args": [
             "FnDef(test_crate::one)"
+          ],
+          "arg_closures": [
+            "fn:test_crate::one",
+            null
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-call_allocates_fail/test.rs",

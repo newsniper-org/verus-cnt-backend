@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -131,15 +131,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 0,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
-              "line": 34,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -171,7 +173,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 0,
                       "free_vars": [
                         "c"
                       ],
@@ -200,6 +202,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::g1@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
@@ -283,15 +289,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 2,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
-              "line": 43,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -323,7 +331,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [
                         "c"
                       ],
@@ -352,6 +360,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::g2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
@@ -435,15 +447,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 4,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
-              "line": 52,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -475,7 +489,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 2,
                       "free_vars": [
                         "c"
                       ],
@@ -504,6 +518,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::g3@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
@@ -902,7 +920,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 6,
+                      "id": 3,
                       "free_vars": [
                         "a"
                       ],
@@ -1101,15 +1119,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 7,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

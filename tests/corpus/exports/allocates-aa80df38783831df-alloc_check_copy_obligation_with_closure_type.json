@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -147,6 +147,9 @@
               ],
               "typ_args": [
                 "crate::anonymous_closure%25"
+              ],
+              "arg_closures": [
+                "test_crate::f@<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_obligation_with_closure_type/test.rs:40:13"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_copy_obligation_with_closure_type/test.rs",

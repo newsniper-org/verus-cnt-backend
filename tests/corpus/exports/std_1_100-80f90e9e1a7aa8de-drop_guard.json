@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -158,6 +158,10 @@
               "typ_args": [
                 "u64",
                 "crate::anonymous_closure%9"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::f@<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31"
               ],
               "site": {
                 "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",

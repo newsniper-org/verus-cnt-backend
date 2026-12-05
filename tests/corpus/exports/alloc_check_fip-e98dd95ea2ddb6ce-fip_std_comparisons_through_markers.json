@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -3898,15 +3898,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 16,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }
@@ -3987,7 +3989,7 @@
           },
           {
             "opaque": {
-              "id": 17,
+              "id": 16,
               "free_vars": [
                 "x",
                 "y"
@@ -4036,7 +4038,7 @@
           },
           {
             "opaque": {
-              "id": 18,
+              "id": 17,
               "free_vars": [
                 "x",
                 "y"
@@ -4067,7 +4069,7 @@
                     "and": [
                       {
                         "opaque": {
-                          "id": 19,
+                          "id": 18,
                           "free_vars": [
                             "x",
                             "y"
@@ -4081,7 +4083,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 20,
+                          "id": 19,
                           "free_vars": [
                             "x",
                             "y"
@@ -4097,7 +4099,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 21,
+                      "id": 20,
                       "free_vars": [
                         "x",
                         "y",
@@ -4114,7 +4116,7 @@
               },
               {
                 "opaque": {
-                  "id": 22,
+                  "id": 21,
                   "free_vars": [
                     "x",
                     "y",
@@ -4181,7 +4183,7 @@
         "and": [
           {
             "opaque": {
-              "id": 23,
+              "id": 22,
               "free_vars": [
                 "x",
                 "y"
@@ -4195,7 +4197,7 @@
           },
           {
             "opaque": {
-              "id": 24,
+              "id": 23,
               "free_vars": [
                 "x",
                 "y",

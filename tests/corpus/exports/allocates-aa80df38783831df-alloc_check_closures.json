@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -552,6 +552,10 @@
                   }
                 }
               ],
+              "arg_closures": [
+                null,
+                "test_crate::pure_closure@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:61:11"
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
                 "line": 61,
@@ -895,6 +899,10 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::via_map@<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs:55:11"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closures/test.rs",
@@ -1803,15 +1811,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 10,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

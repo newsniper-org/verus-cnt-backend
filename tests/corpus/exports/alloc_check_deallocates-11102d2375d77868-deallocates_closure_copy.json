@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -831,6 +831,9 @@
                     "hi": "0"
                   }
                 }
+              ],
+              "arg_closures": [
+                "test_crate::generic_direct@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs:49:13"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_copy/test.rs",

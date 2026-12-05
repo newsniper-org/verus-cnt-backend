@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -327,6 +327,10 @@
                   }
                 }
               ],
+              "arg_closures": [
+                null,
+                "test_crate::caller_copy@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs:64:16"
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
                 "line": 64,
@@ -446,6 +450,10 @@
               ],
               "typ_args": [
                 "crate::anonymous_closure%14"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::caller_quiet@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs:60:19"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-handwritten_drop_marker_verus_spec_attr/test.rs",
@@ -681,46 +689,8 @@
                   ],
                   "bound": {
                     "lo": "0",
-                    "hi": null
+                    "hi": "0"
                   }
-                }
-              },
-              "origin": "implicit_drop"
-            }
-          },
-          {
-            "charge": {
-              "label": "rc_drop",
-              "amount": {
-                "app": {
-                  "fun": "vstd::cnt::drop_rc_drops",
-                  "args": [
-                    {
-                      "var": "f"
-                    }
-                  ],
-                  "typ_args": [
-                    "F"
-                  ]
-                }
-              },
-              "origin": "implicit_drop"
-            }
-          },
-          {
-            "charge": {
-              "label": "arc_drop",
-              "amount": {
-                "app": {
-                  "fun": "vstd::cnt::drop_arc_drops",
-                  "args": [
-                    {
-                      "var": "f"
-                    }
-                  ],
-                  "typ_args": [
-                    "F"
-                  ]
                 }
               },
               "origin": "implicit_drop"

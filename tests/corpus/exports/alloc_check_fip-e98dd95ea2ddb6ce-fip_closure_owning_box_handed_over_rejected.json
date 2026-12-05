@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -131,15 +131,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 0,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_rejected/test.rs",
-              "line": 34,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -171,7 +173,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 0,
                       "free_vars": [
                         "c"
                       ],
@@ -188,6 +190,10 @@
                 "u64",
                 "u64",
                 "crate::anonymous_closure%7"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::f@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_rejected/test.rs:36:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_rejected/test.rs",
@@ -586,7 +592,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "a"
                       ],
@@ -679,15 +685,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 3,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

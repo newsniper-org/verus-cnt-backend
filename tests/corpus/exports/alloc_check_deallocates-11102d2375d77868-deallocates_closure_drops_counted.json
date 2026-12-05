@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -360,15 +360,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 1,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
-              "line": 41,
-              "col": 14
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -400,7 +402,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "c"
                       ],
@@ -417,6 +419,10 @@
                 "u64",
                 "u64",
                 "crate::anonymous_closure%9"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::owns_box@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs:44:13"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_closure_drops_counted/test.rs",
@@ -838,7 +844,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 3,
+                      "id": 2,
                       "free_vars": [
                         "a"
                       ],
@@ -929,15 +935,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 4,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -392,6 +392,9 @@
               ],
               "typ_args": [
                 "crate::anonymous_closure%23"
+              ],
+              "arg_closures": [
+                "test_crate::caller@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs:80:14"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_bounded_closure_ok/test.rs",

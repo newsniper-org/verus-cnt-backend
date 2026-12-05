@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -248,6 +248,10 @@
                 "core::slice::iter::Iter<u8>",
                 "u8",
                 "crate::anonymous_closure%7"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::capturing@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs:35:33"
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capturing_bound/test.rs",

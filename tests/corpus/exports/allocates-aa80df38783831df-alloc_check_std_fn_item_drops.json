@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -357,6 +357,10 @@
                 "hi": "0"
               }
             }
+          ],
+          "arg_closures": [
+            null,
+            "fn:alloc::vec::impl&%1::clear"
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_fn_item_drops/test.rs",
@@ -805,15 +809,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 2,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }

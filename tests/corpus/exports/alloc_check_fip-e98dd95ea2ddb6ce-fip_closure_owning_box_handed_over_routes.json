@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -131,15 +131,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 0,
-            "free_vars": [
-              "r"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
-              "line": 40,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "r"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
+              ]
             }
           }
         }
@@ -171,7 +173,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 0,
                       "free_vars": [
                         "c"
                       ],
@@ -189,6 +191,10 @@
                 "u64",
                 "u64",
                 "crate::anonymous_closure%9"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::r_map_err@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs:42:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -272,15 +278,17 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 2,
-            "free_vars": [
-              "o"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
-              "line": 58,
-              "col": 9
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "var": "o"
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
             }
           }
         }
@@ -312,7 +320,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [
                         "c"
                       ],
@@ -329,6 +337,10 @@
                 "u64",
                 "u64",
                 "crate::anonymous_closure%13"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::r_strict@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs:60:38"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -429,7 +441,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 2,
                       "free_vars": [
                         "c"
                       ],
@@ -445,6 +457,10 @@
               "typ_args": [
                 "u64",
                 "crate::anonymous_closure%7"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::r_then@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs:33:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -528,16 +544,16 @@
       },
       "requires": [
         {
-          "opaque": {
-            "id": 5,
-            "free_vars": [
-              "o"
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "o"
+              }
             ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
-              "line": 49,
-              "col": 9
-            }
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       ],
@@ -568,7 +584,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 3,
                       "free_vars": [
                         "c"
                       ],
@@ -584,6 +600,10 @@
               "typ_args": [
                 "u64",
                 "crate::anonymous_closure%11"
+              ],
+              "arg_closures": [
+                null,
+                "test_crate::r_unwrap_or_else@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs:51:30"
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_owning_box_handed_over_routes/test.rs",
@@ -851,7 +871,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 7,
+                      "id": 4,
                       "free_vars": [],
                       "site": {
                         "file": "vstd/std_specs/core.rs",
@@ -1262,7 +1282,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 8,
+                      "id": 5,
                       "free_vars": [
                         "a"
                       ],
@@ -1604,7 +1624,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 9,
+                      "id": 6,
                       "free_vars": [],
                       "site": {
                         "file": "vstd/std_specs/option.rs",
@@ -2032,7 +2052,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 10,
+                      "id": 7,
                       "free_vars": [
                         "result"
                       ],
@@ -2266,16 +2286,16 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 11,
-          "free_vars": [
-            "option"
+        "app": {
+          "fun": "is_variant",
+          "args": [
+            {
+              "var": "option"
+            }
           ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 136,
-            "col": 5
-          }
+          "typ_args": [
+            "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+          ]
         }
       }
     },
@@ -2285,15 +2305,17 @@
         "option"
       ],
       "body": {
-        "opaque": {
-          "id": 12,
-          "free_vars": [
-            "option"
-          ],
-          "site": {
-            "file": "vstd/std_specs/option.rs",
-            "line": 119,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
           }
         }
       }
@@ -2304,15 +2326,17 @@
         "result"
       ],
       "body": {
-        "opaque": {
-          "id": 13,
-          "free_vars": [
-            "result"
-          ],
-          "site": {
-            "file": "vstd/std_specs/result.rs",
-            "line": 148,
-            "col": 5
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "result"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
+            ]
           }
         }
       }

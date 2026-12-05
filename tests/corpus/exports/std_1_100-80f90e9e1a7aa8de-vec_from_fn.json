@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.4",
+  "version": "2.5",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -156,6 +156,10 @@
             "u64",
             "FnDef(test_crate::sq)"
           ],
+          "arg_closures": [
+            null,
+            "fn:test_crate::sq"
+          ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
             "line": 39,
@@ -260,6 +264,10 @@
           "typ_args": [
             "u64",
             "FnDef(test_crate::sq)"
+          ],
+          "arg_closures": [
+            null,
+            "fn:test_crate::sq"
           ],
           "site": {
             "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
