@@ -244,6 +244,24 @@ impl<'a> Checker<'a> {
                 _ => {}
             }
         }
+        // a comparison that the known ranges of its sides decide (`size_of::<()>() == 0`, where
+        // the export bounds the application to [0, 0])
+        if let Term::Eq(a, b) | Term::Le(a, b) | Term::Lt(a, b) = c
+            && let (Some((al, ah)), Some((bl, bh))) = (self.const_range(a), self.const_range(b))
+        {
+            let v = match c {
+                Term::Eq(..) if al == ah && bl == bh && al == bl => Some(true),
+                Term::Eq(..) if ah < bl || bh < al => Some(false),
+                Term::Le(..) if ah <= bl => Some(true),
+                Term::Le(..) if al > bh => Some(false),
+                Term::Lt(..) if ah < bl => Some(true),
+                Term::Lt(..) if al >= bh => Some(false),
+                _ => None,
+            };
+            if v.is_some() {
+                return v;
+            }
+        }
         // a boolean spec function applied to terms: its definition (`is_some(o)` is
         // `is_variant::<Some>(o)`, as `is_none(o)` is its negation)
         if self.unfolding.get() < lin::MAX_UNFOLD
@@ -740,6 +758,30 @@ impl<'a> Checker<'a> {
         };
         let b = subst(&subst_typs(&b, &tmap), &map);
         (!has_row_var(&b)).then_some(b)
+    }
+
+    /// The constant range that the value of the integer term `t` lies in, where its atoms are
+    /// all bounded
+    fn const_range(&self, t: &Term) -> Option<(i128, i128)> {
+        let (lo, hi) = self.term_bounds(t)?;
+        let Upper::Max(us) = hi else { return None };
+        let hi = us
+            .iter()
+            .map(|u| self.at_extremes(u).as_constant())
+            .collect::<Option<Vec<_>>>()?
+            .into_iter()
+            .max()?;
+        let lo = lo
+            .0
+            .iter()
+            .map(|l| {
+                let neg = l.scale(-1)?;
+                self.at_extremes(&neg).as_constant().map(|x| -x)
+            })
+            .collect::<Option<Vec<_>>>()?
+            .into_iter()
+            .min()?;
+        Some((lo, hi))
     }
 
     /// An upper bound on `l` with each atom at its known bound (the upper one where its

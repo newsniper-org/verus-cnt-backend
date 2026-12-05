@@ -1075,3 +1075,17 @@ fn a_forall_bound_on_a_function_parameter_bounds_its_calls() {
     assert_eq!(alloc_verdict(&check(&ex_with(1)), "g"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&ex_with(0)), "g"), Verdict::Proved);
 }
+
+#[test]
+fn a_comparison_of_bounded_terms_is_decided() {
+    // charge `if s() == 0 { 0 } else { 1 }` where the export bounds `s()` to [lo, hi]
+    let ex_with = |lo: &str, hi: &str| {
+        let s = json!({ "app": { "fun": "s", "args": [], "typ_args": ["()"],
+            "bound": { "lo": lo, "hi": hi } } });
+        let amount = ite(json!({ "eq": [s, int(0)] }), int(0), int(1));
+        export(vec![fun("f", &[], int(0), Some(charge(amount)))])
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with("0", "0")), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with("0", "8")), "f"), Verdict::Proved);
+    assert!(matches!(alloc_verdict(&check(&ex_with("8", "8")), "f"), Verdict::Refuted { .. }));
+}
