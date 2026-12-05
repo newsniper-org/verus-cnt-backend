@@ -117,12 +117,15 @@ pub fn subst_typs(t: &Term, tmap: &HashMap<String, String>) -> Term {
     fn walk(v: &mut serde_json::Value, tmap: &HashMap<String, String>) {
         match v {
             serde_json::Value::Object(m) => {
-                if let Some(serde_json::Value::Object(app)) = m.get_mut("app")
-                    && let Some(serde_json::Value::Array(ts)) = app.get_mut("typ_args")
-                {
-                    for t in ts.iter_mut() {
-                        if let serde_json::Value::String(s) = t {
-                            *s = typ(s, tmap);
+                // (an application's type arguments, and those of a function counted by name)
+                for k in ["app", "row"] {
+                    if let Some(serde_json::Value::Object(app)) = m.get_mut(k)
+                        && let Some(serde_json::Value::Array(ts)) = app.get_mut("typ_args")
+                    {
+                        for t in ts.iter_mut() {
+                            if let serde_json::Value::String(s) = t {
+                                *s = typ(s, tmap);
+                            }
                         }
                     }
                 }
@@ -555,6 +558,7 @@ pub fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
     let rv = |r: &RowVar| RowVar {
         param: r.param.clone(),
         args: r.args.iter().map(s).collect(),
+        typ_args: r.typ_args.clone(),
     };
     match t {
         Term::Int(_) | Term::Bool(_) => t.clone(),

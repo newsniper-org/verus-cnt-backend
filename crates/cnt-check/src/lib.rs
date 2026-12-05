@@ -28,6 +28,13 @@ pub const MAX_SPLIT: usize = 6;
 /// How a counter of a closure that a call passes is named while the callee's bound is renamed
 /// to the caller (the closure's id follows)
 const CLOSURE_PREFIX: &str = "<closure>";
+/// The parameter of a counter of a function counted by name (format 2.6)
+const FN_PREFIX: &str = "fn:";
+
+/// Does `t` count a function value (a parameter, a local, a closure) or a function by name?
+fn has_row_var(t: &Term) -> bool {
+    serde_json::to_string(t).is_ok_and(|s| s.contains("\"call_count\"") || s.contains("\"call_bound\""))
+}
 
 /// The labels that V2 checks
 pub const LABELS: [&str; 2] = ["alloc", "dealloc"];
@@ -142,6 +149,9 @@ struct Checker<'a> {
     counter_bounds: BTreeMap<Atom, (Option<i128>, Option<i128>)>,
     /// The current function's bound specifications (`FunctionRec::method_bounds`)
     method_bounds: Vec<cnt_exchange::MethodBound>,
+    /// The call bounds of the call being costed (`CallRec::call_bounds`), for the functions that
+    /// the callee's bound counts by name
+    cur_call_bounds: Vec<cnt_exchange::MethodBound>,
     /// The closures, by id
     closures: HashMap<&'a str, &'a cnt_exchange::ClosureRec>,
 }
@@ -525,11 +535,14 @@ impl<'a> Checker<'a> {
                 let fix = |r: &RowVar| {
                     let param = match map.get(r.param.as_str()) {
                         Some(Term::Var(g)) => g.clone(),
+                        // (a function counted by name is the same function in the caller)
+                        _ if r.param.starts_with(FN_PREFIX) => r.param.clone(),
                         _ => format!("?{}", r.param),
                     };
                     RowVar {
                         param,
                         args: r.args.iter().map(|a| subst(a, map)).collect(),
+                        typ_args: r.typ_args.clone(),
                     }
                 };
                 match t {
@@ -597,13 +610,18 @@ impl<'a> Checker<'a> {
         // (a counter of a closure: the closure as the value of some other term, such as the
         // argument of `drop_deallocations`, is left as it is)
         fn has(t: &Term) -> bool {
-            serde_json::to_string(t)
-                .is_ok_and(|s| s.contains(&format!("\"param\":\"{CLOSURE_PREFIX}")))
+            serde_json::to_string(t).is_ok_and(|s| {
+                s.contains(&format!("\"param\":\"{CLOSURE_PREFIX}"))
+                    || s.contains(&format!("\"param\":\"{FN_PREFIX}"))
+            })
         }
         if !has(t) {
             return Some(t.clone());
         }
         let row_of = |label: &str, row: &RowVar, upper: bool| -> Option<Term> {
+            if let Some(id) = row.param.strip_prefix(FN_PREFIX) {
+                return self.named_fn_bound(id, label, row, upper);
+            }
             let id = row.param.strip_prefix(CLOSURE_PREFIX)?;
             let (params, cl_row) = self.arg_fn(id)?;
             if params.len() != row.args.len() {
@@ -649,6 +667,59 @@ impl<'a> Checker<'a> {
             )),
             _ => None,
         }
+    }
+
+    /// A bound on what calling the function `id` by name counts for `label` (a counter
+    /// `call_allocations(f, args)` with `f` a function, in a callee's bound): the upper one where
+    /// `upper`. From a bound specification or a call bound of the current call that covers it
+    /// (an operator marker or a vstd axiom at its type arguments; upper only, the lower being 0),
+    /// else from the function's own row at its type arguments. None where there is neither, or
+    /// the bound itself counts a function value or a function by name.
+    fn named_fn_bound(&self, id: &str, label: &str, row: &RowVar, upper: bool) -> Option<Term> {
+        if let Some(mb) = self
+            .method_bounds
+            .iter()
+            .chain(self.cur_call_bounds.iter())
+            .find(|m| {
+                m.fun == id
+                    && m.label == label
+                    && m.typ_args == row.typ_args
+                    && m.params.len() == row.args.len()
+            })
+        {
+            if !upper {
+                return Some(Term::Int("0".into()));
+            }
+            let map: HashMap<&str, Term> = mb
+                .params
+                .iter()
+                .map(|p| p.as_str())
+                .zip(row.args.iter().cloned())
+                .collect();
+            let b = subst(&mb.hi, &map);
+            return (!has_row_var(&b)).then_some(b);
+        }
+        let f = self.funs.get(id)?;
+        if f.kind == "trait_method_decl" || f.params.len() != row.args.len() {
+            return None;
+        }
+        let (lo, hi) = row_terms(&f.row, label)?;
+        let b = if upper { hi? } else { lo };
+        let map: HashMap<&str, Term> = f
+            .params
+            .iter()
+            .map(|p| p.name.as_str())
+            .zip(row.args.iter().cloned())
+            .collect();
+        let tmap: HashMap<String, String> = if f.typ_params.len() == row.typ_args.len() {
+            f.typ_params.iter().cloned().zip(row.typ_args.iter().cloned()).collect()
+        } else if f.typ_params.is_empty() {
+            HashMap::new()
+        } else {
+            return None;
+        };
+        let b = subst(&subst_typs(&b, &tmap), &map);
+        (!has_row_var(&b)).then_some(b)
     }
 
     /// An upper bound on `l` with each atom at its known bound (the upper one where its
@@ -868,7 +939,10 @@ impl<'a> Checker<'a> {
                     };
                     match rec {
                         Some((rec, typs)) => {
-                            self.call_fun(rec, &c.args, &c.arg_closures, typs, label)
+                            self.cur_call_bounds = c.call_bounds.clone();
+                            let cost = self.call_fun(rec, &c.args, &c.arg_closures, typs, label);
+                            self.cur_call_bounds.clear();
+                            cost
                         }
                         None => {
                             self.give_up(format!("no record of `{id}`"));
@@ -890,6 +964,7 @@ impl<'a> Checker<'a> {
                         RowVar {
                             param: f.clone(),
                             args,
+                            typ_args: vec![],
                         },
                     );
                     match self.bounds(&t, "a counter") {
@@ -1385,6 +1460,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         var_bounds: HashMap::new(),
         counter_bounds: BTreeMap::new(),
         method_bounds: Vec::new(),
+        cur_call_bounds: Vec::new(),
         closures: ex.closures.iter().map(|c| (c.id.as_str(), c)).collect(),
         app_bounds: app_bounds(ex),
         cur: String::new(),

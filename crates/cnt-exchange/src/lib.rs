@@ -201,8 +201,12 @@ pub struct OpenTerm {
 /// the arguments `args` (`call_allocations(param, args)` for the label `alloc`)
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct RowVar {
+    /// The function-typed parameter or local; or (format 2.6) `fn:` and a function's id
     pub param: String,
     pub args: Vec<Term>,
+    /// (format 2.6) For `fn:`: the function's type arguments, printed
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub typ_args: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

@@ -1016,3 +1016,42 @@ fn a_function_item_argument_bounds_the_callee_counter() {
     assert_eq!(alloc_verdict(&check(&ex_with(2)), "g"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&ex_with(1)), "g"), Verdict::Proved);
 }
+
+#[test]
+fn a_function_counted_by_name_is_bounded_by_its_row() {
+    // `outer(x)` allocates `call_allocations(inner, (x,))`, `inner(y)` allocates `y`; `g` calls
+    // `outer(3)`: within 3
+    let count = json!({ "call_count": { "label": "alloc",
+        "row": { "param": "fn:inner", "args": [var("x")] } } });
+    let ex_with = |bound: i64| {
+        let outer = fun("outer", &["x"], count.clone(), None);
+        let ex = raw_export(vec![
+            fun("g", &[], int(bound), Some(call("outer", vec![int(3)]))),
+            fun("inner", &["y"], var("y"), None),
+            outer,
+        ]);
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with(3)), "g"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with(2)), "g"), Verdict::Proved);
+}
+
+#[test]
+fn a_call_bound_covers_a_trait_method_counted_by_name() {
+    // `max2(a, b)` allocates `call_allocations(<T as Ord>::max, (a, b))`; the call `max2::<L>`
+    // carries a call bound 0 for `Ord::max` at `L`, as an operator marker gives it
+    let count = json!({ "call_count": { "label": "alloc",
+        "row": { "param": "fn:Ord::max", "args": [var("a"), var("b")], "typ_args": ["T"] } } });
+    let ex_with = |typ: &str| {
+        let mut max2 = fun("max2", &["a", "b"], count.clone(), None);
+        max2["typ_params"] = json!(["T"]);
+        let mut c = call("max2", vec![int(1), int(2)]);
+        c["call"]["typ_args"] = json!(["L"]);
+        c["call"]["call_bounds"] = json!([{ "fun": "Ord::max", "typ_args": [typ],
+            "label": "alloc", "params": ["p", "q"], "hi": int(0) }]);
+        let ex = raw_export(vec![fun("g", &[], int(0), Some(c)), max2]);
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with("L")), "g"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with("M")), "g"), Verdict::Proved);
+}
