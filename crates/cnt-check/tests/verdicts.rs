@@ -1147,3 +1147,17 @@ fn a_broadcast_axiom_instance_decides_a_comparison() {
     assert_eq!(alloc_verdict(&check(&mk(ax)), "f"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&mk(json!([]))), "f"), Verdict::Proved);
 }
+
+#[test]
+fn a_linear_fact_of_the_requires_shows_the_declared_bound_large_enough() {
+    // `requires 1 <= len(v)`, `allocates len(v)`; the body allocates 1
+    let len = json!({ "app": { "fun": "len", "args": [var("v")], "typ_args": [] } });
+    let mk = |requires: Value| {
+        let mut f = fun("f", &["v"], len.clone(), Some(seq(vec![call("alloc_one", vec![])])));
+        f["requires"] = requires;
+        export(vec![f])
+    };
+    let req = json!([{ "le": [int(1), len.clone()] }]);
+    assert_eq!(alloc_verdict(&check(&mk(req)), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&mk(json!([]))), "f"), Verdict::Proved);
+}

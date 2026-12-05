@@ -1358,11 +1358,11 @@ impl<'a> Checker<'a> {
                 // (a declared bound below 0 is 0: a count is never negative, and Verus clamps
                 // the bound; so an alternative that is at most 0 is within it)
                 let ok = us.iter().all(|u| {
-                    u.scale(-1).is_some_and(|x| self.nonneg(&x))
+                    u.scale(-1).is_some_and(|x| self.implied_nonneg(&x))
                         || dl
                             .0
                             .iter()
-                            .all(|d| d.sub(u).is_some_and(|x| self.nonneg(&x)))
+                            .all(|d| d.sub(u).is_some_and(|x| self.implied_nonneg(&x)))
                 });
                 if !ok {
                     // refuted when the body's every path costs more than the bound
@@ -1390,10 +1390,10 @@ impl<'a> Checker<'a> {
             Some((_, Upper::Inf)) => false,
             Some((_, Upper::Max(ds))) => {
                 // (a count is never negative, so a declared lower bound that is at most 0 holds)
-                let at_most_zero = |d: &Lin| d.scale(-1).is_some_and(|x| self.nonneg(&x));
+                let at_most_zero = |d: &Lin| d.scale(-1).is_some_and(|x| self.implied_nonneg(&x));
                 let ok = cost.lo.0.iter().all(|l| {
                     ds.iter()
-                        .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| self.nonneg(&x)))
+                        .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| self.implied_nonneg(&x)))
                 });
                 if !ok {
                     if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(ds))
