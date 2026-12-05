@@ -205,7 +205,7 @@ impl<'a> Checker<'a> {
         if let Term::And(xs) | Term::Or(xs) = c {
             let is_and = matches!(c, Term::And(_));
             let vs: Vec<Option<bool>> = xs.iter().map(|x| self.cond_value(x)).collect();
-            if vs.iter().any(|v| *v == Some(!is_and)) {
+            if vs.contains(&Some(!is_and)) {
                 return Some(!is_and);
             }
             if vs.iter().all(|v| *v == Some(is_and)) {
