@@ -833,7 +833,11 @@ impl<'a> Checker<'a> {
                 }
             }
         }
-        if lo.is_none() && hi.is_none() { None } else { Some((lo, hi)) }
+        if lo.is_none() && hi.is_none() {
+            None
+        } else {
+            Some((lo, hi))
+        }
     }
 
     fn check_case(&mut self, f: &FunctionRec, body: &Body, label: &str) -> (Verdict, String) {

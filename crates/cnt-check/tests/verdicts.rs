@@ -797,7 +797,10 @@ fn a_loop_exit_bound_bounds_the_count_since_entry() {
         "f",
         &["n"],
         var("n"),
-        Some(seq(vec![call("alloc_one", vec![]), bounded_loop(var("n"), vec![])])),
+        Some(seq(vec![
+            call("alloc_one", vec![]),
+            bounded_loop(var("n"), vec![]),
+        ])),
     )]);
     let r = check(&ex);
     assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
@@ -810,7 +813,10 @@ fn what_follows_a_loop_exit_bound_is_added() {
         "f",
         &["n"],
         var("n"),
-        Some(seq(vec![bounded_loop(var("n"), vec![]), call("alloc_one", vec![])])),
+        Some(seq(vec![
+            bounded_loop(var("n"), vec![]),
+            call("alloc_one", vec![]),
+        ])),
     )]);
     let r = check(&ex);
     assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
@@ -818,7 +824,10 @@ fn what_follows_a_loop_exit_bound_is_added() {
         "f",
         &["n"],
         json!({ "add": [var("n"), int(1)] }),
-        Some(seq(vec![bounded_loop(var("n"), vec![]), call("alloc_one", vec![])])),
+        Some(seq(vec![
+            bounded_loop(var("n"), vec![]),
+            call("alloc_one", vec![]),
+        ])),
     )]);
     let r = check(&ex);
     assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
