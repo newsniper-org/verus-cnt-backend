@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -285,6 +285,28 @@
                               "typ_args": [
                                 "core::ops::range::Range<u64>"
                               ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                                 "line": 78,
@@ -532,6 +554,28 @@
               "typ_args": [
                 "core::slice::iter::Iter<u64>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u64>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u64>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
                 "line": 71,
@@ -570,6 +614,28 @@
               ],
               "resolved_typ_args": [
                 "u64"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                  "typ_args": [
+                    "core::ops::range::Range<u64>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                  "typ_args": [
+                    "core::ops::range::Range<u64>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -777,6 +843,17 @@
                         }
                       },
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "dealloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -806,6 +883,28 @@
                               ],
                               "typ_args": [
                                 "core::ops::range::Range<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1043,6 +1142,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "dealloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1072,6 +1182,28 @@
                               ],
                               "typ_args": [
                                 "core::ops::range::RangeInclusive<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::RangeInclusive<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::RangeInclusive<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1306,6 +1438,26 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        },
+                        {
+                          "label": "dealloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1335,6 +1487,28 @@
                               ],
                               "typ_args": [
                                 "core::slice::iter::Iter<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1577,6 +1751,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "dealloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1606,6 +1791,28 @@
                               ],
                               "typ_args": [
                                 "core::slice::iter::IterMut<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::slice::iter::IterMut<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::slice::iter::IterMut<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -1813,6 +2020,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "dealloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1842,6 +2060,28 @@
                               ],
                               "typ_args": [
                                 "core::slice::iter::Iter<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_for_loops/test.rs",
@@ -2316,7 +2556,11 @@
                 ],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2344,7 +2588,11 @@
                 ],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -2383,7 +2631,11 @@
                 ],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]
@@ -2784,7 +3036,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2812,7 +3068,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -2851,7 +3111,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]

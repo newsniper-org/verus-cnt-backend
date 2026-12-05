@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -199,6 +199,16 @@
               }
             },
             {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "i32"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
+            {
               "fun": "vstd::std_specs::clone::seq_clone_deallocations",
               "typ_args": [
                 "i32"
@@ -316,6 +326,16 @@
               "bound": {
                 "lo": "0",
                 "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
               }
             },
             {
@@ -499,6 +519,16 @@
               }
             },
             {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
+            {
               "fun": "vstd::std_specs::clone::seq_clone_deallocations",
               "typ_args": [
                 "u64"
@@ -676,6 +706,16 @@
                 "lo": "0",
                 "hi": "0"
               }
+            },
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
             }
           ],
           "site": {
@@ -823,6 +863,16 @@
               "bound": {
                 "lo": "0",
                 "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "i32"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
               }
             },
             {

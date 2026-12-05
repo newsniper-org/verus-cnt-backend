@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1588,6 +1588,27 @@
             }
           },
           "inv_mentions_counter": true,
+          "exit_bounds": [
+            {
+              "label": "dealloc",
+              "lo": {
+                "opaque": {
+                  "id": 12,
+                  "free_vars": [
+                    "i"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops/test.rs",
+                    "line": 74,
+                    "col": 44
+                  }
+                }
+              },
+              "hi": {
+                "var": "n"
+              }
+            }
+          ],
           "body": {
             "seq": [
               {
@@ -1765,7 +1786,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 12,
+                        "id": 13,
                         "free_vars": [
                           "tmp"
                         ],
@@ -1995,7 +2016,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 13,
+                      "id": 14,
                       "free_vars": [
                         "vec"
                       ],
@@ -2029,7 +2050,7 @@
                     "args": [
                       {
                         "opaque": {
-                          "id": 14,
+                          "id": 15,
                           "free_vars": [
                             "vec"
                           ],
@@ -2075,7 +2096,7 @@
             "args": [
               {
                 "opaque": {
-                  "id": 15,
+                  "id": 16,
                   "free_vars": [
                     "vec"
                   ],

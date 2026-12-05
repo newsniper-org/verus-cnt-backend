@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -155,6 +155,19 @@
           "typ_args": [
             "usize",
             "usize"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::partial_ord_is_fip",
+              "typ_args": [
+                "usize",
+                "usize"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
@@ -352,6 +365,16 @@
               "bound": {
                 "lo": "0",
                 "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
               }
             },
             {

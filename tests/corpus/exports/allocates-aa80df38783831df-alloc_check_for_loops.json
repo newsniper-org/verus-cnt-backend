@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -275,6 +275,28 @@
                               ],
                               "typ_args": [
                                 "core::ops::range::Range<usize>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
@@ -555,6 +577,28 @@
                               ],
                               "typ_args": [
                                 "core::ops::range::Range<usize>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
@@ -872,6 +916,17 @@
                         }
                       },
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -901,6 +956,28 @@
                               ],
                               "typ_args": [
                                 "core::ops::range::Range<usize>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
@@ -1124,6 +1201,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1153,6 +1241,28 @@
                               ],
                               "typ_args": [
                                 "core::slice::iter::Iter<u8>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u8>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u8>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
@@ -1351,6 +1461,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1380,6 +1501,28 @@
                               ],
                               "typ_args": [
                                 "alloc::vec::into_iter::IntoIter<u8, alloc::alloc::Global>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "alloc::vec::into_iter::IntoIter<u8, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "alloc::vec::into_iter::IntoIter<u8, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
@@ -1643,6 +1786,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1672,6 +1826,28 @@
                               ],
                               "typ_args": [
                                 "core::slice::iter::Iter<u8>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u8>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::slice::iter::Iter<u8>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
@@ -2307,7 +2483,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2335,7 +2515,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -2374,7 +2558,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]

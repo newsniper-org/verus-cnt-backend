@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -155,6 +155,28 @@
           "resolved_typ_args": [
             "core::net::ip_addr::Ipv4Addr"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::iter::iter_next_cost",
+              "typ_args": [
+                "core::ops::range::Range<core::net::ip_addr::Ipv4Addr>"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::iter::iter_next_deallocations",
+              "typ_args": [
+                "core::ops::range::Range<core::net::ip_addr::Ipv4Addr>"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_ipv4_range/test.rs",
             "line": 34,
@@ -288,7 +310,11 @@
                 ],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -316,7 +342,11 @@
                 ],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -355,7 +385,11 @@
                 ],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]

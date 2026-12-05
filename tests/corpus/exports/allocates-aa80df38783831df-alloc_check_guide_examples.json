@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -743,6 +743,28 @@
                               ],
                               "typ_args": [
                                 "core::ops::range::Range<usize>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
@@ -2703,7 +2725,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2731,7 +2757,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -2770,7 +2800,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]

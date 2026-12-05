@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -289,6 +289,19 @@
           "resolved_typ_args": [
             "T",
             "T"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::partial_eq_is_fip",
+              "typ_args": [
+                "T",
+                "T"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
           ],
           "call_bounds": [
             {

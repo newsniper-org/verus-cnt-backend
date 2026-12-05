@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -102,7 +102,11 @@
                 ],
                 "typ_args": [
                   "u8"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -151,6 +155,18 @@
           ],
           "typ_args": [
             "u8"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::fmt::sink_growth",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
@@ -243,6 +259,18 @@
           "typ_args": [
             "u8"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::fmt::sink_growth",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
             "line": 41,
@@ -314,7 +342,11 @@
                     ],
                     "typ_args": [
                       "T"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]

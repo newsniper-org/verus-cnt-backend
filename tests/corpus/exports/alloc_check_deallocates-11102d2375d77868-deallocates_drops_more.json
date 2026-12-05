@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -178,6 +178,27 @@
             }
           },
           "inv_mentions_counter": true,
+          "exit_bounds": [
+            {
+              "label": "dealloc",
+              "lo": {
+                "opaque": {
+                  "id": 3,
+                  "free_vars": [
+                    "i"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drops_more/test.rs",
+                    "line": 57,
+                    "col": 44
+                  }
+                }
+              },
+              "hi": {
+                "var": "n"
+              }
+            }
+          ],
           "body": {
             "seq": [
               {
@@ -912,7 +933,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 3,
+                        "id": 4,
                         "free_vars": [
                           "p"
                         ],
@@ -1048,7 +1069,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 4,
+                        "id": 5,
                         "free_vars": [
                           "p"
                         ],
@@ -1208,7 +1229,7 @@
                             {
                               "term": {
                                 "opaque": {
-                                  "id": 5,
+                                  "id": 6,
                                   "free_vars": [
                                     "residual"
                                   ],
@@ -1243,7 +1264,7 @@
                             "ite": [
                               {
                                 "opaque": {
-                                  "id": 6,
+                                  "id": 7,
                                   "free_vars": [
                                     "tmp"
                                   ],
@@ -1260,7 +1281,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 7,
+                                        "id": 8,
                                         "free_vars": [
                                           "tmp"
                                         ],
@@ -1336,7 +1357,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 8,
+                        "id": 9,
                         "free_vars": [
                           "x"
                         ],

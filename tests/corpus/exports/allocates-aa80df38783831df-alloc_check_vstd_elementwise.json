@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -160,6 +160,16 @@
                   }
                 },
                 {
+                  "fun": "vstd::alloc_check::clone_is_fip",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
                   "fun": "vstd::std_specs::clone::seq_clone_deallocations",
                   "typ_args": [
                     "u8"
@@ -216,6 +226,30 @@
                 "u8",
                 "u8",
                 "3"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::partial_eq_is_fip",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::slice::seq_eq_deallocations",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
@@ -409,6 +443,39 @@
               "typ_args": [
                 "u8"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::slice::seq_contains_allocates",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::alloc_check::partial_eq_is_fip",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::slice::seq_contains_deallocations",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 35,
@@ -439,6 +506,30 @@
               ],
               "typ_args": [
                 "u8"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::partial_eq_is_fip",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::slice::seq_ne_deallocations",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
@@ -506,6 +597,30 @@
               ],
               "typ_args": [
                 "u8"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::partial_eq_is_fip",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::slice::seq_ne_deallocations",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
@@ -597,6 +712,16 @@
             "u8"
           ],
           "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
             {
               "fun": "vstd::alloc_check::drop_deallocations",
               "typ_args": [
@@ -818,6 +943,16 @@
               }
             },
             {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
+            {
               "fun": "vstd::std_specs::clone::seq_clone_deallocations",
               "typ_args": [
                 "u8"
@@ -955,6 +1090,16 @@
               }
             },
             {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
+            {
               "fun": "vstd::std_specs::clone::seq_clone_deallocations",
               "typ_args": [
                 "u8"
@@ -1078,6 +1223,16 @@
             "alloc::alloc::Global"
           ],
           "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
             {
               "fun": "vstd::alloc_check::drop_deallocations",
               "typ_args": [
@@ -1213,6 +1368,16 @@
               "bound": {
                 "lo": "0",
                 "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "u8"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
               }
             },
             {

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -239,6 +239,18 @@
               "typ_args": [
                 "u8",
                 "alloc::alloc::Global"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::alloc_check::drop_may_deallocate",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bound_through_mut_ref_is_pre_state/test.rs",

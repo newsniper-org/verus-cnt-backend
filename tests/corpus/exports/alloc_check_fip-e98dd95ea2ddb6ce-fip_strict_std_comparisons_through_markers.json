@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -160,6 +160,29 @@
           "typ_args": [
             "T"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::slice::seq_contains_allocates",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::partial_eq_is_fip",
+              "typ_args": [
+                "T",
+                "T"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
             "line": 41,
@@ -277,6 +300,28 @@
           "typ_args": [
             "T"
           ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::ord_is_fbip",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::ord_is_fip",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
             "line": 36,
@@ -381,6 +426,18 @@
               ],
               "typ_args": [
                 "u64"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::laws_cmp::obeys_cmp",
+                  "typ_args": [
+                    "u64"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",

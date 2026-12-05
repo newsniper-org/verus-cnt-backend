@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1622,6 +1622,17 @@
             }
           },
           "inv_mentions_counter": true,
+          "exit_bounds": [
+            {
+              "label": "dealloc",
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "body": {
             "seq": [
               {

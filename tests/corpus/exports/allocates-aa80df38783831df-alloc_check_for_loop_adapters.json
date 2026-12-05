@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -336,6 +336,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -365,6 +376,28 @@
                               ],
                               "typ_args": [
                                 "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::iter::adapters::filter::Filter<core::slice::iter::Iter<u8>, crate::anonymous_closure%14>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -684,6 +717,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -713,6 +757,28 @@
                               ],
                               "typ_args": [
                                 "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::iter::adapters::map::Map<core::slice::iter::Iter<u8>, crate::anonymous_closure%11>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1094,6 +1160,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1123,6 +1200,28 @@
                               ],
                               "typ_args": [
                                 "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::iter::adapters::rev::Rev<core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1512,6 +1611,17 @@
                       "decreases": true,
                       "iters": null,
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "lo": {
+                            "int": "0"
+                          },
+                          "hi": {
+                            "int": "0"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -1541,6 +1651,28 @@
                               ],
                               "typ_args": [
                                 "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::iter::adapters::zip::Zip<core::slice::iter::Iter<u8>, core::slice::iter::Iter<u8>>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": null
+                                  }
+                                }
                               ],
                               "site": {
                                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -2753,7 +2885,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2781,7 +2917,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           }
@@ -2820,7 +2960,11 @@
                 ],
                 "typ_args": [
                   "I"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           ]

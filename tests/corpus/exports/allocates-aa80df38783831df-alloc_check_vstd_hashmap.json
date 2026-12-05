@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -160,6 +160,30 @@
                 "std::hash::random::RandomState",
                 "alloc::alloc::Global",
                 "u32"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_lookup_cost",
+                  "typ_args": [
+                    "u32",
+                    "std::collections::hash::map::HashMap<u32, u8, std::hash::random::RandomState, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+                  "typ_args": [
+                    "u32",
+                    "u32"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -323,6 +347,19 @@
                 "std::hash::random::RandomState",
                 "alloc::alloc::Global"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_ops_cost",
+                  "typ_args": [
+                    "std::collections::hash::map::HashMap<u8, u8, std::hash::random::RandomState, alloc::alloc::Global>",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 35,
@@ -365,6 +402,19 @@
                 "u32",
                 "std::hash::random::RandomState",
                 "alloc::alloc::Global"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_ops_cost",
+                  "typ_args": [
+                    "std::collections::hash::set::HashSet<u32, std::hash::random::RandomState, alloc::alloc::Global>",
+                    "u32"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -419,6 +469,30 @@
                 "alloc::alloc::Global",
                 "u8"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_lookup_cost",
+                  "typ_args": [
+                    "u8",
+                    "std::collections::hash::map::HashMap<u8, u8, std::hash::random::RandomState, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+                  "typ_args": [
+                    "u8",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 37,
@@ -470,6 +544,30 @@
                 "std::hash::random::RandomState",
                 "alloc::alloc::Global",
                 "u32"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_lookup_cost",
+                  "typ_args": [
+                    "u32",
+                    "std::collections::hash::set::HashSet<u32, std::hash::random::RandomState, alloc::alloc::Global>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::hash::borrowed_key_hashing_matches",
+                  "typ_args": [
+                    "u32",
+                    "u32"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -589,6 +687,19 @@
                 "std::hash::random::RandomState",
                 "alloc::alloc::Global"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_ops_cost",
+                  "typ_args": [
+                    "std::collections::hash::map::HashMap<u8, u8, std::hash::random::RandomState, alloc::alloc::Global>",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
                 "line": 49,
@@ -637,6 +748,19 @@
                 "u8",
                 "std::hash::random::RandomState",
                 "alloc::alloc::Global"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::hash::hash_ops_cost",
+                  "typ_args": [
+                    "std::collections::hash::map::HashMap<u8, u8, std::hash::random::RandomState, alloc::alloc::Global>",
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -792,7 +916,11 @@
                 "typ_args": [
                   "Q",
                   "std::collections::hash::map::HashMap<Key, Value, S, A>"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -899,7 +1027,11 @@
                 "typ_args": [
                   "Q",
                   "std::collections::hash::map::HashMap<Key, Value, S, A>"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -1028,7 +1160,11 @@
                     "typ_args": [
                       "std::collections::hash::map::HashMap<Key, Value, S, A>",
                       "Key"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]
@@ -1124,7 +1260,11 @@
                 "typ_args": [
                   "Q",
                   "std::collections::hash::set::HashSet<Key, S, A>"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -1244,7 +1384,11 @@
                     "typ_args": [
                       "std::collections::hash::set::HashSet<Key, S, A>",
                       "Key"
-                    ]
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
                   }
                 }
               ]

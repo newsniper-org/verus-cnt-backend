@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -224,6 +224,18 @@
           "typ_args": [
             "u64",
             "alloc::alloc::Global"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::alloc_check::drop_may_deallocate",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_in_place_code_accepted/test.rs",

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -169,6 +169,27 @@
             }
           },
           "inv_mentions_counter": true,
+          "exit_bounds": [
+            {
+              "label": "alloc",
+              "lo": {
+                "opaque": {
+                  "id": 1,
+                  "free_vars": [
+                    "i"
+                  ],
+                  "site": {
+                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_loops_and_recursion/test.rs",
+                    "line": 46,
+                    "col": 28
+                  }
+                }
+              },
+              "hi": {
+                "var": "n"
+              }
+            }
+          ],
           "body": {
             "call": {
               "callee": {
@@ -314,6 +335,31 @@
             }
           },
           "inv_mentions_counter": true,
+          "exit_bounds": [
+            {
+              "label": "alloc",
+              "hi": {
+                "mul": [
+                  {
+                    "int": "2"
+                  },
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "i"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_loops_and_recursion/test.rs",
+                        "line": 61,
+                        "col": 32
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
           "body": {
             "seq": [
               {
@@ -328,7 +374,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 1,
+                          "id": 2,
                           "free_vars": [
                             "i"
                           ],
@@ -361,7 +407,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 2,
+                          "id": 3,
                           "free_vars": [
                             "i"
                           ],

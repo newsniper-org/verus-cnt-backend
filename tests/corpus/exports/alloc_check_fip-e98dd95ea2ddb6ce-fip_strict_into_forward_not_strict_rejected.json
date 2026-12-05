@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -201,6 +201,16 @@
               "bound": {
                 "lo": "0",
                 "hi": "0"
+              }
+            },
+            {
+              "fun": "vstd::alloc_check::clone_is_fip",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": "1"
               }
             }
           ],

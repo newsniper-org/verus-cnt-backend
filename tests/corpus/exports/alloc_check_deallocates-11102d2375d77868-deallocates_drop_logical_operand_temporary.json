@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.3",
+  "version": "2.4",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -176,6 +176,31 @@
             }
           },
           "inv_mentions_counter": true,
+          "exit_bounds": [
+            {
+              "label": "dealloc",
+              "hi": {
+                "add": [
+                  {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "i"
+                      ],
+                      "site": {
+                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+                        "line": 35,
+                        "col": 44
+                      }
+                    }
+                  },
+                  {
+                    "int": "1"
+                  }
+                ]
+              }
+            }
+          ],
           "body": {
             "seq": [
               {
