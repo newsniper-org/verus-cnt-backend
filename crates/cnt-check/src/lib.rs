@@ -120,6 +120,8 @@ struct Checker<'a> {
     env: HashMap<String, bool>,
     /// The conditions met that the current case does not decide
     undecided: RefCell<BTreeMap<String, Term>>,
+    /// How many spec definitions `cond_value` is unfolding now
+    unfolding: std::cell::Cell<usize>,
     /// How many loops the current body node is in
     loop_depth: usize,
     /// The next `Seq` is the function's body itself, so what has run before an element of it is
@@ -232,6 +234,16 @@ impl<'a> Checker<'a> {
                 _ => {}
             }
         }
+        // a boolean spec function applied to terms: its definition (`is_some(o)` is
+        // `is_variant::<Some>(o)`, as `is_none(o)` is its negation)
+        if self.unfolding.get() < lin::MAX_UNFOLD
+            && let Some(u) = self.unfold_cond(c)
+        {
+            self.unfolding.set(self.unfolding.get() + 1);
+            let v = self.cond_value(&u);
+            self.unfolding.set(self.unfolding.get() - 1);
+            return v;
+        }
         if self.loop_depth > 0 && key.contains("\"opaque\"") {
             return None;
         }
@@ -245,6 +257,36 @@ impl<'a> Checker<'a> {
                 None
             }
         }
+    }
+
+    /// The definition of the spec function that `c` applies, at its arguments; None where it
+    /// has none, or one with an `opaque` part (which would stand for the same value at any
+    /// arguments)
+    fn unfold_cond(&self, c: &Term) -> Option<Term> {
+        let Term::App {
+            fun,
+            args,
+            typ_args,
+            ..
+        } = c
+        else {
+            return None;
+        };
+        let (tps, ps, body) = self.specs.get(fun.as_str())?;
+        if ps.len() != args.len() || (!tps.is_empty() && tps.len() != typ_args.len()) {
+            return None;
+        }
+        if serde_json::to_string(body).is_ok_and(|s| s.contains("\"opaque\"")) {
+            return None;
+        }
+        let tmap: HashMap<String, String> =
+            tps.iter().cloned().zip(typ_args.iter().cloned()).collect();
+        let map: HashMap<&str, Term> = ps
+            .iter()
+            .map(|p| p.as_str())
+            .zip(args.iter().cloned())
+            .collect();
+        Some(subst(&subst_typs(body, &tmap), &map))
     }
 
     fn term_bounds(&self, t: &Term) -> Option<(Lower, Upper)> {
@@ -305,10 +347,33 @@ impl<'a> Checker<'a> {
         self.var_bounds.clear();
         self.counter_bounds.clear();
         self.method_bounds = f.method_bounds.clone();
-        let mut conj: Vec<&Term> = f.requires.iter().collect();
+        // (with the definitions of the boolean spec functions they apply, unfolded)
+        let mut unfolded: Vec<Term> = Vec::new();
+        let mut todo: Vec<(Term, usize)> = f.requires.iter().map(|t| (t.clone(), 0)).collect();
+        while let Some((t, d)) = todo.pop() {
+            if d < lin::MAX_UNFOLD {
+                let u = match &t {
+                    Term::Not(x) => self.unfold_cond(x).map(|u| Term::Not(Box::new(u))),
+                    Term::And(ts) => {
+                        todo.extend(ts.iter().map(|t| (t.clone(), d)));
+                        None
+                    }
+                    t => self.unfold_cond(t),
+                };
+                if let Some(u) = u {
+                    todo.push((u.clone(), d + 1));
+                    unfolded.push(u);
+                }
+            }
+        }
+        let mut conj: Vec<&Term> = f.requires.iter().chain(unfolded.iter()).collect();
         while let Some(t) = conj.pop() {
             match t {
                 Term::And(ts) => conj.extend(ts.iter()),
+                Term::Not(x) if matches!(&**x, Term::Not(_)) => {
+                    let Term::Not(y) = &**x else { unreachable!() };
+                    conj.push(y);
+                }
                 Term::Not(x) => {
                     if let Term::CallBound { label, row } = &**x {
                         let a = lin::rv_atom(label, row);
@@ -1293,6 +1358,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         reasons: BTreeSet::new(),
         env: HashMap::new(),
         undecided: RefCell::new(BTreeMap::new()),
+        unfolding: std::cell::Cell::new(0),
         loop_depth: 0,
         at_top: false,
         specs: ex

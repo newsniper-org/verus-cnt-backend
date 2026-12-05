@@ -962,3 +962,32 @@ fn a_closure_argument_bounds_the_callee_counter() {
         Verdict::Proved
     );
 }
+
+#[test]
+fn a_boolean_spec_function_in_a_condition_is_unfolded() {
+    // `f` requires `is_none(o)` and charges `if is_some(o) { 1 } else { 0 }`, where `is_some(o)`
+    // is `is_variant::<Some>(o)` and `is_none(o)` its negation: within 0 only with the definitions
+    let app = |f: &str| json!({ "app": { "fun": f, "args": [var("o")] } });
+    let ex_with = |defs: bool| {
+        let mut f = fun(
+            "f",
+            &["o"],
+            int(0),
+            Some(charge(ite(app("is_some"), int(1), int(0)))),
+        );
+        f["requires"] = json!([app("is_none")]);
+        let ex = raw_export(vec![f]);
+        let v = json!({ "app": { "fun": "is_variant", "args": [var("x")], "typ_args": ["Option::Some"] } });
+        let specs = if defs {
+            json!([
+                { "id": "is_some", "params": ["x"], "body": v.clone() },
+                { "id": "is_none", "params": ["x"], "body": { "not": v } }
+            ])
+        } else {
+            json!([])
+        };
+        with_specs(ex, specs)
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with(true)), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with(false)), "f"), Verdict::Proved);
+}
