@@ -144,6 +144,11 @@ struct Checker<'a> {
     cur: String,
     /// Bounds on parameters that the current function's `requires` state (`x <= c`, ..)
     var_bounds: HashMap<String, (Option<i128>, Option<i128>)>,
+    /// Linear facts `l >= 0` that the current function's `requires` state (its comparisons of
+    /// linear terms, `len(view(v)) < spec_vec_capacity(v)`)
+    lin_facts: Vec<Lin>,
+    /// Whether `comparison_facts` is running (it reads comparisons; they do not read facts then)
+    in_facts: std::cell::Cell<bool>,
     /// Bounds on counters that the current function's `requires` state: `!call_allocates(f, a)`
     /// (the call of `f` on `a` allocates nothing) and `call_allocates(f, a)` (at least once)
     counter_bounds: BTreeMap<Atom, (Option<i128>, Option<i128>)>,
@@ -256,6 +261,28 @@ impl<'a> Checker<'a> {
                 Term::Le(..) if al > bh => Some(false),
                 Term::Lt(..) if ah < bl => Some(true),
                 Term::Lt(..) if al >= bh => Some(false),
+                _ => None,
+            };
+            if v.is_some() {
+                return v;
+            }
+        }
+        // a comparison of linear terms that a linear fact decides (`requires len < cap` decides
+        // `1 <= cap - len`)
+        if !self.in_facts.get()
+            && let Term::Eq(a, b) | Term::Le(a, b) | Term::Lt(a, b) = c
+            && let (Some(la), Some(lb)) = (self.single_lin(a), self.single_lin(b))
+            && let (Some(d), Some(nd)) = (lb.sub(&la), la.sub(&lb))
+        {
+            let m1 = |l: &Lin| l.add(&Lin::constant(-1));
+            let imp = |l: Option<Lin>| l.is_some_and(|l| self.implied_nonneg(&l));
+            let v = match c {
+                Term::Le(..) if imp(Some(d.clone())) => Some(true),
+                Term::Le(..) if imp(m1(&nd)) => Some(false),
+                Term::Lt(..) if imp(m1(&d)) => Some(true),
+                Term::Lt(..) if imp(Some(nd.clone())) => Some(false),
+                Term::Eq(..) if imp(m1(&d)) || imp(m1(&nd)) => Some(false),
+                Term::Eq(..) if imp(Some(d.clone())) && imp(Some(nd.clone())) => Some(true),
                 _ => None,
             };
             if v.is_some() {
@@ -478,6 +505,70 @@ impl<'a> Checker<'a> {
                 }
             }
         }
+        // (the comparisons among them, as linear facts)
+        let given: Vec<(Term, bool)> = self
+            .given
+            .iter()
+            .filter_map(|(k, v)| serde_json::from_str::<Term>(k).ok().map(|t| (t, *v)))
+            .collect();
+        let mut facts = Vec::new();
+        for (t, v) in given.iter() {
+            facts.extend(self.comparison_facts(t, *v));
+        }
+        self.lin_facts = facts;
+    }
+
+    /// The term `t` as a single linear expression, where it is one
+    fn single_lin(&self, t: &Term) -> Option<Lin> {
+        let (lo, hi) = self.term_bounds(t)?;
+        let Upper::Max(hi) = hi else { return None };
+        match (&lo.0[..], &hi[..]) {
+            ([l], [h]) if l == h => Some(l.clone()),
+            _ => None,
+        }
+    }
+
+    /// What the comparison `c` holding (or, with `holds` false, failing) says as linear facts
+    /// `l >= 0` (none where its sides are not linear)
+    fn comparison_facts(&self, c: &Term, holds: bool) -> Vec<Lin> {
+        let (Term::Eq(a, b) | Term::Le(a, b) | Term::Lt(a, b)) = c else { return vec![] };
+        let was = self.in_facts.replace(true);
+        let sides = self.single_lin(a).zip(self.single_lin(b));
+        self.in_facts.set(was);
+        let Some((la, lb)) = sides else { return vec![] };
+        let (Some(d), Some(nd)) = (lb.sub(&la), la.sub(&lb)) else { return vec![] };
+        let minus1 = |l: Lin| l.add(&Lin::constant(-1));
+        let out = match (c, holds) {
+            (Term::Le(..), true) => vec![Some(d)],
+            (Term::Le(..), false) => vec![minus1(nd)],
+            (Term::Lt(..), true) => vec![minus1(d)],
+            (Term::Lt(..), false) => vec![Some(nd)],
+            (Term::Eq(..), true) => vec![Some(d), Some(nd)],
+            _ => vec![],
+        };
+        out.into_iter().flatten().collect()
+    }
+
+    /// Whether `q >= 0` follows from the atoms' bounds, alone or with one linear fact (of the
+    /// `requires`, or a comparison that the current case decides)
+    fn implied_nonneg(&self, q: &Lin) -> bool {
+        if self.nonneg(q) {
+            return true;
+        }
+        let by = |f: &Lin| q.sub(f).is_some_and(|r| self.nonneg(&r));
+        if self.lin_facts.iter().any(by) {
+            return true;
+        }
+        if self.in_facts.get() {
+            return false;
+        }
+        let env: Vec<(Term, bool)> = self
+            .env
+            .iter()
+            .filter_map(|(k, v)| serde_json::from_str::<Term>(k).ok().map(|t| (t, *v)))
+            .collect();
+        env.iter()
+            .any(|(t, v)| self.comparison_facts(t, *v).iter().any(by))
     }
 
     fn bounds(&mut self, t: &Term, what: &str) -> Option<(Lower, Upper)> {
@@ -1520,6 +1611,8 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
             .collect(),
         given: HashMap::new(),
         var_bounds: HashMap::new(),
+        lin_facts: Vec::new(),
+        in_facts: std::cell::Cell::new(false),
         counter_bounds: BTreeMap::new(),
         method_bounds: Vec::new(),
         cur_call_bounds: Vec::new(),

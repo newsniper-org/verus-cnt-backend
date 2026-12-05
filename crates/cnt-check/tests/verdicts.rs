@@ -1089,3 +1089,28 @@ fn a_comparison_of_bounded_terms_is_decided() {
     assert_ne!(alloc_verdict(&check(&ex_with("0", "8")), "f"), Verdict::Proved);
     assert!(matches!(alloc_verdict(&check(&ex_with("8", "8")), "f"), Verdict::Refuted { .. }));
 }
+
+#[test]
+fn a_linear_fact_of_the_requires_decides_a_comparison() {
+    // `requires len(v) < cap(v)`; charge `if 1 <= cap(v) - len(v) { 0 } else { 1 }` (the cost of
+    // making room for one more element), declared 0
+    let app = |f: &str| json!({ "app": { "fun": f, "args": [var("v")], "typ_args": [] } });
+    let amount = ite(
+        json!({ "le": [int(1), { "sub": [app("cap"), app("len")] }] }),
+        int(0),
+        int(1),
+    );
+    let mk = |requires: Value| {
+        let mut f = fun("f", &["v"], int(0), Some(charge(amount.clone())));
+        f["requires"] = requires;
+        export(vec![f])
+    };
+    let lt = json!([{ "lt": [app("len"), app("cap")] }]);
+    assert_eq!(alloc_verdict(&check(&mk(lt)), "f"), Verdict::Proved);
+    // `requires len(v) <= cap(v)` does not
+    let le = json!([{ "le": [app("len"), app("cap")] }]);
+    assert_ne!(alloc_verdict(&check(&mk(le)), "f"), Verdict::Proved);
+    // `requires !(cap(v) <= len(v))` does
+    let not_le = json!([{ "not": { "le": [app("cap"), app("len")] } }]);
+    assert_eq!(alloc_verdict(&check(&mk(not_le)), "f"), Verdict::Proved);
+}
