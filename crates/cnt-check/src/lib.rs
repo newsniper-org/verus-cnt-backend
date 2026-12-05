@@ -118,6 +118,9 @@ struct Checker<'a> {
     undecided: RefCell<BTreeMap<String, Term>>,
     /// How many loops the current body node is in
     loop_depth: usize,
+    /// The next `Seq` is the function's body itself, so what has run before an element of it is
+    /// everything since the function's entry (where a loop's `exit_bounds` apply)
+    at_top: bool,
     /// The definitions of spec functions
     specs: HashMap<&'a str, lin::SpecDef<'a>>,
     /// The conditions that the current function's `requires` state (conjuncts, and negated ones)
@@ -486,6 +489,7 @@ impl<'a> Checker<'a> {
     fn body(&mut self, b: &Body, label: &str) -> Cost {
         match b {
             Body::Seq(bs) => {
+                let top = std::mem::replace(&mut self.at_top, false);
                 let mut c = Cost::zero();
                 let mut lo_open = true;
                 // the paths that left early (`return`, ..) cost at most `left`; those that are
@@ -496,6 +500,26 @@ impl<'a> Checker<'a> {
                     let Some(before) = running.clone() else {
                         break; // what follows runs on no path
                     };
+                    // a loop of the function's body (not in a branch or another loop) whose
+                    // `invariant` / `ensures` bound the counter wherever it exits, and that has no
+                    // `return`: the count since the function's entry is in those bounds after it
+                    if top && let Some((elo, ehi)) = self.exit_bounds(b, label) {
+                        if let Some(ehi) = ehi {
+                            running = Some(ehi);
+                            if lo_open {
+                                c.lo = elo.unwrap_or(c.lo);
+                            }
+                            continue;
+                        }
+                        if let Some(elo) = elo {
+                            let x = self.body(b, label);
+                            running = x.fall_hi.as_ref().map(|f| before.add(f));
+                            if lo_open {
+                                c.lo = elo;
+                            }
+                            continue;
+                        }
+                    }
                     let x = self.body(b, label);
                     if x.exits {
                         left = join_opt(left, Some(before.add(&x.hi)));
@@ -781,9 +805,56 @@ impl<'a> Checker<'a> {
         }
     }
 
+    /// The bounds that a loop's `exit_bounds` give the count for `label` since the function's
+    /// entry where it exits, if it has no `return` (and so leaves only through its exits)
+    fn exit_bounds(&mut self, b: &Body, label: &str) -> Option<(Option<Lower>, Option<Upper>)> {
+        let Body::Loop(l) = b else { return None };
+        let s = serde_json::to_string(&l.body).expect("bodies serialize");
+        if s.contains("\"return\"") {
+            return None;
+        }
+        let mut lo: Option<Lower> = None;
+        let mut hi: Option<Upper> = None;
+        for e in l.exit_bounds.iter().filter(|e| e.label == label) {
+            if let Some(t) = &e.hi {
+                if let Some((_, u)) = self.bounds(t, "a loop's exit bound") {
+                    if u != Upper::Inf {
+                        hi = Some(match hi {
+                            // (both hold: either is a bound)
+                            Some(h) if h.is_zero() => h,
+                            _ => u,
+                        });
+                    }
+                }
+            }
+            if let Some(t) = &e.lo {
+                if let Some((l, _)) = self.bounds(t, "a loop's exit bound") {
+                    lo = Some(l);
+                }
+            }
+        }
+        if lo.is_none() && hi.is_none() { None } else { Some((lo, hi)) }
+    }
+
     fn check_case(&mut self, f: &FunctionRec, body: &Body, label: &str) -> (Verdict, String) {
         self.reasons.clear();
+        // (the function's body as one sequence: nested sequences and one-arm matches spliced in,
+        // so that a loop in it, such as a `for` loop's, is an element of it)
+        fn splice(b: &Body, out: &mut Vec<Body>) {
+            match b {
+                Body::Seq(bs) => bs.iter().for_each(|b| splice(b, out)),
+                Body::Match { arms } if arms.len() == 1 && arms[0].guard == Term::Bool(true) => {
+                    splice(&arms[0].body, out)
+                }
+                _ => out.push(b.clone()),
+            }
+        }
+        let mut flat = Vec::new();
+        splice(body, &mut flat);
+        let body = &Body::Seq(flat);
+        self.at_top = true;
         let cost = self.body(body, label);
+        self.at_top = false;
         let (dlo, dhi) = row_terms(&f.row, label).expect("a checked label");
         let dhi = dhi.map(|t| self.term_bounds(&t));
         let dlo = self.term_bounds(&dlo);
@@ -1097,6 +1168,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         env: HashMap::new(),
         undecided: RefCell::new(BTreeMap::new()),
         loop_depth: 0,
+        at_top: false,
         specs: ex
             .spec_functions
             .iter()

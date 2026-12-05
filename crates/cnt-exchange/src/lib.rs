@@ -271,7 +271,22 @@ pub struct LoopRec {
     pub iters: Option<Interval>,
     /// Some loop invariant mentions `allocated()` or `deallocated()`
     pub inv_mentions_counter: bool,
+    /// Bounds on a counter (the count since the function's entry) wherever the loop exits, from
+    /// its `invariant` and `ensures` clauses (format 2.4)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub exit_bounds: Vec<ExitBound>,
     pub body: Body,
+}
+
+/// `lo <= counter <= hi` where a loop exits (format 2.4)
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExitBound {
+    /// "alloc" or "dealloc"
+    pub label: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lo: Option<Term>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hi: Option<Term>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

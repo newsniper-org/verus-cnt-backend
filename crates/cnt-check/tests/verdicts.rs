@@ -776,3 +776,76 @@ fn an_iteration_cost_with_bounded_atoms_is_multiplied() {
     assert_eq!(alloc_verdict(&check(&ex("1")), "f"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&ex("2")), "f"), Verdict::Proved);
 }
+
+/// A loop with no iteration bound that calls `alloc_one`, whose invariant / ensures bound the
+/// count since the function's entry where it exits by `hi`
+fn bounded_loop(hi: Value, body_extra: Vec<Value>) -> Value {
+    let mut body = vec![call("alloc_one", vec![])];
+    body.extend(body_extra);
+    json!({ "loop": {
+        "source": "loop", "label": "#0", "decreases": true, "iters": null,
+        "inv_mentions_counter": true,
+        "exit_bounds": [{ "label": "alloc", "hi": hi }],
+        "body": seq(body)
+    } })
+}
+
+#[test]
+fn a_loop_exit_bound_bounds_the_count_since_entry() {
+    // allocates n: one before the loop, the loop's exit bound `n`, nothing after
+    let ex = export(vec![fun(
+        "f",
+        &["n"],
+        var("n"),
+        Some(seq(vec![call("alloc_one", vec![]), bounded_loop(var("n"), vec![])])),
+    )]);
+    let r = check(&ex);
+    assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+}
+
+#[test]
+fn what_follows_a_loop_exit_bound_is_added() {
+    // the exit bound is `n`, then one more: `n` is not a bound
+    let ex = export(vec![fun(
+        "f",
+        &["n"],
+        var("n"),
+        Some(seq(vec![bounded_loop(var("n"), vec![]), call("alloc_one", vec![])])),
+    )]);
+    let r = check(&ex);
+    assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+    let ex = export(vec![fun(
+        "f",
+        &["n"],
+        json!({ "add": [var("n"), int(1)] }),
+        Some(seq(vec![bounded_loop(var("n"), vec![]), call("alloc_one", vec![])])),
+    )]);
+    let r = check(&ex);
+    assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+}
+
+#[test]
+fn a_loop_exit_bound_is_not_used_where_it_does_not_apply() {
+    // a loop with a `return` (which leaves without the exit bound holding)
+    let ex = export(vec![fun(
+        "f",
+        &["n"],
+        var("n"),
+        Some(seq(vec![bounded_loop(var("n"), vec![json!("return")])])),
+    )]);
+    let r = check(&ex);
+    assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+    // a loop in a branch (this checker uses exit bounds only in the function's own sequence)
+    let ex = export(vec![fun(
+        "f",
+        &["n"],
+        var("n"),
+        Some(seq(vec![json!({ "if": {
+            "cond": gt(var("n"), int(5)),
+            "then": bounded_loop(var("n"), vec![]),
+            "els": null
+        } })])),
+    )]);
+    let r = check(&ex);
+    assert_ne!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+}
