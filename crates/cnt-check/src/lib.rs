@@ -678,7 +678,9 @@ impl<'a> Checker<'a> {
                 )),
                 _ => None,
             },
-            Term::Ite(c, a, b) if !has(c) => Some(Term::Ite(
+            // (a condition stays as it is, also where it states a counter's bound: the cases
+            // are split on it, and each branch is bounded)
+            Term::Ite(c, a, b) => Some(Term::Ite(
                 c.clone(),
                 Box::new(self.closure_counters(a, hi)?),
                 Box::new(self.closure_counters(b, hi)?),
