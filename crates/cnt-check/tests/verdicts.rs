@@ -1055,3 +1055,23 @@ fn a_call_bound_covers_a_trait_method_counted_by_name() {
     assert_eq!(alloc_verdict(&check(&ex_with("L")), "g"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&ex_with("M")), "g"), Verdict::Proved);
 }
+
+#[test]
+fn a_forall_bound_on_a_function_parameter_bounds_its_calls() {
+    // `requires forall|x| call_allocations(f, (x,)) <= 1`; the body calls `f(3)`: within 1
+    let ex_with = |bound: i64| {
+        let body = json!({ "call": {
+            "callee": { "param": "f" },
+            "args": [{ "term": int(3) }],
+            "site": { "file": "test.rs", "line": 1, "col": 1 },
+            "is_alloc_source": false
+        } });
+        let mut g = fun("g", &["f"], int(bound), Some(body));
+        g["params"][0]["callable"] = json!(true);
+        g["method_bounds"] = json!([{ "fun": "param:f", "typ_args": [], "label": "alloc",
+            "params": ["x"], "hi": int(1) }]);
+        read(&serde_json::to_string(&raw_export(vec![g])).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with(1)), "g"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with(0)), "g"), Verdict::Proved);
+}

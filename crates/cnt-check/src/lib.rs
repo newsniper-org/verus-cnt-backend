@@ -316,10 +316,28 @@ impl<'a> Checker<'a> {
     fn atom_bounds(&self, a: &Atom) -> (Option<i128>, Option<i128>) {
         match a {
             Atom::Var(x) => self.var_bounds.get(x).copied().unwrap_or((None, None)),
-            Atom::Counter { .. } => match self.counter_bounds.get(a) {
-                Some(b) => meet(lin::intrinsic_bounds(a), *b),
-                None => lin::intrinsic_bounds(a),
-            },
+            Atom::Counter { label, param, args } => {
+                let b = match self.counter_bounds.get(a) {
+                    Some(b) => meet(lin::intrinsic_bounds(a), *b),
+                    None => lin::intrinsic_bounds(a),
+                };
+                // (a `requires` bound for all arguments, `forall|x| call_<label>(f, (x,)) <= c`,
+                // on a function-typed parameter: format 2.6)
+                let fun = format!("param:{param}");
+                let args: Vec<Term> = serde_json::from_str(args).unwrap_or_default();
+                let hi = self.method_bounds.iter().find_map(|m| {
+                    if m.fun != fun || &m.label != label || m.params.len() != args.len() {
+                        return None;
+                    }
+                    let map: HashMap<&str, Term> =
+                        m.params.iter().map(|p| p.as_str()).zip(args.iter().cloned()).collect();
+                    lin::const_int(&subst(&m.hi, &map))
+                });
+                match hi {
+                    Some(h) => meet(b, (None, Some(h))),
+                    None => b,
+                }
+            }
             Atom::App(key) => {
                 let Some(k) = serde_json::from_str::<Term>(key)
                     .ok()
