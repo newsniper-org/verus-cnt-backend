@@ -511,7 +511,7 @@ impl<'a> Checker<'a> {
             let t = match (a, arg_closures.get(i).and_then(|c| c.as_ref())) {
                 // (a closure passed as the argument: its counters are named after it, and
                 // `closure_counters` gives them the closure's own bounds)
-                (_, Some(id)) if self.closures.contains_key(id.as_str()) => {
+                (_, Some(id)) if self.arg_fn(id).is_some() => {
                     Term::Var(format!("{CLOSURE_PREFIX}{id}"))
                 }
                 (Arg::Graded(g), _) => Term::Var(g.clone()),
@@ -577,6 +577,15 @@ impl<'a> Checker<'a> {
         Cost::exact(lo, hi)
     }
 
+    /// The parameters and row of a closure (by id) or function item (`fn:` and its id) that a
+    /// call passes as an argument
+    fn arg_fn(&self, id: &str) -> Option<(&'a [cnt_exchange::ParamRec], &'a cnt_exchange::Row)> {
+        match id.strip_prefix("fn:") {
+            Some(f) => self.funs.get(f).map(|f| (f.params.as_slice(), &f.row)),
+            None => self.closures.get(id).map(|c| (c.params.as_slice(), &c.row)),
+        }
+    }
+
     /// `t` (a callee's bound, renamed to the caller) with the counters of a closure that the
     /// caller passed replaced by that closure's own bound for them, its parameters being the
     /// counter's arguments: in an upper bound (`hi`), the closure's upper bound where the counter
@@ -585,22 +594,24 @@ impl<'a> Checker<'a> {
     /// None where a counter is anywhere else (a condition, a product with a non-constant), or
     /// the closure states no such bound: then `t` stays as it is.
     fn closure_counters(&self, t: &Term, hi: bool) -> Option<Term> {
+        // (a counter of a closure: the closure as the value of some other term, such as the
+        // argument of `drop_deallocations`, is left as it is)
         fn has(t: &Term) -> bool {
-            serde_json::to_string(t).is_ok_and(|s| s.contains(CLOSURE_PREFIX))
+            serde_json::to_string(t)
+                .is_ok_and(|s| s.contains(&format!("\"param\":\"{CLOSURE_PREFIX}")))
         }
         if !has(t) {
             return Some(t.clone());
         }
         let row_of = |label: &str, row: &RowVar, upper: bool| -> Option<Term> {
             let id = row.param.strip_prefix(CLOSURE_PREFIX)?;
-            let cl = self.closures.get(id)?;
-            if cl.params.len() != row.args.len() {
+            let (params, cl_row) = self.arg_fn(id)?;
+            if params.len() != row.args.len() {
                 return None;
             }
-            let (lo, hi) = row_terms(&cl.row, label)?;
+            let (lo, hi) = row_terms(cl_row, label)?;
             let b = if upper { hi? } else { lo };
-            let map: HashMap<&str, Term> = cl
-                .params
+            let map: HashMap<&str, Term> = params
                 .iter()
                 .map(|p| p.name.as_str())
                 .zip(row.args.iter().cloned())

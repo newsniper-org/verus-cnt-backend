@@ -991,3 +991,28 @@ fn a_boolean_spec_function_in_a_condition_is_unfolded() {
     assert_eq!(alloc_verdict(&check(&ex_with(true)), "f"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&ex_with(false)), "f"), Verdict::Proved);
 }
+
+#[test]
+fn a_function_item_argument_bounds_the_callee_counter() {
+    // `apply(h)` allocates `call_allocations(f, (2,))`, `h(y)` allocates `y`: within 2
+    let count =
+        json!({ "call_count": { "label": "alloc", "row": { "param": "f", "args": [int(2)] } } });
+    let ex_with = |bound: i64| {
+        let mut apply = fun("apply", &["f"], count.clone(), None);
+        apply["params"][0]["callable"] = json!(true);
+        let mut c = call(
+            "apply",
+            vec![json!({ "opaque": { "id": 0, "free_vars": [],
+            "site": { "file": "test.rs", "line": 1, "col": 1 } } })],
+        );
+        c["call"]["arg_closures"] = json!(["fn:h"]);
+        let mut ex = raw_export(vec![
+            fun("g", &[], int(bound), Some(c)),
+            fun("h", &["y"], var("y"), None),
+        ]);
+        ex["external_functions"].as_array_mut().unwrap().push(apply);
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    assert_eq!(alloc_verdict(&check(&ex_with(2)), "g"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&ex_with(1)), "g"), Verdict::Proved);
+}
