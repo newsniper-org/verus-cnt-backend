@@ -147,6 +147,8 @@ struct Checker<'a> {
     /// Linear facts `l >= 0` that the current function's `requires` state (its comparisons of
     /// linear terms, `len(view(v)) < spec_vec_capacity(v)`)
     lin_facts: Vec<Lin>,
+    /// The broadcast axioms' comparisons (format 2.6)
+    lin_axioms: &'a [cnt_exchange::LinAxiomRec],
     /// Whether `comparison_facts` is running (it reads comparisons; they do not read facts then)
     in_facts: std::cell::Cell<bool>,
     /// Bounds on counters that the current function's `requires` state: `!call_allocates(f, a)`
@@ -567,8 +569,58 @@ impl<'a> Checker<'a> {
             .iter()
             .filter_map(|(k, v)| serde_json::from_str::<Term>(k).ok().map(|t| (t, *v)))
             .collect();
-        env.iter()
+        if env
+            .iter()
             .any(|(t, v)| self.comparison_facts(t, *v).iter().any(by))
+        {
+            return true;
+        }
+        // (the broadcast axioms at the applications in `q`: `len(view(v)) <= cap(v)`)
+        q.atoms.keys().any(|a| {
+            self.axiom_instances(a)
+                .iter()
+                .any(|f| self.comparison_facts(f, true).iter().any(by))
+        })
+    }
+
+    /// The facts of the broadcast axioms whose trigger the application `a` matches
+    fn axiom_instances(&self, a: &Atom) -> Vec<Term> {
+        let Atom::App(key) = a else { return vec![] };
+        let Ok(Term::App { fun, args, typ_args, .. }) = serde_json::from_str::<Term>(key) else {
+            return vec![];
+        };
+        let mut out = Vec::new();
+        for ax in self.lin_axioms.iter() {
+            let Term::App { fun: tf, args: targs, typ_args: ttyps, .. } = &ax.trigger else {
+                continue;
+            };
+            if *tf != fun || targs.len() != args.len() || ttyps.len() != typ_args.len() {
+                continue;
+            }
+            // the trigger's arguments are the parameters, its type arguments the type parameters
+            let mut map: HashMap<&str, Term> = HashMap::new();
+            let mut ok = true;
+            for (t, a) in targs.iter().zip(args.iter()) {
+                match t {
+                    Term::Var(p) if ax.params.contains(p) && !map.contains_key(p.as_str()) => {
+                        map.insert(p.as_str(), a.clone());
+                    }
+                    _ => ok = false,
+                }
+            }
+            let mut tmap: HashMap<String, String> = HashMap::new();
+            for (t, a) in ttyps.iter().zip(typ_args.iter()) {
+                if ax.typ_params.contains(t) && !tmap.contains_key(t) {
+                    tmap.insert(t.clone(), a.clone());
+                } else {
+                    ok = false;
+                }
+            }
+            if ok && map.len() == ax.params.len() && tmap.len() == ax.typ_params.len() {
+                out.push(subst(&subst_typs(&ax.fact, &tmap), &map));
+            }
+        }
+        out
     }
 
     fn bounds(&mut self, t: &Term, what: &str) -> Option<(Lower, Upper)> {
@@ -1612,6 +1664,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         given: HashMap::new(),
         var_bounds: HashMap::new(),
         lin_facts: Vec::new(),
+        lin_axioms: &ex.lin_axioms,
         in_facts: std::cell::Cell::new(false),
         counter_bounds: BTreeMap::new(),
         method_bounds: Vec::new(),

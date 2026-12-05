@@ -1114,3 +1114,36 @@ fn a_linear_fact_of_the_requires_decides_a_comparison() {
     let not_le = json!([{ "not": { "le": [app("cap"), app("len")] } }]);
     assert_eq!(alloc_verdict(&check(&mk(not_le)), "f"), Verdict::Proved);
 }
+
+#[test]
+fn a_broadcast_axiom_instance_decides_a_comparison() {
+    // charge `if 1 <= cap(v) - len(v) { 0 } else { 1 }`, declared `if len(v) == cap(v) { 1 }
+    // else { 0 }`: the case `len(v) != cap(v)` and `cap(v) - len(v) < 1` is excluded by the
+    // axiom `forall v. len(v) <= cap(v)`
+    let app = |f: &str, x: Value| json!({ "app": { "fun": f, "args": [x], "typ_args": ["T"] } });
+    let v = var("v");
+    let amount = ite(
+        json!({ "le": [int(1), { "sub": [app("cap", v.clone()), app("len", v.clone())] }] }),
+        int(0),
+        int(1),
+    );
+    let declared = ite(
+        json!({ "eq": [app("len", v.clone()), app("cap", v.clone())] }),
+        int(1),
+        int(0),
+    );
+    let mk = |axioms: Value| {
+        let f = fun("f", &["v"], declared.clone(), Some(charge(amount.clone())));
+        let mut ex = serde_json::to_value(export(vec![f])).unwrap();
+        ex["lin_axioms"] = axioms;
+        read(&serde_json::to_string(&ex).unwrap()).expect("a well-formed export")
+    };
+    let w = var("w");
+    let ax = json!([{
+        "id": "ax", "typ_params": ["T"], "params": ["w"],
+        "trigger": app("cap", w.clone()),
+        "fact": { "le": [app("len", w.clone()), app("cap", w.clone())] }
+    }]);
+    assert_eq!(alloc_verdict(&check(&mk(ax)), "f"), Verdict::Proved);
+    assert_ne!(alloc_verdict(&check(&mk(json!([]))), "f"), Verdict::Proved);
+}

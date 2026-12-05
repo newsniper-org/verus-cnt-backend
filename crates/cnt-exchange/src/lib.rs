@@ -31,6 +31,21 @@ pub struct Exchange {
     /// The definitions that mention their type parameters (format 2.2)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub generic_spec_functions: Vec<GenericSpecFunRec>,
+    /// Comparisons that broadcast axioms state for all arguments (format 2.6)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub lin_axioms: Vec<LinAxiomRec>,
+}
+
+/// A broadcast axiom `forall typ_params, params. fact` (format 2.6): `fact` is a comparison and
+/// `trigger` an application in it of `params` (each once, as `var`s), with `typ_params` as its
+/// type arguments. It holds at every application that matches `trigger`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LinAxiomRec {
+    pub id: String,
+    pub typ_params: Vec<String>,
+    pub params: Vec<String>,
+    pub trigger: Term,
+    pub fact: Term,
 }
 
 /// A spec function's definition: `fun(params) = body`
