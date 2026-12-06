@@ -689,7 +689,16 @@ impl<'a> Checker<'a> {
                 .zip(typ_args.iter().cloned())
                 .collect()
         } else {
-            HashMap::new()
+            // (type arguments that do not match the parameters: each parameter becomes a type
+            // of its own for this call, so that nothing of the callee's that depends on it is
+            // taken to be the same as at another call)
+            static CALL: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+            let n = CALL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            callee
+                .typ_params
+                .iter()
+                .map(|p| (p.clone(), format!("?{p}@{n}")))
+                .collect()
         };
         // a callee that states no bound for the label may do any number of them, unless a
         // declaration bounds it
@@ -767,7 +776,7 @@ impl<'a> Checker<'a> {
             }
             go(t, &map)
         };
-        let lo = subst_typs(&rename(&lo), &tmap);
+        let lo = rename(&subst_typs(&lo, &tmap));
         let lo = self.closure_counters(&lo, false).unwrap_or(lo);
         let what = format!("the bound of `{}`", callee.id);
         let lo = match self.bounds(&lo, &what) {
@@ -775,7 +784,7 @@ impl<'a> Checker<'a> {
             None => Lower::zero(),
         };
         let hi = match hi.map(|h| {
-            let h = subst_typs(&rename(&h), &tmap);
+            let h = rename(&subst_typs(&h, &tmap));
             self.closure_counters(&h, true).unwrap_or(h)
         }) {
             None => {

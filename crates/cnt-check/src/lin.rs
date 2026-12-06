@@ -117,6 +117,19 @@ pub fn subst_typs(t: &Term, tmap: &HashMap<String, String>) -> Term {
     fn walk(v: &mut serde_json::Value, tmap: &HashMap<String, String>) {
         match v {
             serde_json::Value::Object(m) => {
+                // an opaque term of a generic definition may depend on its type arguments (a
+                // const generic, `size_of::<T>() / 4`): the type arguments go into its identity,
+                // as `subst` puts the values of its free variables there, so that the opaque
+                // terms of two instances with other type arguments stay apart
+                if let Some(serde_json::Value::Object(o)) = m.get_mut("opaque")
+                    && let Some(serde_json::Value::Array(fv)) = o.get_mut("free_vars")
+                {
+                    let mut ps: Vec<(&String, &String)> = tmap.iter().collect();
+                    ps.sort();
+                    for (p, a) in ps {
+                        fv.push(serde_json::Value::String(format!("{p}:={a}")));
+                    }
+                }
                 // (an application's type arguments, and those of a function counted by name)
                 for k in ["app", "row"] {
                     if let Some(serde_json::Value::Object(app)) = m.get_mut(k)
@@ -633,5 +646,25 @@ mod subst_typs_tests {
             unreachable!()
         };
         assert_eq!(typ_args, ["alloc::vec::Vec<u8, test_crate::T>"]);
+    }
+
+    #[test]
+    fn opaque_terms_record_the_type_arguments() {
+        let t = Term::Opaque {
+            id: 5,
+            free_vars: vec!["b".into()],
+            site: cnt_exchange::Site {
+                file: "f".into(),
+                line: 1,
+                col: 1,
+            },
+        };
+        let at = |a: &str| subst_typs(&t, &HashMap::from([("N".to_string(), a.to_string())]));
+        assert_ne!(at("3"), at("1"));
+        assert_eq!(at("3"), at("3"));
+        let Term::Opaque { free_vars, .. } = at("3") else {
+            unreachable!()
+        };
+        assert_eq!(free_vars, ["b", "N:=3"]);
     }
 }

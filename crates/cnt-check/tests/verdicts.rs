@@ -1161,3 +1161,62 @@ fn a_linear_fact_of_the_requires_shows_the_declared_bound_large_enough() {
     assert_eq!(alloc_verdict(&check(&mk(req)), "f"), Verdict::Proved);
     assert_ne!(alloc_verdict(&check(&mk(json!([]))), "f"), Verdict::Proved);
 }
+
+/// `gen::<N>(b)` allocates `if 2 < <opaque in N> { if b {1} else {0} } else { if b {0} else {1} }`
+/// (as `if N > 2 ..` with a const generic `N` exports); `f` calls it with `<3>(true)` and
+/// `<1>(false)` (or with the same type argument twice)
+fn generic_opaque(second: &str) -> Exchange {
+    let opaque = json!({ "opaque": { "id": 5, "free_vars": [], "site": { "file": "test.rs", "line": 1, "col": 1 } } });
+    let b = var("b");
+    let hi = ite(
+        json!({ "lt": [int(2), opaque] }),
+        ite(b.clone(), int(1), int(0)),
+        ite(b, int(0), int(1)),
+    );
+    let mut g = fun("gen", &["b"], hi.clone(), None);
+    g["row"]["closed"]["alloc"]["lo"] = hi;
+    g["params"][0]["typ"] = json!("bool");
+    g["typ_params"] = json!(["N"]);
+    let at = |n: &str, b: bool| {
+        let mut c = call("gen", vec![json!({ "bool": b })]);
+        c["call"]["typ_args"] = json!([n]);
+        c
+    };
+    let mut ex = serde_json::to_value(export(vec![fun(
+        "f",
+        &[],
+        int(1),
+        Some(seq(vec![at("3", true), at(second, false)])),
+    )]))
+    .unwrap();
+    ex["external_functions"].as_array_mut().unwrap().push(g);
+    read(&serde_json::to_string(&ex).unwrap()).unwrap()
+}
+
+#[test]
+fn opaque_terms_of_other_type_arguments_are_not_the_same() {
+    // with <3> and <1> the two conditions differ (the run allocates 2), with <3> twice they are
+    // the same (each case costs 1)
+    let r = check(&generic_opaque("1"));
+    assert!(!matches!(alloc_verdict(&r, "f"), Verdict::Proved), "{r:?}");
+    let r = check(&generic_opaque("3"));
+    assert_eq!(alloc_verdict(&r, "f"), Verdict::Proved, "{r:?}");
+}
+
+#[test]
+fn a_callers_type_parameter_in_an_argument_is_not_the_callees() {
+    // `h::<T>(n)` allocates exactly `n`; `f::<T>` calls `h::<u8>(size::<T>())` within
+    // `size::<u8>()`: the argument names the caller's `T`, which is not the callee's `T := u8`
+    let size = |t: &str| json!({ "app": { "fun": "size", "args": [], "typ_args": [t] } });
+    let mut h = fun("h", &["n"], var("n"), None);
+    h["row"]["closed"]["alloc"]["lo"] = var("n");
+    h["typ_params"] = json!(["T"]);
+    let mut c = call("h", vec![size("T")]);
+    c["call"]["typ_args"] = json!(["u8"]);
+    let mut f = fun("f", &[], size("u8"), Some(seq(vec![c])));
+    f["typ_params"] = json!(["T"]);
+    let mut ex = serde_json::to_value(export(vec![f])).unwrap();
+    ex["external_functions"].as_array_mut().unwrap().push(h);
+    let r = check(&read(&serde_json::to_string(&ex).unwrap()).unwrap());
+    assert!(!matches!(alloc_verdict(&r, "f"), Verdict::Proved), "{r:?}");
+}
