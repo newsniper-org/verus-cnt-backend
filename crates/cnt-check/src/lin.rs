@@ -408,7 +408,9 @@ pub fn term_bounds_with(t: &Term, ctx: &Ctx, depth: usize) -> Option<(Lower, Upp
             if depth < MAX_UNFOLD
                 && let Some((typ_params, params, body)) = (ctx.spec)(fun)
                 && params.len() == args.len()
-                && (typ_params.is_empty() || typ_params.len() == typ_args.len())
+                // (a definition without type parameters applied with type arguments: its terms
+                // may still depend on them, so it is not unfolded)
+                && typ_params.len() == typ_args.len()
             {
                 let map: HashMap<&str, Term> = params
                     .iter()

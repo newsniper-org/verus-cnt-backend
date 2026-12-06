@@ -1,0 +1,535 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "2.7",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "cg",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    },
+    {
+      "name": "rc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "rc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "cg::f",
+      "rust_path": "cg::f",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "cg.rs",
+        "line": 14,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "cg::g1",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "typ_args": [
+                "3"
+              ],
+              "site": {
+                "file": "cg.rs",
+                "line": 15,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "cg::g2",
+                  "resolved": null
+                }
+              },
+              "args": [],
+              "typ_args": [
+                "1"
+              ],
+              "site": {
+                "file": "cg.rs",
+                "line": 16,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cg::g1",
+      "rust_path": "cg::g1",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "typ_params": [
+        "N"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "cg::k",
+                "args": [],
+                "typ_args": [
+                  "N"
+                ]
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "cg.rs",
+        "line": 6,
+        "col": 1
+      },
+      "body": {
+        "if": {
+          "cond": {
+            "lt": [
+              {
+                "int": "2"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [],
+                  "site": {
+                    "file": "cg.rs",
+                    "line": 7,
+                    "col": 8
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::boxed::impl&%0::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "int": "1"
+                  }
+                }
+              ],
+              "typ_args": [
+                "u8"
+              ],
+              "site": {
+                "file": "cg.rs",
+                "line": 7,
+                "col": 24
+              },
+              "is_alloc_source": false
+            }
+          },
+          "els": null
+        }
+      }
+    },
+    {
+      "id": "cg::g2",
+      "rust_path": "cg::g2",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "typ_params": [
+        "N"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "sub": [
+                {
+                  "int": "1"
+                },
+                {
+                  "app": {
+                    "fun": "cg::k",
+                    "args": [],
+                    "typ_args": [
+                      "N"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "cg.rs",
+        "line": 10,
+        "col": 1
+      },
+      "body": {
+        "if": {
+          "cond": {
+            "le": [
+              {
+                "opaque": {
+                  "id": 1,
+                  "free_vars": [],
+                  "site": {
+                    "file": "cg.rs",
+                    "line": 11,
+                    "col": 8
+                  }
+                }
+              },
+              {
+                "int": "2"
+              }
+            ]
+          },
+          "then": {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "alloc::boxed::impl&%0::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "int": "1"
+                  }
+                }
+              ],
+              "typ_args": [
+                "u8"
+              ],
+              "site": {
+                "file": "cg.rs",
+                "line": 11,
+                "col": 25
+              },
+              "is_alloc_source": false
+            }
+          },
+          "els": null
+        }
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::boxed::impl&%0::new",
+      "rust_path": "alloc::boxed::Box::<T>::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "T"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
+      "site": {
+        "file": "vstd/std_specs/smart_ptrs.rs",
+        "line": 51,
+        "col": 1
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "cg::k",
+      "params": [],
+      "body": {
+        "ite": [
+          {
+            "lt": [
+              {
+                "int": "2"
+              },
+              {
+                "opaque": {
+                  "id": 2,
+                  "free_vars": [],
+                  "site": {
+                    "file": "cg.rs",
+                    "line": 4,
+                    "col": 50
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "int": "1"
+          },
+          {
+            "int": "0"
+          }
+        ]
+      }
+    }
+  ]
+}

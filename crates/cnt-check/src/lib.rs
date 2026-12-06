@@ -803,7 +803,13 @@ impl<'a> Checker<'a> {
     /// call passes as an argument
     fn arg_fn(&self, id: &str) -> Option<(&'a [cnt_exchange::ParamRec], &'a cnt_exchange::Row)> {
         match id.strip_prefix("fn:") {
-            Some(f) => self.funs.get(f).map(|f| (f.params.as_slice(), &f.row)),
+            // (a generic function's row is read at its type arguments, which a function passed
+            // by name does not record: none then)
+            Some(f) => self
+                .funs
+                .get(f)
+                .filter(|f| f.typ_params.is_empty())
+                .map(|f| (f.params.as_slice(), &f.row)),
             None => self.closures.get(id).map(|c| (c.params.as_slice(), &c.row)),
         }
     }
@@ -1099,7 +1105,7 @@ impl<'a> Checker<'a> {
                     // at most `n` complete iterations, then a part of one up to where it leaves
                     // the loop (a `break`, or a `return`)
                     self.loop_depth += 1;
-                    let last = self.until_exit(&l.body, label);
+                    let last = self.until_exit(&l.body, label, &l.label);
                     self.loop_depth -= 1;
                     match (times(n, per), last) {
                         (Some(all), Some(last)) => all.add(&last),
@@ -1259,17 +1265,18 @@ impl<'a> Checker<'a> {
         }
     }
 
-    /// The verdict for one label, in the current case (`self.env`)
-    /// The most that running `b` can cost until it leaves the loop around it (a `break` or a
-    /// `return`); None if it cannot leave it
-    fn until_exit(&mut self, b: &Body, label: &str) -> Option<Upper> {
+    /// The most that running `b` can cost until it leaves the loop `this` around it (a `break`,
+    /// a `return`, or a `continue` of an enclosing loop); None if it cannot leave it
+    fn until_exit(&mut self, b: &Body, label: &str, this: &str) -> Option<Upper> {
         match b {
             Body::Break(_) | Body::Return => Some(Upper::zero()),
+            // (a `continue` of an enclosing loop leaves this one before its iteration completes)
+            Body::Continue(Some(l)) if l != this => Some(Upper::zero()),
             Body::Seq(bs) => {
                 let mut before = Upper::zero();
                 let mut best: Option<Upper> = None;
                 for b in bs {
-                    if let Some(x) = self.until_exit(b, label) {
+                    if let Some(x) = self.until_exit(b, label, this) {
                         let here = before.add(&x);
                         best = Some(match best {
                             Some(u) => u.join(&here),
@@ -1281,8 +1288,8 @@ impl<'a> Checker<'a> {
                 best
             }
             Body::If { then, els, .. } => {
-                let t = self.until_exit(then, label);
-                let e = els.as_ref().and_then(|e| self.until_exit(e, label));
+                let t = self.until_exit(then, label, this);
+                let e = els.as_ref().and_then(|e| self.until_exit(e, label, this));
                 match (t, e) {
                     (Some(a), Some(b)) => Some(a.join(&b)),
                     (a, b) => a.or(b),
@@ -1291,7 +1298,7 @@ impl<'a> Checker<'a> {
             Body::Match { arms } => {
                 let mut r: Option<Upper> = None;
                 for a in arms {
-                    if let Some(x) = self.until_exit(&a.body, label) {
+                    if let Some(x) = self.until_exit(&a.body, label, this) {
                         r = Some(match r {
                             Some(u) => u.join(&x),
                             None => x,
@@ -1303,7 +1310,10 @@ impl<'a> Checker<'a> {
             // a loop inside that leaves both loops: all of it (an over-approximation)
             Body::Loop(inner) => {
                 let s = serde_json::to_string(&inner.body).expect("bodies serialize");
-                if s.contains("\"return\"") || s.contains("\"break\"") {
+                if s.contains("\"return\"")
+                    || s.contains("\"break\"")
+                    || continues_out(&inner.body, &mut vec![inner.label.as_str()])
+                {
                     Some(self.body(b, label).hi)
                 } else {
                     None
@@ -1643,9 +1653,24 @@ fn app_bounds(ex: &Exchange) -> AppBounds {
     for s in ex.spec_functions.iter() {
         add("", serde_json::to_value(s).expect("exports serialize"));
     }
-    // (a bound on an application in a generic definition holds at every type argument)
+    drop(add);
+    // (a bound on an application in a generic definition that does not mention its type
+    // parameters holds everywhere; one that does holds where the definition's context gave it,
+    // which is none of the functions': not used)
     for s in ex.generic_spec_functions.iter() {
-        add("", serde_json::to_value(s).expect("exports serialize"));
+        let mut found = Vec::new();
+        walk(&serde_json::to_value(s).expect("exports serialize"), &mut found);
+        for (fun, typ_args, b) in found {
+            if typ_args
+                .iter()
+                .any(|t| lin::typ_idents(t).any(|i| s.typ_params.iter().any(|p| p == i)))
+            {
+                continue;
+            }
+            let key = serde_json::to_string(&(&fun, &typ_args)).expect("strings serialize");
+            let e = table.global.entry(key).or_insert((None, None));
+            *e = meet(*e, b);
+        }
     }
     table
 }
@@ -1739,4 +1764,28 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         });
     }
     out
+}
+
+/// Whether `b` has a `continue` of a loop outside the loops labelled `inside` (those around it)
+fn continues_out<'b>(b: &'b Body, inside: &mut Vec<&'b str>) -> bool {
+    match b {
+        Body::Continue(Some(l)) => !inside.contains(&l.as_str()),
+        Body::Continue(None) => false,
+        Body::Seq(bs) => bs.iter().any(|b| continues_out(b, inside)),
+        Body::If { then, els, .. } => {
+            continues_out(then, inside) || els.as_ref().is_some_and(|e| continues_out(e, inside))
+        }
+        Body::Match { arms } => arms.iter().any(|a| continues_out(&a.body, inside)),
+        Body::Loop(l) => {
+            inside.push(l.label.as_str());
+            let r = continues_out(&l.body, inside);
+            inside.pop();
+            r
+        }
+        Body::Call(_)
+        | Body::Charge { .. }
+        | Body::Closure(_)
+        | Body::Return
+        | Body::Break(_) => false,
+    }
 }

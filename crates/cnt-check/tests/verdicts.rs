@@ -1220,3 +1220,28 @@ fn a_callers_type_parameter_in_an_argument_is_not_the_callees() {
     let r = check(&read(&serde_json::to_string(&ex).unwrap()).unwrap());
     assert!(!matches!(alloc_verdict(&r, "f"), Verdict::Proved), "{r:?}");
 }
+
+/// The exports in `tests/regress` (README there): an earlier version proved these bounds, which
+/// a run of the program breaks
+#[test]
+fn regressions_are_not_proved() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/regress");
+    for (file, id, label) in [
+        ("cg", "cg::f", "alloc"),
+        ("fnitem", "fnitem::caller", "alloc"),
+        ("cont2", "cont2::f", "alloc"),
+        ("mk", "mk::g", "alloc"),
+    ] {
+        let text = std::fs::read_to_string(format!("{dir}/{file}.json")).unwrap();
+        let ex = read(&text).unwrap();
+        let r = check(&ex);
+        let f = r.iter().find(|f| f.id == id).unwrap_or_else(|| panic!("no {id}"));
+        let l = f
+            .labels
+            .iter()
+            .flatten()
+            .find(|l| l.label == label)
+            .unwrap_or_else(|| panic!("no {label} for {id}"));
+        assert!(!matches!(l.verdict, Verdict::Proved), "{file}: {id} {label}: {:?}", l.verdict);
+    }
+}

@@ -1,0 +1,1546 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "2.7",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "cont2",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    },
+    {
+      "name": "rc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "rc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "cont2::f",
+      "rust_path": "cont2::f",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "cont2.rs",
+        "line": 5,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 0,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "cont2.rs",
+                        "line": 6,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "cont2.rs",
+                "line": 6,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 1,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "cont2.rs",
+                        "line": 6,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "cont2.rs",
+                "line": 6,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "'outer",
+                      "decreases": true,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "int": "1"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "int": "1"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
+                      "inv_mentions_counter": false,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 2,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "cont2.rs",
+                                        "line": 6,
+                                        "col": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "cont2.rs",
+                                "line": 6,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "'outer"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "loop": {
+                              "source": "while",
+                              "label": "#1",
+                              "decreases": true,
+                              "iters": {
+                                "lo": {
+                                  "int": "0"
+                                },
+                                "hi": {
+                                  "ite": [
+                                    {
+                                      "le": [
+                                        {
+                                          "int": "0"
+                                        },
+                                        {
+                                          "int": "0"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "int": "0"
+                                    },
+                                    {
+                                      "int": "0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "inv_mentions_counter": false,
+                              "body": {
+                                "seq": [
+                                  {
+                                    "call": {
+                                      "callee": {
+                                        "fun": {
+                                          "id": "alloc::boxed::impl&%0::new",
+                                          "resolved": null
+                                        }
+                                      },
+                                      "args": [
+                                        {
+                                          "term": {
+                                            "int": "1"
+                                          }
+                                        }
+                                      ],
+                                      "typ_args": [
+                                        "u8"
+                                      ],
+                                      "site": {
+                                        "file": "cont2.rs",
+                                        "line": 11,
+                                        "col": 21
+                                      },
+                                      "is_alloc_source": false
+                                    }
+                                  },
+                                  {
+                                    "continue": "'outer"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cont2::g",
+      "rust_path": "cont2::g",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "cont2.rs",
+        "line": 18,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "cont2.rs",
+                        "line": 19,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "cont2.rs",
+                "line": 19,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "cont2.rs",
+                        "line": 19,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "cont2.rs",
+                "line": 19,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "'outer",
+                      "decreases": true,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "int": "1"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "int": "1"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
+                      "inv_mentions_counter": false,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 5,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "cont2.rs",
+                                        "line": 19,
+                                        "col": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "cont2.rs",
+                                "line": 19,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "'outer"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "loop": {
+                              "source": "while",
+                              "label": "#1",
+                              "decreases": true,
+                              "iters": {
+                                "lo": {
+                                  "int": "0"
+                                },
+                                "hi": {
+                                  "ite": [
+                                    {
+                                      "le": [
+                                        {
+                                          "int": "0"
+                                        },
+                                        {
+                                          "int": "0"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "int": "0"
+                                    },
+                                    {
+                                      "int": "0"
+                                    }
+                                  ]
+                                }
+                              },
+                              "inv_mentions_counter": false,
+                              "body": {
+                                "seq": [
+                                  {
+                                    "call": {
+                                      "callee": {
+                                        "fun": {
+                                          "id": "alloc::boxed::impl&%0::new",
+                                          "resolved": null
+                                        }
+                                      },
+                                      "args": [
+                                        {
+                                          "term": {
+                                            "int": "1"
+                                          }
+                                        }
+                                      ],
+                                      "typ_args": [
+                                        "u8"
+                                      ],
+                                      "site": {
+                                        "file": "cont2.rs",
+                                        "line": 24,
+                                        "col": 21
+                                      },
+                                      "is_alloc_source": false
+                                    }
+                                  },
+                                  {
+                                    "continue": "'outer"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [
+    {
+      "id": "alloc::boxed::impl&%0::new",
+      "rust_path": "alloc::boxed::Box::<T>::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "t",
+          "index": 0,
+          "mode": "exec",
+          "typ": "T",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "T"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "1"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
+      "site": {
+        "file": "vstd/std_specs/smart_ptrs.rs",
+        "line": 51,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::IntoIterator::into_iter",
+      "rust_path": "core::iter::traits::collect::IntoIterator::into_iter",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "Self%",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "Self%"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 672,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "core::iter::traits::collect::impl&%0::into_iter",
+      "rust_path": "<I as core::iter::traits::collect::IntoIterator>::into_iter",
+      "kind": "trait_method_impl",
+      "trait_method": "core::iter::traits::collect::IntoIterator::into_iter",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "i",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "I"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "i"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 680,
+        "col": 1
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::new",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::new",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "iter",
+          "index": 0,
+          "mode": "exec",
+          "typ": "I",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "I"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "var": "s"
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
+      "ret": "s",
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1368,
+        "col": 5
+      },
+      "body": null
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::next",
+      "rust_path": "vstd::std_specs::iter::VerusForLoopWrapper::<I>::next",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": true
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut vstd::std_specs::iter::VerusForLoopWrapper<I>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "I"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_cost",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 10,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1410,
+                        "col": 35
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "I"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 11,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "I"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": {
+          "lt": [
+            {
+              "int": "0"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                "args": [
+                  {
+                    "opaque": {
+                      "id": 12,
+                      "free_vars": [
+                        "self"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/iter.rs",
+                        "line": 1411,
+                        "col": 46
+                      }
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "I"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      },
+      "terminates": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "requires": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "var": "self"
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
+      "site": {
+        "file": "vstd/std_specs/iter.rs",
+        "line": 1392,
+        "col": 5
+      },
+      "body": null
+    }
+  ],
+  "closures": [],
+  "drop_types": [],
+  "spec_functions": [
+    {
+      "id": "vstd::std_specs::iter::impl&%12::index",
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 20,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/std_specs/iter.rs",
+            "line": 1341,
+            "col": 9
+          }
+        }
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::seq::impl&%2::take",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "n"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::subrange",
+          "args": [
+            {
+              "var": "self"
+            },
+            {
+              "int": "0"
+            },
+            {
+              "var": "n"
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%0::all",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self",
+        "pred"
+      ],
+      "body": {
+        "opaque": {
+          "id": 19,
+          "free_vars": [
+            "i",
+            "pred",
+            "self"
+          ],
+          "site": {
+            "file": "vstd/seq_lib.rs",
+            "line": 131,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::wf",
+      "typ_params": [
+        "I"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "opaque": {
+                  "id": 13,
+                  "free_vars": [
+                    "self"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/iter.rs",
+                    "line": 1357,
+                    "col": 13
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::iter::impl&%12::wf_inner",
+                  "args": [
+                    {
+                      "var": "self"
+                    }
+                  ],
+                  "typ_args": [
+                    "I"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "implies": [
+              {
+                "app": {
+                  "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                  "args": [
+                    {
+                      "opaque": {
+                        "id": 14,
+                        "free_vars": [
+                          "self"
+                        ],
+                        "site": {
+                          "file": "vstd/std_specs/iter.rs",
+                          "line": 1359,
+                          "col": 13
+                        }
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "I"
+                  ]
+                }
+              },
+              {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "app": {
+                              "fun": "vstd::seq::Seq::len",
+                              "args": [
+                                {
+                                  "opaque": {
+                                    "id": 15,
+                                    "free_vars": [
+                                      "self"
+                                    ],
+                                    "site": {
+                                      "file": "vstd/std_specs/iter.rs",
+                                      "line": 1360,
+                                      "col": 21
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "<I as core::iter::traits::iterator::Iterator>::Item"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": null
+                              }
+                            }
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::iter::impl&%12::index",
+                              "args": [
+                                {
+                                  "var": "self"
+                                }
+                              ],
+                              "typ_args": [
+                                "I"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "opaque": {
+                          "id": 16,
+                          "free_vars": [
+                            "i",
+                            "self"
+                          ],
+                          "site": {
+                            "file": "vstd/std_specs/iter.rs",
+                            "line": 1361,
+                            "col": 21
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::seq_lib::impl&%0::all",
+                      "args": [
+                        {
+                          "app": {
+                            "fun": "vstd::seq::impl&%2::take",
+                            "args": [
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::iter::IteratorSpec::produces",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 17,
+                                        "free_vars": [
+                                          "self"
+                                        ],
+                                        "site": {
+                                          "file": "vstd/std_specs/iter.rs",
+                                          "line": 1362,
+                                          "col": 21
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "I"
+                                  ]
+                                }
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::iter::impl&%12::index",
+                                  "args": [
+                                    {
+                                      "var": "self"
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "I"
+                                  ]
+                                }
+                              }
+                            ],
+                            "typ_args": [
+                              "bool"
+                            ]
+                          }
+                        },
+                        {
+                          "opaque": {
+                            "id": 18,
+                            "free_vars": [
+                              "p"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/iter.rs",
+                              "line": 1362,
+                              "col": 70
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "bool"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
