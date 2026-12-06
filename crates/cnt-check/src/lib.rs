@@ -20,7 +20,7 @@ use cnt_exchange::{Arg, Body, Callee, Exchange, FunctionRec, Interval, RowVar, T
 use lin::{Atom, Ctx, Lin, Lower, Upper, subst, subst_typs, term_bounds_with};
 use serde::Serialize;
 use std::cell::RefCell;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// At most this many conditions are split into cases (2^n runs of a function's body)
 pub const MAX_SPLIT: usize = 6;
@@ -142,6 +142,9 @@ struct Checker<'a> {
     app_bounds: AppBounds,
     /// The id of the function being checked (for its entries in `app_bounds`)
     cur: String,
+    /// The functions and closures whose own rows for a label that Verus does not check (not in
+    /// [`LABELS`]) the current verdict used: it holds only where theirs do
+    used_rows: RefCell<BTreeSet<String>>,
     /// Bounds on parameters that the current function's `requires` state (`x <= c`, ..)
     var_bounds: HashMap<String, (Option<i128>, Option<i128>)>,
     /// Linear facts `l >= 0` that the current function's `requires` state (its comparisons of
@@ -713,7 +716,10 @@ impl<'a> Checker<'a> {
             Some((*d, d.row.get(label)?))
         };
         let (lo, hi) = match row_terms(callee.row, label) {
-            Some(b) => b,
+            Some(b) => {
+                self.note_row(callee.id, label);
+                b
+            }
             None => match declared() {
                 Some((d, iv)) => {
                     self.trusted.insert(format!("{}: {}", d.name(), d.why));
@@ -843,6 +849,7 @@ impl<'a> Checker<'a> {
                 return None;
             }
             let (lo, hi) = row_terms(cl_row, label)?;
+            self.note_row(id.strip_prefix(FN_PREFIX).unwrap_or(id), label);
             let b = if upper { hi? } else { lo };
             let map: HashMap<&str, Term> = params
                 .iter()
@@ -892,6 +899,13 @@ impl<'a> Checker<'a> {
     /// (an operator marker or a vstd axiom at its type arguments; upper only, the lower being 0),
     /// else from the function's own row at its type arguments. None where there is neither, or
     /// the bound itself counts a function value or a function by name.
+    /// Record that the current verdict uses the row of `id` for `label`
+    fn note_row(&self, id: &str, label: &str) {
+        if !LABELS.contains(&label) {
+            self.used_rows.borrow_mut().insert(id.to_string());
+        }
+    }
+
     fn named_fn_bound(&self, id: &str, label: &str, row: &RowVar, upper: bool) -> Option<Term> {
         if let Some(mb) = self
             .method_bounds
@@ -921,6 +935,7 @@ impl<'a> Checker<'a> {
             return None;
         }
         let (lo, hi) = row_terms(&f.row, label)?;
+        self.note_row(id, label);
         let b = if upper { hi? } else { lo };
         let map: HashMap<&str, Term> = f
             .params
@@ -1617,22 +1632,13 @@ fn app_bounds(ex: &Exchange) -> AppBounds {
         global: HashMap::new(),
         local: HashMap::new(),
     };
-    let typ_params: HashMap<&str, &Vec<String>> = ex
-        .functions
-        .iter()
-        .chain(ex.external_functions.iter())
-        .map(|f| (f.id.as_str(), &f.typ_params))
-        .collect();
     let mut add = |scope: &str, v: serde_json::Value| {
         let mut found = Vec::new();
         walk(&v, &mut found);
-        let params = typ_params.get(scope);
         for (fun, typ_args, b) in found {
-            let local = params.is_some_and(|ps| {
-                typ_args
-                    .iter()
-                    .any(|t| lin::typ_idents(t).any(|i| ps.iter().any(|p| p == i)))
-            });
+            // (a function's bounds may come from its own context, such as a requires
+            // `!drop_may_deallocate::<T>()` or its trait bounds: they hold in it only)
+            let local = !scope.is_empty();
             let key = serde_json::to_string(&(&fun, &typ_args)).expect("strings serialize");
             let map = if local {
                 table.local.entry(scope.to_string()).or_default()
@@ -1727,8 +1733,16 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         closures: ex.closures.iter().map(|c| (c.id.as_str(), c)).collect(),
         app_bounds: app_bounds(ex),
         cur: String::new(),
+        used_rows: RefCell::new(BTreeSet::new()),
     };
     let mut out = Vec::new();
+    let mut uses: HashMap<(String, String), BTreeSet<String>> = HashMap::new();
+    let externals: HashSet<&str> = ex
+        .external_functions
+        .iter()
+        .map(|f| f.id.as_str())
+        .filter(|id| !ex.functions.iter().any(|f| f.id == *id))
+        .collect();
     for f in ex.functions.iter() {
         let skipped = if f.body.is_none() {
             Some("no body")
@@ -1745,7 +1759,20 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
                     .filter(|l| LABELS.contains(&l.as_str()) || f.row.closed.contains_key(*l))
                     .map(|l| {
                         checker.trusted.clear();
+                        checker.used_rows.borrow_mut().clear();
                         let verdict = checker.check_label(f, body, l);
+                        let mut used = std::mem::take(&mut *checker.used_rows.borrow_mut());
+                        // (an external function's row is its crate's claim, checked, if at all,
+                        // on that crate's export: trusted here, and listed)
+                        for g in used.iter().filter(|g| externals.contains(g.as_str())) {
+                            checker.trusted.insert(format!(
+                                "{g}: its {l} bound, stated by its crate and not checked here"
+                            ));
+                        }
+                        used.retain(|g| !externals.contains(g.as_str()));
+                        if !used.is_empty() {
+                            uses.insert((f.id.clone(), l.to_string()), used);
+                        }
                         LabelResult {
                             label: l.to_string(),
                             verdict,
@@ -1763,7 +1790,71 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
             skipped,
         });
     }
+    rely_on_proved_rows(&mut out, &uses);
     out
+}
+
+/// A verdict on a label that Verus does not check holds only where the rows of the callees that
+/// it used for that label hold, and Verus does not check those: each is the callee's declared
+/// bound, shown only by a `proved` verdict of its own. So a `proved` stays only where every
+/// such callee is `proved` (greatest fixed point: callees that use each other's rows and are all
+/// proved stay proved, by induction on the run), and a `refuted` only where they all are.
+fn rely_on_proved_rows(
+    out: &mut [FunctionResult],
+    uses: &HashMap<(String, String), BTreeSet<String>>,
+) {
+    let proved = |out: &[FunctionResult]| -> HashSet<(String, String)> {
+        out.iter()
+            .flat_map(|f| {
+                f.labels
+                    .iter()
+                    .flatten()
+                    .filter(|l| matches!(l.verdict, Verdict::Proved))
+                    .map(|l| (f.id.clone(), l.label.clone()))
+            })
+            .collect()
+    };
+    let unproved = |ok: &HashSet<(String, String)>, id: &str, label: &str| -> Option<String> {
+        let used = uses.get(&(id.to_string(), label.to_string()))?;
+        used.iter().find(|g| !ok.contains(&((*g).clone(), label.to_string()))).cloned()
+    };
+    loop {
+        let ok = proved(out);
+        let mut changed = false;
+        for f in out.iter_mut() {
+            for l in f.labels.iter_mut().flatten() {
+                if matches!(l.verdict, Verdict::Proved)
+                    && let Some(g) = unproved(&ok, &f.id, &l.label)
+                {
+                    l.verdict = Verdict::Unknown {
+                        reasons: vec![format!(
+                            "{}: it uses the declared bound of `{g}`, which is not proved",
+                            l.label
+                        )],
+                    };
+                    changed = true;
+                }
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    let ok = proved(out);
+    for f in out.iter_mut() {
+        for l in f.labels.iter_mut().flatten() {
+            if matches!(l.verdict, Verdict::Refuted { .. })
+                && let Some(g) = unproved(&ok, &f.id, &l.label)
+            {
+                l.verdict = Verdict::Unknown {
+                    reasons: vec![format!(
+                        "{}: refuted only if the declared bound of `{g}` holds, which is not proved",
+                        l.label
+                    )],
+                };
+            }
+        }
+    }
 }
 
 /// Whether `b` has a `continue` of a loop outside the loops labelled `inside` (those around it)

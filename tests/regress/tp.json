@@ -1,0 +1,419 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "2.7",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "tp",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    },
+    {
+      "name": "rc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "rc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "tp::Tr::n",
+      "rust_path": "tp::Tr::n",
+      "kind": "trait_method_decl",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "Self%"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "tp.rs",
+        "line": 5,
+        "col": 16
+      },
+      "body": null
+    },
+    {
+      "id": "tp::U::n",
+      "rust_path": "<tp::U as tp::Tr>::n",
+      "kind": "trait_method_impl",
+      "trait_method": "tp::Tr::n",
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "tp.rs",
+        "line": 8,
+        "col": 5
+      },
+      "body": {
+        "charge": {
+          "label": "rc_dup",
+          "amount": {
+            "int": "1"
+          },
+          "origin": "clone"
+        }
+      }
+    },
+    {
+      "id": "tp::g",
+      "rust_path": "tp::g",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "typ_params": [
+        "T"
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "tp.rs",
+        "line": 10,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "tp::Tr::n",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "r"
+              }
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "site": {
+            "file": "tp.rs",
+            "line": 12,
+            "col": 3
+          },
+          "is_alloc_source": false
+        }
+      }
+    },
+    {
+      "id": "tp::h",
+      "rust_path": "tp::h",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "tp.rs",
+        "line": 13,
+        "col": 1
+      },
+      "body": {
+        "call": {
+          "callee": {
+            "fun": {
+              "id": "tp::g",
+              "resolved": null
+            }
+          },
+          "args": [
+            {
+              "term": {
+                "var": "r"
+              }
+            }
+          ],
+          "typ_args": [
+            "tp::U"
+          ],
+          "site": {
+            "file": "tp.rs",
+            "line": 15,
+            "col": 3
+          },
+          "is_alloc_source": false
+        }
+      }
+    }
+  ],
+  "external_functions": [],
+  "closures": [],
+  "drop_types": [
+    {
+      "datatype": "tp::U",
+      "drop_glue": []
+    }
+  ]
+}

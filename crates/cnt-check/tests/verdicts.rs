@@ -1226,11 +1226,16 @@ fn a_callers_type_parameter_in_an_argument_is_not_the_callees() {
 #[test]
 fn regressions_are_not_proved() {
     let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/regress");
-    for (file, id, label) in [
-        ("cg", "cg::f", "alloc"),
-        ("fnitem", "fnitem::caller", "alloc"),
-        ("cont2", "cont2::f", "alloc"),
-        ("mk", "mk::g", "alloc"),
+    // (the verdict that the program's runs contradict: `true` proved, `false` refuted)
+    for (file, id, label, proved) in [
+        ("cg", "cg::f", "alloc", true),
+        ("fnitem", "fnitem::caller", "alloc", true),
+        ("cont2", "cont2::f", "alloc", true),
+        ("mk", "mk::g", "alloc", true),
+        ("appleak", "x::h", "rc_drop", true),
+        ("eat", "eat::h", "rc_drop", false),
+        ("tp", "tp::g", "rc_dup", true),
+        ("tp", "tp::h", "rc_dup", true),
     ] {
         let text = std::fs::read_to_string(format!("{dir}/{file}.json")).unwrap();
         let ex = read(&text).unwrap();
@@ -1242,6 +1247,11 @@ fn regressions_are_not_proved() {
             .flatten()
             .find(|l| l.label == label)
             .unwrap_or_else(|| panic!("no {label} for {id}"));
-        assert!(!matches!(l.verdict, Verdict::Proved), "{file}: {id} {label}: {:?}", l.verdict);
+        let wrong = if proved {
+            matches!(l.verdict, Verdict::Proved)
+        } else {
+            matches!(l.verdict, Verdict::Refuted { .. })
+        };
+        assert!(!wrong, "{file}: {id} {label}: {:?}", l.verdict);
     }
 }
