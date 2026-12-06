@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -117,12 +117,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
         "line": 45,
         "col": 5
       },
@@ -143,7 +144,7 @@
                     "self"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
                     "line": 49,
                     "col": 22
                   }
@@ -152,7 +153,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
             "line": 49,
             "col": 17
           },
@@ -217,12 +218,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
         "line": 33,
         "col": 1
       },
@@ -266,7 +269,7 @@
                     }
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
                     "line": 38,
                     "col": 36
                   },
@@ -284,7 +287,7 @@
                             "r"
                           ],
                           "site": {
-                            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
                             "line": 38,
                             "col": 52
                           }
@@ -373,7 +376,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_generic_copy_ok/test.rs",
         "line": 58,
         "col": 1
       },

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,12 +123,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 43,
         "col": 5
       },
@@ -191,12 +192,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 36,
         "col": 5
       },
@@ -276,7 +278,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 50,
         "col": 5
       },
@@ -337,76 +339,109 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 61,
         "col": 1
       },
       "body": {
-        "call": {
-          "callee": {
-            "fun": {
-              "id": "core::clone::Clone::clone",
-              "resolved": "alloc::vec::impl&%13::clone"
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::clone::Clone::clone",
+                  "resolved": "alloc::vec::impl&%13::clone"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "v"
+                  }
+                }
+              ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, test_crate::Twice>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "test_crate::Twice"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::clone::seq_clone_allocates",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::alloc_check::clone_is_fip",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+                "line": 64,
+                "col": 5
+              },
+              "is_alloc_source": false
             }
           },
-          "args": [
-            {
-              "term": {
-                "var": "v"
-              }
+          {
+            "charge": {
+              "label": "rc_dup",
+              "amount": null,
+              "origin": "allocator"
             }
-          ],
-          "typ_args": [
-            "alloc::vec::Vec<u8, test_crate::Twice>"
-          ],
-          "resolved_typ_args": [
-            "u8",
-            "test_crate::Twice"
-          ],
-          "app_bounds": [
-            {
-              "fun": "vstd::std_specs::clone::seq_clone_allocates",
-              "typ_args": [
-                "u8"
-              ],
-              "bound": {
-                "lo": "0",
-                "hi": "0"
-              }
-            },
-            {
-              "fun": "vstd::alloc_check::clone_is_fip",
-              "typ_args": [
-                "u8"
-              ],
-              "bound": {
-                "lo": "1",
-                "hi": "1"
-              }
-            },
-            {
-              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
-              "typ_args": [
-                "u8"
-              ],
-              "bound": {
-                "lo": "0",
-                "hi": "0"
-              }
-            }
-          ],
-          "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
-            "line": 64,
-            "col": 5
           },
-          "is_alloc_source": false
-        }
+          {
+            "charge": {
+              "label": "rc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_dup",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          }
+        ]
       }
     },
     {
@@ -464,12 +499,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 74,
         "col": 1
       },
@@ -492,7 +528,7 @@
             "test_crate::Twice"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 77,
             "col": 5
           },
@@ -555,6 +591,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -596,71 +633,103 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 67,
         "col": 1
       },
       "body": {
-        "call": {
-          "callee": {
-            "fun": {
-              "id": "core::clone::Clone::clone",
-              "resolved": "alloc::vec::impl&%13::clone"
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::clone::Clone::clone",
+                  "resolved": "alloc::vec::impl&%13::clone"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "v"
+                  }
+                }
+              ],
+              "typ_args": [
+                "alloc::vec::Vec<u8, test_crate::Twice>"
+              ],
+              "resolved_typ_args": [
+                "u8",
+                "test_crate::Twice"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::clone::seq_clone_allocates",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
+                  "fun": "vstd::alloc_check::clone_is_fip",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                }
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+                "line": 71,
+                "col": 5
+              },
+              "is_alloc_source": false
             }
           },
-          "args": [
-            {
-              "term": {
-                "var": "v"
-              }
+          {
+            "charge": {
+              "label": "rc_dup",
+              "amount": null,
+              "origin": "allocator"
             }
-          ],
-          "typ_args": [
-            "alloc::vec::Vec<u8, test_crate::Twice>"
-          ],
-          "resolved_typ_args": [
-            "u8",
-            "test_crate::Twice"
-          ],
-          "app_bounds": [
-            {
-              "fun": "vstd::std_specs::clone::seq_clone_allocates",
-              "typ_args": [
-                "u8"
-              ],
-              "bound": {
-                "lo": "0",
-                "hi": "0"
-              }
-            },
-            {
-              "fun": "vstd::alloc_check::clone_is_fip",
-              "typ_args": [
-                "u8"
-              ],
-              "bound": {
-                "lo": "1",
-                "hi": "1"
-              }
-            },
-            {
-              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
-              "typ_args": [
-                "u8"
-              ],
-              "bound": {
-                "lo": "0",
-                "hi": "0"
-              }
-            }
-          ],
-          "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
-            "line": 71,
-            "col": 5
           },
-          "is_alloc_source": false
-        }
+          {
+            "charge": {
+              "label": "rc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_dup",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          }
+        ]
       }
     },
     {
@@ -726,12 +795,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 80,
         "col": 1
       },
@@ -759,7 +829,7 @@
             "test_crate::Twice"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 83,
             "col": 5
           },
@@ -822,12 +892,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
         "line": 55,
         "col": 1
       },
@@ -856,7 +927,7 @@
             "test_crate::Twice"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_code_is_runtime/test.rs",
             "line": 58,
             "col": 5
           },
@@ -1097,10 +1168,71 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "app": {
+            "fun": "vstd::std_specs::vec::vec_clone_trigger",
+            "args": [
+              {
+                "var": "vec"
+              },
+              {
+                "var": "res"
+              }
+            ],
+            "typ_args": [
+              "T",
+              "A"
+            ]
+          }
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 636,
@@ -1231,6 +1363,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1323,6 +1456,22 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::rust_1_100::allocator_block_fits",
+            "args": [
+              {
+                "var": "r"
+              },
+              {
+                "var": "layout"
+              }
+            ]
+          }
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 265,
@@ -1405,7 +1554,138 @@
       "drop_glue": []
     }
   ],
+  "spec_functions": [
+    {
+      "id": "vstd::alloc_check::block_len",
+      "params": [
+        "block"
+      ],
+      "body": {
+        "opaque": {
+          "id": 5,
+          "free_vars": [
+            "block"
+          ],
+          "site": {
+            "file": "vstd/alloc_check.rs",
+            "line": 482,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::rust_1_100::allocator_block_fits",
+      "params": [
+        "r",
+        "layout"
+      ],
+      "body": {
+        "ite": [
+          {
+            "opaque": {
+              "id": 2,
+              "free_vars": [
+                "b",
+                "layout",
+                "r"
+              ],
+              "site": {
+                "file": "vstd/std_specs/rust_1_100.rs",
+                "line": 257,
+                "col": 5
+              }
+            }
+          },
+          {
+            "and": [
+              {
+                "le": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::rust_1_100::spec_layout_size",
+                      "args": [
+                        {
+                          "var": "layout"
+                        }
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::block_len",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 3,
+                            "free_vars": [
+                              "b"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/rust_1_100.rs",
+                              "line": 257,
+                              "col": 62
+                            }
+                          }
+                        }
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "b",
+                        "layout"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/rust_1_100.rs",
+                        "line": 258,
+                        "col": 12
+                      }
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "bool": true
+          }
+        ]
+      }
+    }
+  ],
   "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::vec::vec_clone_trigger",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v1",
+        "v2"
+      ],
+      "body": {
+        "bool": true
+      }
+    },
     {
       "id": "vstd::std_specs::vec::vec_has_buffer",
       "typ_params": [
@@ -1696,6 +1976,83 @@
               "typ_args": [
                 "T",
                 "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
               ],
               "bound": {
                 "lo": "0",

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -113,12 +113,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
         "line": 49,
         "col": 5
       },
@@ -179,12 +180,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
         "line": 35,
         "col": 5
       },
@@ -238,12 +240,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
         "line": 62,
         "col": 1
       },
@@ -309,7 +312,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_drop_opaque_type_rejected/test.rs",
         "line": 74,
         "col": 1
       },

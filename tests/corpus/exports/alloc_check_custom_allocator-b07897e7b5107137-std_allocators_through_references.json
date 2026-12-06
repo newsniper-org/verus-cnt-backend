@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,12 +123,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-std_allocators_through_references/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-std_allocators_through_references/test.rs",
         "line": 31,
         "col": 1
       },
@@ -157,7 +159,7 @@
             "&alloc::alloc::Global"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-std_allocators_through_references/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-std_allocators_through_references/test.rs",
             "line": 34,
             "col": 5
           },
@@ -290,6 +292,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null

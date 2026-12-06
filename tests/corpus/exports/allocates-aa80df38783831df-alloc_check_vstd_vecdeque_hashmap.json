@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
         "line": 42,
         "col": 1
       },
@@ -148,7 +150,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                 "line": 45,
                 "col": 5
               },
@@ -156,32 +158,52 @@
             }
           },
           {
-            "call": {
-              "callee": {
-                "fun": {
-                  "id": "std::collections::hash::map::impl&%3::len",
-                  "resolved": null
-                }
-              },
-              "args": [
-                {
-                  "term": {
-                    "var": "h"
+            "if": {
+              "cond": {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "h"
+                  ],
+                  "site": {
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                    "line": 45,
+                    "col": 5
                   }
                 }
-              ],
-              "typ_args": [
-                "u8",
-                "u8",
-                "std::hash::random::RandomState",
-                "alloc::alloc::Global"
-              ],
-              "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
-                "line": 45,
-                "col": 21
               },
-              "is_alloc_source": false
+              "then": {
+                "seq": []
+              },
+              "els": {
+                "call": {
+                  "callee": {
+                    "fun": {
+                      "id": "std::collections::hash::map::impl&%3::len",
+                      "resolved": null
+                    }
+                  },
+                  "args": [
+                    {
+                      "term": {
+                        "var": "h"
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "u8",
+                    "u8",
+                    "std::hash::random::RandomState",
+                    "alloc::alloc::Global"
+                  ],
+                  "site": {
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                    "line": 45,
+                    "col": 21
+                  },
+                  "is_alloc_source": false
+                }
+              }
             }
           }
         ]
@@ -242,6 +264,8 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -283,7 +307,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
         "line": 32,
         "col": 1
       },
@@ -314,7 +338,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                 "line": 36,
                 "col": 5
               },
@@ -333,12 +357,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [
                         "d"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                         "line": 37,
                         "col": 5
                       }
@@ -356,7 +380,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                 "line": 37,
                 "col": 5
               },
@@ -375,12 +399,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 2,
                       "free_vars": [
                         "d"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                         "line": 38,
                         "col": 13
                       }
@@ -393,7 +417,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                 "line": 38,
                 "col": 13
               },
@@ -412,12 +436,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 3,
                       "free_vars": [
                         "d"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                         "line": 39,
                         "col": 5
                       }
@@ -430,7 +454,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
                 "line": 39,
                 "col": 5
               },
@@ -512,10 +536,39 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "len"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vecdeque::spec_vec_dequeue_len",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "len",
       "site": {
         "file": "vstd/std_specs/vecdeque.rs",
         "line": 130,
@@ -593,6 +646,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -682,6 +736,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -771,6 +826,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -854,10 +910,45 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "res"
+            },
+            {
+              "app": {
+                "fun": "vstd::map_lib::impl&%0::is_empty",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "m"
+                        }
+                      ],
+                      "typ_args": [
+                        "std::collections::hash::map::HashMap<Key, Value, S, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "Key",
+                  "Value"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 785,
@@ -937,10 +1028,41 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "len"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::hash::spec_hash_map_len",
+                "args": [
+                  {
+                    "var": "m"
+                  }
+                ],
+                "typ_args": [
+                  "Key",
+                  "Value",
+                  "S",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "len",
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 763,
@@ -950,5 +1072,205 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::map_lib::impl&%0::is_empty",
+      "typ_params": [
+        "K",
+        "V"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::set_lib::impl&%0::is_empty",
+          "args": [
+            {
+              "app": {
+                "fun": "vstd::map::impl&%0::dom",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "K",
+                  "V"
+                ]
+              }
+            }
+          ],
+          "typ_args": [
+            "K"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::set_lib::impl&%0::is_empty",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 4,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/set_lib.rs",
+            "line": 22,
+            "col": 9
+          }
+        }
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::set_lib::lemma_set_is_empty_len0",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "s"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::set_lib::impl&%0::is_empty",
+          "args": [
+            {
+              "var": "s"
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::set_lib::impl&%0::is_empty",
+              "args": [
+                {
+                  "var": "s"
+                }
+              ],
+              "typ_args": [
+                "A"
+              ]
+            }
+          },
+          {
+            "eq": [
+              {
+                "app": {
+                  "fun": "vstd::set::impl&%0::len",
+                  "args": [
+                    {
+                      "var": "s"
+                    }
+                  ],
+                  "typ_args": [
+                    "A"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              },
+              {
+                "int": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vecdeque::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vecdeque::spec_vec_dequeue_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vecdeque::spec_vec_dequeue_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::collections::vec_deque::VecDeque<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -104,12 +104,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 88,
         "col": 1
       },
@@ -181,12 +183,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 60,
         "col": 1
       },
@@ -209,7 +213,7 @@
                       },
                       "args": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 62,
                         "col": 27
                       },
@@ -233,7 +237,7 @@
                                 "tmp"
                               ],
                               "site": {
-                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                                 "line": 62,
                                 "col": 27
                               }
@@ -242,7 +246,7 @@
                         }
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 62,
                         "col": 22
                       },
@@ -263,7 +267,7 @@
                                   "tmp"
                                 ],
                                 "site": {
-                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                  "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                                   "line": 62,
                                   "col": 9
                                 }
@@ -291,7 +295,7 @@
                     "match_arm"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 62,
                     "col": 20
                   }
@@ -313,7 +317,7 @@
                       "match_arm"
                     ],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                       "line": 62,
                       "col": 20
                     }
@@ -389,12 +393,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 34,
         "col": 1
       },
@@ -448,12 +454,12 @@
               "label": "dealloc",
               "lo": {
                 "opaque": {
-                  "id": 5,
+                  "id": 3,
                   "free_vars": [
                     "i"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 37,
                     "col": 44
                   }
@@ -476,7 +482,7 @@
                   },
                   "args": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 41,
                     "col": 14
                   },
@@ -495,12 +501,12 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 3,
+                          "id": 4,
                           "free_vars": [
                             "tmp"
                           ],
                           "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                             "line": 41,
                             "col": 14
                           }
@@ -509,7 +515,7 @@
                     }
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 41,
                     "col": 9
                   },
@@ -525,12 +531,12 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 4,
+                            "id": 5,
                             "free_vars": [
                               "tmp"
                             ],
                             "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                               "line": 39,
                               "col": 5
                             }
@@ -618,12 +624,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 68,
         "col": 1
       },
@@ -695,7 +703,7 @@
                   },
                   "args": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 75,
                     "col": 14
                   },
@@ -719,7 +727,7 @@
                             "tmp"
                           ],
                           "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                             "line": 75,
                             "col": 14
                           }
@@ -728,7 +736,7 @@
                     }
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 75,
                     "col": 9
                   },
@@ -749,7 +757,7 @@
                               "tmp"
                             ],
                             "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                               "line": 73,
                               "col": 5
                             }
@@ -837,12 +845,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 55,
         "col": 1
       },
@@ -858,7 +868,7 @@
               },
               "args": [],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                 "line": 56,
                 "col": 14
               },
@@ -882,7 +892,7 @@
                         "tmp"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 56,
                         "col": 14
                       }
@@ -891,7 +901,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                 "line": 56,
                 "col": 8
               },
@@ -912,7 +922,7 @@
                           "tmp"
                         ],
                         "site": {
-                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                           "line": 56,
                           "col": 8
                         }
@@ -940,7 +950,7 @@
                     "tmp"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 56,
                     "col": 8
                   }
@@ -958,7 +968,7 @@
                       },
                       "args": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 56,
                         "col": 33
                       },
@@ -982,7 +992,7 @@
                                 "tmp"
                               ],
                               "site": {
-                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                                 "line": 56,
                                 "col": 33
                               }
@@ -991,7 +1001,7 @@
                         }
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 56,
                         "col": 27
                       },
@@ -1012,7 +1022,7 @@
                                   "tmp"
                                 ],
                                 "site": {
-                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                  "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                                   "line": 56,
                                   "col": 27
                                 }
@@ -1053,7 +1063,7 @@
                       },
                       "args": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 57,
                         "col": 18
                       },
@@ -1077,7 +1087,7 @@
                                 "tmp"
                               ],
                               "site": {
-                                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                                 "line": 57,
                                 "col": 18
                               }
@@ -1086,7 +1096,7 @@
                         }
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                         "line": 57,
                         "col": 12
                       },
@@ -1107,7 +1117,7 @@
                                   "tmp"
                                 ],
                                 "site": {
-                                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                                  "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                                   "line": 57,
                                   "col": 10
                                 }
@@ -1200,12 +1210,27 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 31,
         "col": 1
       },
@@ -1268,12 +1293,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 45,
         "col": 1
       },
@@ -1329,27 +1356,6 @@
             }
           },
           "inv_mentions_counter": true,
-          "exit_bounds": [
-            {
-              "label": "dealloc",
-              "lo": {
-                "opaque": {
-                  "id": 17,
-                  "free_vars": [
-                    "i"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
-                    "line": 48,
-                    "col": 44
-                  }
-                }
-              },
-              "hi": {
-                "int": "3"
-              }
-            }
-          ],
           "body": {
             "seq": [
               {
@@ -1362,7 +1368,7 @@
                   },
                   "args": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 47,
                     "col": 17
                   },
@@ -1381,12 +1387,12 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 15,
+                          "id": 16,
                           "free_vars": [
                             "tmp"
                           ],
                           "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                             "line": 47,
                             "col": 17
                           }
@@ -1395,7 +1401,7 @@
                     }
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 47,
                     "col": 11
                   },
@@ -1411,12 +1417,12 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 16,
+                            "id": 17,
                             "free_vars": [
                               "tmp"
                             ],
                             "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                               "line": 47,
                               "col": 11
                             }
@@ -1495,12 +1501,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 78,
         "col": 1
       },
@@ -1556,27 +1564,6 @@
             }
           },
           "inv_mentions_counter": true,
-          "exit_bounds": [
-            {
-              "label": "dealloc",
-              "lo": {
-                "opaque": {
-                  "id": 20,
-                  "free_vars": [
-                    "i"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
-                    "line": 81,
-                    "col": 44
-                  }
-                }
-              },
-              "hi": {
-                "int": "3"
-              }
-            }
-          ],
           "body": {
             "seq": [
               {
@@ -1589,7 +1576,7 @@
                   },
                   "args": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 80,
                     "col": 17
                   },
@@ -1608,12 +1595,12 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 18,
+                          "id": 19,
                           "free_vars": [
                             "tmp"
                           ],
                           "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                             "line": 80,
                             "col": 17
                           }
@@ -1622,7 +1609,7 @@
                     }
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                     "line": 80,
                     "col": 11
                   },
@@ -1638,12 +1625,12 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 19,
+                            "id": 20,
                             "free_vars": [
                               "tmp"
                             ],
                             "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
                               "line": 80,
                               "col": 11
                             }
@@ -1722,12 +1709,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 30,
         "col": 1
       },
@@ -1750,7 +1739,7 @@
             "u64"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
             "line": 30,
             "col": 42
           },
@@ -1822,12 +1811,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_temporary_scopes_fail/test.rs",
         "line": 32,
         "col": 1
       },
@@ -1906,10 +1897,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,

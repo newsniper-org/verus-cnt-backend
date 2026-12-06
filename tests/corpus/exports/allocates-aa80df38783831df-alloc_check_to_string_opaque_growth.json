@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -129,12 +129,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
         "line": 32,
         "col": 1
       },
@@ -196,7 +198,7 @@
                       }
                     ],
                     "typ_args": [
-                      "A"
+                      "u8"
                     ]
                   }
                 }
@@ -204,7 +206,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
             "line": 35,
             "col": 5
           },
@@ -267,12 +269,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
         "line": 38,
         "col": 1
       },
@@ -334,7 +338,7 @@
                       }
                     ],
                     "typ_args": [
-                      "A"
+                      "u8"
                     ]
                   }
                 }
@@ -342,7 +346,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
             "line": 41,
             "col": 5
           },
@@ -453,10 +457,30 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::string::to_string_from_display_ensures",
+            "args": [
+              {
+                "var": "t"
+              },
+              {
+                "var": "res"
+              }
+            ],
+            "typ_args": [
+              "T"
+            ]
+          }
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/string.rs",
         "line": 223,

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
         "line": 32,
         "col": 1
       },
@@ -145,7 +147,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                 "line": 35,
                 "col": 13
               },
@@ -178,7 +180,7 @@
                                     "nn"
                                   ],
                                   "site": {
-                                    "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                                     "line": 37,
                                     "col": 17
                                   }
@@ -190,7 +192,7 @@
                             "u8"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                             "line": 37,
                             "col": 17
                           },
@@ -214,7 +216,7 @@
                                     "q"
                                   ],
                                   "site": {
-                                    "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                                     "line": 38,
                                     "col": 52
                                   }
@@ -226,7 +228,7 @@
                             "u8"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                             "line": 38,
                             "col": 29
                           },
@@ -242,7 +244,7 @@
                         "match_arm"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                         "line": 36,
                         "col": 25
                       }
@@ -264,7 +266,7 @@
                           "match_arm"
                         ],
                         "site": {
-                          "file": "<test_inputs>/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-nonnull_allocates_nothing/test.rs",
                           "line": 36,
                           "col": 25
                         }
@@ -349,10 +351,34 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "ret"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::ptr::spec_nonnull_as_ptr",
+                "args": [
+                  {
+                    "var": "p"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/ptr.rs",
         "line": 20,
@@ -429,6 +455,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -509,6 +537,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -519,7 +549,7 @@
             "eq": [
               {
                 "opaque": {
-                  "id": 3,
+                  "id": 7,
                   "free_vars": [
                     "ptr"
                   ],
@@ -537,6 +567,29 @@
           }
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::ptr::spec_nonnull_as_ptr",
+                "args": [
+                  {
+                    "var": "ret"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "var": "ptr"
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/ptr.rs",
         "line": 26,

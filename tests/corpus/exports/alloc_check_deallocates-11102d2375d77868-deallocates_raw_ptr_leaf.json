@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -140,6 +140,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -282,7 +283,7 @@
                   "p"
                 ],
                 "site": {
-                  "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
+                  "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
                   "line": 36,
                   "col": 9
                 }
@@ -302,7 +303,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
         "line": 31,
         "col": 1
       },
@@ -338,7 +339,7 @@
                     "pt"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
                     "line": 39,
                     "col": 33
                   }
@@ -353,7 +354,7 @@
                     "d"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
                     "line": 39,
                     "col": 46
                   }
@@ -362,7 +363,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_raw_ptr_leaf/test.rs",
             "line": 39,
             "col": 5
           },
@@ -470,6 +471,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -145,7 +145,7 @@
                     "x"
                   ],
                   "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                     "line": 44,
                     "col": 20
                   }
@@ -176,7 +176,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
         "line": 42,
         "col": 1
       },
@@ -193,7 +193,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
             "line": 48,
             "col": 5
           },
@@ -256,12 +256,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
         "line": 32,
         "col": 1
       },
@@ -315,19 +317,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
         "line": 51,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::use_it@<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13"
+            "closure": "test_crate::use_it@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13"
           },
           {
             "call": {
@@ -346,7 +349,7 @@
                         "c"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                         "line": 53,
                         "col": 20
                       }
@@ -363,11 +366,11 @@
                 "crate::anonymous_closure%12"
               ],
               "arg_closures": [
-                "test_crate::use_it@<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13",
+                "test_crate::use_it@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13",
                 null
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                 "line": 53,
                 "col": 13
               },
@@ -389,7 +392,7 @@
                       "id": 2,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                         "line": 54,
                         "col": 20
                       }
@@ -410,7 +413,7 @@
                 null
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                 "line": 54,
                 "col": 13
               },
@@ -434,7 +437,7 @@
                         "a"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                         "line": 55,
                         "col": 5
                       }
@@ -449,7 +452,7 @@
                         "b"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                         "line": 55,
                         "col": 20
                       }
@@ -458,7 +461,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
                 "line": 55,
                 "col": 5
               },
@@ -523,12 +526,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
         "line": 31,
         "col": 1
       },
@@ -612,6 +617,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -626,7 +633,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::use_it@<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13",
+      "id": "test_crate::use_it@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs:52:13",
       "params": [
         {
           "name": "y",
@@ -663,7 +670,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-call_allocations_and_call_allocates/test.rs",
         "line": 52,
         "col": 13
       },

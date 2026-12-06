@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -126,12 +126,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_marker_bound_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_marker_bound_ok/test.rs",
         "line": 38,
         "col": 1
       },
@@ -197,12 +198,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_marker_bound_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_marker_bound_ok/test.rs",
         "line": 43,
         "col": 1
       },

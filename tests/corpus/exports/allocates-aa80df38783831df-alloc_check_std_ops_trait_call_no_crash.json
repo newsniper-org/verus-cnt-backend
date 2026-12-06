@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -130,7 +130,7 @@
               "a"
             ],
             "site": {
-              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
               "line": 31,
               "col": 14
             }
@@ -138,7 +138,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
         "line": 30,
         "col": 1
       },
@@ -167,7 +167,7 @@
             "T"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_ops_trait_call_no_crash/test.rs",
             "line": 34,
             "col": 5
           },
@@ -265,6 +265,47 @@
           }
         }
       ],
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::ops::AddSpec::obeys_add_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "Rhs"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::ops::AddSpec::add_spec",
+                    "args": [
+                      {
+                        "var": "self"
+                      },
+                      {
+                        "var": "rhs"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%",
+                      "Rhs"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/ops.rs",
         "line": 66,

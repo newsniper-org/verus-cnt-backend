@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -132,12 +132,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 60,
         "col": 1
       },
@@ -169,7 +170,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 64,
                 "col": 18
               },
@@ -226,12 +227,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 68,
         "col": 1
       },
@@ -251,7 +254,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
             "line": 71,
             "col": 14
           },
@@ -314,12 +317,26 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 31,
         "col": 1
       },
@@ -371,12 +388,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 74,
         "col": 1
       },
@@ -398,7 +416,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 77,
                 "col": 5
               },
@@ -421,7 +439,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 78,
                 "col": 14
               },
@@ -477,12 +495,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 81,
         "col": 1
       },
@@ -504,7 +523,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 84,
                 "col": 5
               },
@@ -527,7 +546,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 85,
                 "col": 14
               },
@@ -592,12 +611,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 46,
         "col": 1
       },
@@ -619,7 +639,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 49,
                 "col": 14
               },
@@ -642,7 +662,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 50,
                 "col": 14
               },
@@ -707,12 +727,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 53,
         "col": 1
       },
@@ -734,7 +755,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 56,
                 "col": 14
               },
@@ -757,7 +778,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
                 "line": 57,
                 "col": 14
               },
@@ -822,12 +843,27 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_straight_line/test.rs",
         "line": 39,
         "col": 1
       },

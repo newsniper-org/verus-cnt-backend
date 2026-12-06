@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,19 +115,20 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 43,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::block_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47"
+            "closure": "test_crate::block_body@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47"
           },
           {
             "call": {
@@ -148,7 +149,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 45,
                 "col": 15
               },
@@ -167,7 +168,7 @@
                       "id": 1,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                         "line": 45,
                         "col": 15
                       }
@@ -175,9 +176,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::block_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47",
+              "closure": "test_crate::block_body@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47",
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 45,
                 "col": 13
               },
@@ -242,19 +243,20 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 65,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::caller_too_small@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52"
+            "closure": "test_crate::caller_too_small@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52"
           },
           {
             "call": {
@@ -275,7 +277,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 67,
                 "col": 15
               },
@@ -294,7 +296,7 @@
                       "id": 3,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                         "line": 67,
                         "col": 15
                       }
@@ -302,9 +304,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::caller_too_small@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52",
+              "closure": "test_crate::caller_too_small@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52",
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 67,
                 "col": 13
               },
@@ -369,19 +371,20 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 37,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::expr_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52"
+            "closure": "test_crate::expr_body@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52"
           },
           {
             "call": {
@@ -402,7 +405,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 39,
                 "col": 15
               },
@@ -421,7 +424,7 @@
                       "id": 5,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                         "line": 39,
                         "col": 15
                       }
@@ -429,9 +432,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::expr_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52",
+              "closure": "test_crate::expr_body@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52",
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 39,
                 "col": 13
               },
@@ -496,19 +499,20 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 49,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52"
+            "closure": "test_crate::local_in_closure@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52"
           },
           {
             "call": {
@@ -522,9 +526,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
+              "closure": "test_crate::local_in_closure@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 51,
                 "col": 13
               },
@@ -543,9 +547,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
+              "closure": "test_crate::local_in_closure@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 52,
                 "col": 13
               },
@@ -619,19 +623,20 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 31,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::no_drop@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65"
+            "closure": "test_crate::no_drop@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65"
           },
           {
             "call": {
@@ -645,9 +650,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::no_drop@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65",
+              "closure": "test_crate::no_drop@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65",
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 33,
                 "col": 5
               },
@@ -701,17 +706,19 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 55,
         "col": 1
       },
       "body": {
-        "closure": "test_crate::tight@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:56:52"
+        "closure": "test_crate::tight@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:56:52"
       }
     },
     {
@@ -758,17 +765,19 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 60,
         "col": 1
       },
       "body": {
-        "closure": "test_crate::tight_block@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:61:47"
+        "closure": "test_crate::tight_block@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:61:47"
       }
     }
   ],
@@ -842,10 +851,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,
@@ -856,7 +879,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::block_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47",
+      "id": "test_crate::block_body@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:44:47",
       "params": [
         {
           "name": "b",
@@ -893,7 +916,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 44,
         "col": 47
       },
@@ -911,7 +934,7 @@
                       "b"
                     ],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                       "line": 44,
                       "col": 68
                     }
@@ -932,7 +955,7 @@
       }
     },
     {
-      "id": "test_crate::caller_too_small@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52",
+      "id": "test_crate::caller_too_small@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:66:52",
       "params": [
         {
           "name": "b",
@@ -969,7 +992,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 66,
         "col": 52
       },
@@ -987,7 +1010,7 @@
                       "b"
                     ],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                       "line": 66,
                       "col": 66
                     }
@@ -1008,7 +1031,7 @@
       }
     },
     {
-      "id": "test_crate::expr_body@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52",
+      "id": "test_crate::expr_body@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:38:52",
       "params": [
         {
           "name": "b",
@@ -1045,7 +1068,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 38,
         "col": 52
       },
@@ -1063,7 +1086,7 @@
                       "b"
                     ],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                       "line": 38,
                       "col": 66
                     }
@@ -1084,7 +1107,7 @@
       }
     },
     {
-      "id": "test_crate::local_in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
+      "id": "test_crate::local_in_closure@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:50:52",
       "params": [
         {
           "name": "x",
@@ -1121,7 +1144,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 50,
         "col": 52
       },
@@ -1144,7 +1167,7 @@
                         "x"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                         "line": 50,
                         "col": 80
                       }
@@ -1156,7 +1179,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                 "line": 50,
                 "col": 71
               },
@@ -1177,7 +1200,7 @@
                           "b"
                         ],
                         "site": {
-                          "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                           "line": 50,
                           "col": 61
                         }
@@ -1200,7 +1223,7 @@
       }
     },
     {
-      "id": "test_crate::no_drop@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65",
+      "id": "test_crate::no_drop@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:32:65",
       "params": [
         {
           "name": "v",
@@ -1239,7 +1262,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 32,
         "col": 65
       },
@@ -1248,7 +1271,7 @@
       }
     },
     {
-      "id": "test_crate::tight@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:56:52",
+      "id": "test_crate::tight@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:56:52",
       "params": [
         {
           "name": "b",
@@ -1285,7 +1308,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 56,
         "col": 52
       },
@@ -1303,7 +1326,7 @@
                       "b"
                     ],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                       "line": 56,
                       "col": 66
                     }
@@ -1324,7 +1347,7 @@
       }
     },
     {
-      "id": "test_crate::tight_block@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:61:47",
+      "id": "test_crate::tight_block@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs:61:47",
       "params": [
         {
           "name": "b",
@@ -1361,7 +1384,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
         "line": 61,
         "col": 47
       },
@@ -1379,7 +1402,7 @@
                       "b"
                     ],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_attr_closure_fail/test.rs",
                       "line": 61,
                       "col": 68
                     }

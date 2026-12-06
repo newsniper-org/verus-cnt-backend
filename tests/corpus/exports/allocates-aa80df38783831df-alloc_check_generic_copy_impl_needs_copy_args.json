@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,7 +121,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_generic_copy_impl_needs_copy_args/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_generic_copy_impl_needs_copy_args/test.rs",
         "line": 44,
         "col": 5
       },
@@ -189,7 +189,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_generic_copy_impl_needs_copy_args/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_generic_copy_impl_needs_copy_args/test.rs",
         "line": 47,
         "col": 1
       },
@@ -257,7 +257,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_generic_copy_impl_needs_copy_args/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_generic_copy_impl_needs_copy_args/test.rs",
         "line": 48,
         "col": 1
       },

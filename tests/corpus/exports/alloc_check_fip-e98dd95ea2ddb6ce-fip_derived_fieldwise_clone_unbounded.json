@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -113,12 +113,30 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "test_crate::clone_clause_autoderived%",
+            "args": [
+              {
+                "var": "self"
+              },
+              {
+                "var": "return%"
+              }
+            ]
+          }
+        }
+      ],
+      "ret": "return%",
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
         "line": 44,
         "col": 10
       },
@@ -141,7 +159,7 @@
                         "self"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
                         "line": 45,
                         "col": 16
                       }
@@ -194,7 +212,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
                 "line": 45,
                 "col": 16
               },
@@ -218,7 +236,7 @@
                         "self"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
                         "line": 45,
                         "col": 28
                       }
@@ -230,7 +248,7 @@
                 "test_crate::H"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
                 "line": 45,
                 "col": 28
               },
@@ -295,12 +313,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
         "line": 34,
         "col": 5
       },
@@ -323,7 +343,7 @@
             "u8"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
             "line": 38,
             "col": 17
           },
@@ -386,12 +406,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
         "line": 47,
         "col": 1
       },
@@ -414,7 +436,7 @@
             "test_crate::D"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
             "line": 51,
             "col": 5
           },
@@ -493,10 +515,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,
@@ -637,10 +673,25 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "res"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/num.rs",
         "line": 35,
@@ -658,6 +709,134 @@
     {
       "datatype": "test_crate::H",
       "drop_glue": []
+    }
+  ],
+  "spec_functions": [
+    {
+      "id": "test_crate::clone_clause_autoderived%",
+      "params": [
+        "self",
+        "other%"
+      ],
+      "body": {
+        "and": [
+          {
+            "and": [
+              {
+                "app": {
+                  "fun": "is_variant",
+                  "args": [
+                    {
+                      "var": "other%"
+                    }
+                  ],
+                  "typ_args": [
+                    "Path(Path(test_crate, [\"t%D\"]))::D"
+                  ]
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::pervasive::strictly_cloned",
+                  "args": [
+                    {
+                      "opaque": {
+                        "id": 2,
+                        "free_vars": [
+                          "self"
+                        ],
+                        "site": {
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                          "line": 44,
+                          "col": 10
+                        }
+                      }
+                    },
+                    {
+                      "opaque": {
+                        "id": 3,
+                        "free_vars": [
+                          "other%"
+                        ],
+                        "site": {
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                          "line": 44,
+                          "col": 10
+                        }
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "u32"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "app": {
+              "fun": "vstd::pervasive::strictly_cloned",
+              "args": [
+                {
+                  "opaque": {
+                    "id": 4,
+                    "free_vars": [
+                      "self"
+                    ],
+                    "site": {
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                      "line": 44,
+                      "col": 10
+                    }
+                  }
+                },
+                {
+                  "opaque": {
+                    "id": 5,
+                    "free_vars": [
+                      "other%"
+                    ],
+                    "site": {
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_derived_fieldwise_clone_unbounded/test.rs",
+                      "line": 44,
+                      "col": 10
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "test_crate::H"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::pervasive::strictly_cloned",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "a",
+        "b"
+      ],
+      "body": {
+        "opaque": {
+          "id": 6,
+          "free_vars": [
+            "a",
+            "b"
+          ],
+          "site": {
+            "file": "vstd/pervasive.rs",
+            "line": 447,
+            "col": 5
+          }
+        }
+      }
     }
   ]
 }

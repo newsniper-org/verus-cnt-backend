@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -108,12 +108,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
         "line": 36,
         "col": 22
       },
@@ -133,7 +134,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
             "line": 36,
             "col": 33
           },
@@ -193,7 +194,7 @@
               "verus_tmp_d"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
               "line": 32,
               "col": 52
             }
@@ -201,12 +202,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
         "line": 32,
         "col": 5
       },
@@ -273,7 +275,7 @@
               "verus_tmp_d"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
               "line": 33,
               "col": 50
             }
@@ -281,12 +283,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
         "line": 33,
         "col": 5
       },
@@ -338,12 +341,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
         "line": 34,
         "col": 5
       },
@@ -359,7 +363,7 @@
               },
               "args": [],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
                 "line": 34,
                 "col": 26
               },
@@ -376,7 +380,7 @@
               },
               "args": [],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
                 "line": 34,
                 "col": 39
               },
@@ -434,12 +438,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
         "line": 35,
         "col": 22
       },
@@ -453,7 +458,7 @@
           },
           "args": [],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_assume_specification/test.rs",
             "line": 35,
             "col": 43
           },

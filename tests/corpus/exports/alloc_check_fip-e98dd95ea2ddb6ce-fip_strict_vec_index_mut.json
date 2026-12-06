@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -161,7 +161,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
         "line": 39,
         "col": 1
       },
@@ -184,7 +184,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                         "line": 43,
                         "col": 18
                       }
@@ -197,7 +197,7 @@
                       "id": 1,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                         "line": 43,
                         "col": 20
                       }
@@ -215,7 +215,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                 "line": 43,
                 "col": 18
               },
@@ -239,7 +239,7 @@
                         "s"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                         "line": 44,
                         "col": 5
                       }
@@ -251,7 +251,7 @@
                 "T"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                 "line": 44,
                 "col": 5
               },
@@ -370,7 +370,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
         "line": 32,
         "col": 1
       },
@@ -393,7 +393,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                         "line": 36,
                         "col": 28
                       }
@@ -411,7 +411,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                 "line": 36,
                 "col": 28
               },
@@ -435,7 +435,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                         "line": 36,
                         "col": 28
                       }
@@ -452,7 +452,7 @@
                 "T"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_vec_index_mut/test.rs",
                 "line": 36,
                 "col": 5
               },
@@ -631,6 +631,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -806,6 +807,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -895,6 +897,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null

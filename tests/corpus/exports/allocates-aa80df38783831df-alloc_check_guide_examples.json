@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 93,
         "col": 5
       },
@@ -191,7 +192,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 60,
         "col": 5
       },
@@ -258,12 +259,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 114,
         "col": 5
       },
@@ -343,7 +345,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 119,
         "col": 5
       },
@@ -454,7 +456,7 @@
                     "x"
                   ],
                   "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                     "line": 72,
                     "col": 25
                   }
@@ -470,7 +472,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 71,
         "col": 1
       },
@@ -487,7 +489,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
             "line": 75,
             "col": 5
           },
@@ -557,12 +559,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 43,
         "col": 1
       },
@@ -587,7 +591,7 @@
                 "Box<usize, alloc::alloc::Global>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 47,
                 "col": 34
               },
@@ -611,7 +615,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                         "line": 48,
                         "col": 5
                       }
@@ -626,7 +630,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 48,
                 "col": 5
               },
@@ -650,7 +654,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                         "line": 48,
                         "col": 5
                       }
@@ -662,7 +666,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 48,
                 "col": 5
               },
@@ -714,6 +718,21 @@
                         }
                       },
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "hi": {
+                            "add": [
+                              {
+                                "int": "1"
+                              },
+                              {
+                                "var": "n"
+                              }
+                            ]
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -733,7 +752,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                         "line": 48,
                                         "col": 5
                                       }
@@ -767,7 +786,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                 "line": 48,
                                 "col": 5
                               },
@@ -813,7 +832,7 @@
                                         "i"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                         "line": 54,
                                         "col": 25
                                       }
@@ -825,7 +844,7 @@
                                 "usize"
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                 "line": 54,
                                 "col": 16
                               },
@@ -849,7 +868,7 @@
                                         "v"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                         "line": 54,
                                         "col": 9
                                       }
@@ -864,7 +883,7 @@
                                         "i"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                         "line": 54,
                                         "col": 16
                                       }
@@ -877,7 +896,7 @@
                                 "alloc::alloc::Global"
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                                 "line": 54,
                                 "col": 9
                               },
@@ -958,7 +977,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 85,
         "col": 1
       },
@@ -1021,12 +1040,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 103,
         "col": 1
       },
@@ -1049,7 +1069,7 @@
             "test_crate::Handle"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
             "line": 103,
             "col": 41
           },
@@ -1114,12 +1134,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 131,
         "col": 1
       },
@@ -1182,12 +1204,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 31,
         "col": 1
       },
@@ -1212,7 +1236,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 34,
                 "col": 6
               },
@@ -1238,7 +1262,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 34,
                 "col": 19
               },
@@ -1367,12 +1391,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 37,
         "col": 1
       },
@@ -1401,7 +1427,7 @@
             "alloc::alloc::Global"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
             "line": 40,
             "col": 5
           },
@@ -1528,12 +1554,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 122,
         "col": 1
       },
@@ -1562,7 +1589,7 @@
             "test_crate::Twice"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
             "line": 125,
             "col": 5
           },
@@ -1627,6 +1654,8 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1683,7 +1712,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 137,
         "col": 1
       },
@@ -1712,7 +1741,7 @@
             "alloc::alloc::Global"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
             "line": 141,
             "col": 5
           },
@@ -1791,7 +1820,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 63,
         "col": 1
       },
@@ -1816,7 +1845,7 @@
                 "S"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 66,
                 "col": 13
               },
@@ -1842,7 +1871,7 @@
                 "S"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 67,
                 "col": 13
               },
@@ -1862,7 +1891,7 @@
                             "x"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                             "line": 68,
                             "col": 8
                           }
@@ -1882,7 +1911,7 @@
                             "y"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                             "line": 68,
                             "col": 20
                           }
@@ -1952,19 +1981,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 78,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::use_apply@<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16"
+            "closure": "test_crate::use_apply@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16"
           },
           {
             "call": {
@@ -1983,7 +2013,7 @@
                         "half"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                         "line": 82,
                         "col": 12
                       }
@@ -2000,11 +2030,11 @@
                 "crate::anonymous_closure%27"
               ],
               "arg_closures": [
-                "test_crate::use_apply@<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16",
+                "test_crate::use_apply@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16",
                 null
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
                 "line": 82,
                 "col": 5
               },
@@ -2085,10 +2115,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,
@@ -2182,10 +2226,128 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, alloc::alloc::Global>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "var": "capacity"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "alloc::alloc::Global"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "var": "capacity"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "lt": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::layout::size_of",
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "alloc::alloc::Global"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 266,
@@ -2316,6 +2478,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -2463,10 +2626,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "i"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 680,
@@ -2543,10 +2720,27 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "var": "s"
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
+      "ret": "s",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 1368,
@@ -2595,7 +2789,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 10,
+                      "id": 14,
                       "free_vars": [
                         "self"
                       ],
@@ -2627,7 +2821,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 11,
+                      "id": 15,
                       "free_vars": [
                         "self"
                       ],
@@ -2670,7 +2864,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 12,
+                      "id": 16,
                       "free_vars": [
                         "self"
                       ],
@@ -2695,6 +2889,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -2724,7 +2919,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::use_apply@<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16",
+      "id": "test_crate::use_apply@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs:81:16",
       "params": [
         {
           "name": "y",
@@ -2761,7 +2956,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
         "line": 81,
         "col": 16
       },
@@ -2782,27 +2977,6 @@
     {
       "datatype": "test_crate::Twice",
       "drop_glue": []
-    }
-  ],
-  "spec_functions": [
-    {
-      "id": "vstd::std_specs::iter::impl&%12::index",
-      "params": [
-        "self"
-      ],
-      "body": {
-        "opaque": {
-          "id": 20,
-          "free_vars": [
-            "self"
-          ],
-          "site": {
-            "file": "vstd/std_specs/iter.rs",
-            "line": 1341,
-            "col": 9
-          }
-        }
-      }
     }
   ],
   "generic_spec_functions": [
@@ -2846,7 +3020,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 19,
+          "id": 23,
           "free_vars": [
             "i",
             "pred",
@@ -2855,6 +3029,28 @@
           "site": {
             "file": "vstd/seq_lib.rs",
             "line": 131,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::index",
+      "typ_params": [
+        "I"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 24,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/std_specs/iter.rs",
+            "line": 1341,
             "col": 9
           }
         }
@@ -2874,7 +3070,7 @@
             "and": [
               {
                 "opaque": {
-                  "id": 13,
+                  "id": 17,
                   "free_vars": [
                     "self"
                   ],
@@ -2908,7 +3104,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 14,
+                        "id": 18,
                         "free_vars": [
                           "self"
                         ],
@@ -2937,7 +3133,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 15,
+                                    "id": 19,
                                     "free_vars": [
                                       "self"
                                     ],
@@ -2975,7 +3171,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 16,
+                          "id": 20,
                           "free_vars": [
                             "i",
                             "self"
@@ -3003,7 +3199,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 17,
+                                        "id": 21,
                                         "free_vars": [
                                           "self"
                                         ],
@@ -3041,7 +3237,7 @@
                         },
                         {
                           "opaque": {
-                            "id": 18,
+                            "id": 22,
                             "free_vars": [
                               "p"
                             ],

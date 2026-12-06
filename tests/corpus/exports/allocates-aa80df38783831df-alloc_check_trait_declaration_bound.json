@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 45,
         "col": 5
       },
@@ -181,12 +183,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 55,
         "col": 5
       },
@@ -200,7 +203,7 @@
           },
           "args": [],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 56,
             "col": 18
           },
@@ -263,12 +266,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 64,
         "col": 5
       },
@@ -282,7 +286,7 @@
           },
           "args": [],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 67,
             "col": 18
           },
@@ -343,12 +347,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 75,
         "col": 5
       },
@@ -364,7 +369,7 @@
               },
               "args": [],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
                 "line": 76,
                 "col": 18
               },
@@ -381,7 +386,7 @@
               },
               "args": [],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
                 "line": 77,
                 "col": 18
               },
@@ -454,7 +459,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 38,
         "col": 5
       },
@@ -515,12 +520,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 94,
         "col": 1
       },
@@ -543,7 +550,7 @@
             "test_crate::A"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 97,
             "col": 5
           },
@@ -611,7 +618,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 82,
         "col": 1
       },
@@ -634,7 +641,7 @@
             "dyn test_crate::Tr"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 85,
             "col": 5
           },
@@ -702,7 +709,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 100,
         "col": 1
       },
@@ -725,7 +732,7 @@
             "dyn test_crate::Tr"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 103,
             "col": 5
           },
@@ -796,7 +803,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 88,
         "col": 1
       },
@@ -819,7 +826,7 @@
             "T"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
             "line": 91,
             "col": 5
           },
@@ -873,12 +880,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_trait_declaration_bound/test.rs",
         "line": 31,
         "col": 1
       },

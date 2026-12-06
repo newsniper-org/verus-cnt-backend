@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -117,12 +117,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
         "line": 59,
         "col": 5
       },
@@ -228,12 +230,47 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "r"
+                  }
+                ],
+                "typ_args": [
+                  "Box<[i32], alloc::alloc::Global>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "src"
+                  }
+                ],
+                "typ_args": [
+                  "[i32]"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
         "line": 46,
         "col": 1
       },
@@ -292,7 +329,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
             "line": 52,
             "col": 5
           },
@@ -414,15 +451,48 @@
               "b"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
               "line": 35,
               "col": 9
             }
           }
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "r"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, alloc::alloc::Global>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "src"
+                  }
+                ],
+                "typ_args": [
+                  "[T]"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
         "line": 33,
         "col": 1
       },
@@ -483,7 +553,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
                 "line": 41,
                 "col": 23
               },
@@ -507,7 +577,7 @@
                         "b"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
                         "line": 42,
                         "col": 5
                       }
@@ -520,7 +590,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
                 "line": 42,
                 "col": 5
               },
@@ -587,12 +657,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
         "line": 72,
         "col": 1
       },
@@ -619,7 +691,7 @@
             "u64"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
             "line": 73,
             "col": 5
           },
@@ -684,12 +756,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
         "line": 67,
         "col": 1
       },
@@ -713,7 +787,7 @@
             "test_crate::A"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_forwards_to_from/test.rs",
             "line": 68,
             "col": 5
           },
@@ -953,10 +1027,72 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "res"
+                        }
+                      ],
+                      "typ_args": [
+                        "Box<[T], alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "slice"
+                        }
+                      ],
+                      "typ_args": [
+                        "[T]"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 31,
@@ -1034,10 +1170,44 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "b"
+                  }
+                ],
+                "typ_args": [
+                  "[T]"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 16,
@@ -1106,6 +1276,44 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::convert::FromSpec::obeys_from_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::convert::FromSpec::from_spec",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%",
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/convert.rs",
         "line": 17,
@@ -1182,10 +1390,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "ret"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/convert.rs",
         "line": 61,

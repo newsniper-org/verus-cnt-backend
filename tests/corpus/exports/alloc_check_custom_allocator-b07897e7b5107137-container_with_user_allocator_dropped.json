@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,12 +121,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 48,
         "col": 5
       },
@@ -206,7 +207,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 52,
         "col": 5
       },
@@ -273,12 +274,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 36,
         "col": 5
       },
@@ -358,7 +360,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 40,
         "col": 5
       },
@@ -419,12 +421,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 67,
         "col": 1
       },
@@ -503,7 +507,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 62,
         "col": 1
       },
@@ -574,12 +578,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-container_with_user_allocator_dropped/test.rs",
         "line": 57,
         "col": 1
       },

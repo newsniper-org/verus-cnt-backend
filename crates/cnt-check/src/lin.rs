@@ -566,6 +566,60 @@ impl std::fmt::Display for Lower {
     }
 }
 
+/// `t` with each application `fun::<typ_args>(arg)` replaced by `value` (format 2.7
+/// `ArgApp`), also inside row variables' arguments and conditions; not inside opaque terms
+/// (which name no applications)
+pub fn replace_app(t: &Term, fun: &str, typ_args: &[String], arg: &Term, value: &Term) -> Term {
+    let s = |t: &Term| replace_app(t, fun, typ_args, arg, value);
+    let b = |t: &Term| Box::new(s(t));
+    let rv = |r: &RowVar| RowVar {
+        param: r.param.clone(),
+        args: r.args.iter().map(s).collect(),
+        typ_args: r.typ_args.clone(),
+    };
+    match t {
+        Term::App {
+            fun: f,
+            args,
+            typ_args: ta,
+            ..
+        } if f == fun && ta.as_slice() == typ_args && args.len() == 1 && args[0] == *arg => {
+            value.clone()
+        }
+        Term::Int(_) | Term::Bool(_) | Term::Var(_) | Term::Opaque { .. } => t.clone(),
+        Term::Add(ts) => Term::Add(ts.iter().map(s).collect()),
+        Term::Sub(x, y) => Term::Sub(b(x), b(y)),
+        Term::Mul(x, y) => Term::Mul(b(x), b(y)),
+        Term::Ite(c, x, y) => Term::Ite(b(c), b(x), b(y)),
+        Term::Not(x) => Term::Not(b(x)),
+        Term::And(ts) => Term::And(ts.iter().map(s).collect()),
+        Term::Or(ts) => Term::Or(ts.iter().map(s).collect()),
+        Term::Implies(x, y) => Term::Implies(b(x), b(y)),
+        Term::Eq(x, y) => Term::Eq(b(x), b(y)),
+        Term::Le(x, y) => Term::Le(b(x), b(y)),
+        Term::Lt(x, y) => Term::Lt(b(x), b(y)),
+        Term::CallCount { label, row } => Term::CallCount {
+            label: label.clone(),
+            row: rv(row),
+        },
+        Term::CallBound { label, row } => Term::CallBound {
+            label: label.clone(),
+            row: rv(row),
+        },
+        Term::App {
+            fun: f,
+            args,
+            typ_args: ta,
+            bound,
+        } => Term::App {
+            fun: f.clone(),
+            args: args.iter().map(s).collect(),
+            typ_args: ta.clone(),
+            bound: bound.clone(),
+        },
+    }
+}
+
 /// `t` with the variables in `map` replaced
 pub fn subst(t: &Term, map: &HashMap<&str, Term>) -> Term {
     let s = |t: &Term| subst(t, map);

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,12 +121,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 48,
         "col": 16
       },
@@ -146,7 +147,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
             "line": 48,
             "col": 38
           },
@@ -234,7 +235,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 46,
         "col": 11
       },
@@ -332,12 +333,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 38,
         "col": 1
       },
@@ -391,12 +393,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 43,
         "col": 1
       },
@@ -487,12 +491,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 35,
         "col": 1
       },
@@ -564,12 +569,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 32,
         "col": 1
       },
@@ -647,7 +653,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 49,
         "col": 1
       },
@@ -675,7 +681,7 @@
             "X"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
             "line": 49,
             "col": 35
           },
@@ -736,12 +742,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_trait_contract/test.rs",
         "line": 40,
         "col": 1
       },

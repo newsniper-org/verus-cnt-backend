@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,50 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u64, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u64"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
         "line": 35,
         "col": 1
       },
@@ -144,7 +182,7 @@
                   "id": 0,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
                     "line": 39,
                     "col": 21
                   }
@@ -161,7 +199,7 @@
             "fn:test_crate::sq"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
             "line": 39,
             "col": 5
           },
@@ -224,12 +262,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
         "line": 41,
         "col": 1
       },
@@ -253,7 +292,7 @@
                   "id": 1,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
                     "line": 44,
                     "col": 21
                   }
@@ -270,7 +309,7 @@
             "fn:test_crate::sq"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
             "line": 44,
             "col": 5
           },
@@ -333,12 +372,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-vec_from_fn/test.rs",
         "line": 30,
         "col": 1
       },
@@ -453,6 +494,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -474,6 +516,43 @@
           }
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<T, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "var": "length"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 462,

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -113,19 +113,33 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
         "line": 31,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::f@<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31"
+            "closure": "test_crate::f@/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31"
           },
           {
             "call": {
@@ -147,7 +161,7 @@
                       "id": 0,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
                         "line": 34,
                         "col": 31
                       }
@@ -161,10 +175,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::f@<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31"
+                "test_crate::f@/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31"
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
                 "line": 34,
                 "col": 13
               },
@@ -188,7 +202,7 @@
                         "g"
                       ],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
                         "line": 35,
                         "col": 21
                       }
@@ -204,11 +218,39 @@
                 "crate::anonymous_closure%9"
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
                 "line": 35,
                 "col": 20
               },
               "is_alloc_source": false
+            }
+          },
+          {
+            "charge": {
+              "label": "rc_dup",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "rc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_dup",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_drop",
+              "amount": null,
+              "origin": "allocator"
             }
           },
           {
@@ -228,7 +270,7 @@
                         "g"
                       ],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
                         "line": 37,
                         "col": 24
                       }
@@ -253,7 +295,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
                 "line": 37,
                 "col": 5
               },
@@ -385,10 +427,35 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::drop_guard_inner",
+                "args": [
+                  {
+                    "var": "guard"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "F"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 89,
@@ -474,10 +541,56 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::drop_guard_inner",
+                "args": [
+                  {
+                    "var": "g"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "F"
+                ]
+              }
+            },
+            {
+              "var": "inner"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::drop_guard_fn",
+                "args": [
+                  {
+                    "var": "g"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "F"
+                ]
+              }
+            },
+            {
+              "var": "f"
+            }
+          ]
+        }
+      ],
+      "ret": "g",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 76,
@@ -555,10 +668,35 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::drop_guard_inner",
+                "args": [
+                  {
+                    "var": "guard"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "F"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 102,
@@ -636,7 +774,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::f@<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31",
+      "id": "test_crate::f@/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs:34:31",
       "params": [
         {
           "name": "v",
@@ -671,7 +809,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard/test.rs",
         "line": 34,
         "col": 31
       },

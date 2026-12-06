@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -133,7 +133,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
         "line": 40,
         "col": 1
       },
@@ -194,7 +194,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
             "line": 41,
             "col": 5
           },
@@ -278,7 +278,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
         "line": 33,
         "col": 1
       },
@@ -323,7 +323,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
             "line": 36,
             "col": 5
           },
@@ -388,12 +388,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
         "line": 45,
         "col": 1
       },
@@ -430,7 +431,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
                 "line": 46,
                 "col": 5
               },
@@ -454,7 +455,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
                         "line": 47,
                         "col": 9
                       }
@@ -467,7 +468,7 @@
                       "id": 1,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
                         "line": 47,
                         "col": 13
                       }
@@ -479,7 +480,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparisons_through_markers/test.rs",
                 "line": 47,
                 "col": 5
               },
@@ -689,10 +690,51 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "T",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "result"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::slice::spec_slice_contains",
+                    "args": [
+                      {
+                        "var": "slice"
+                      },
+                      {
+                        "var": "value"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 681,
@@ -864,6 +906,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -964,7 +1007,7 @@
           },
           {
             "opaque": {
-              "id": 2,
+              "id": 3,
               "free_vars": [
                 "x",
                 "y"
@@ -1013,7 +1056,7 @@
           },
           {
             "opaque": {
-              "id": 3,
+              "id": 4,
               "free_vars": [
                 "x",
                 "y"
@@ -1044,7 +1087,7 @@
                     "and": [
                       {
                         "opaque": {
-                          "id": 4,
+                          "id": 5,
                           "free_vars": [
                             "x",
                             "y"
@@ -1058,7 +1101,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 5,
+                          "id": 6,
                           "free_vars": [
                             "x",
                             "y"
@@ -1074,7 +1117,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 6,
+                      "id": 7,
                       "free_vars": [
                         "x",
                         "y",
@@ -1091,7 +1134,7 @@
               },
               {
                 "opaque": {
-                  "id": 7,
+                  "id": 8,
                   "free_vars": [
                     "x",
                     "y",
@@ -1158,7 +1201,7 @@
         "and": [
           {
             "opaque": {
-              "id": 8,
+              "id": 9,
               "free_vars": [
                 "x",
                 "y"
@@ -1172,7 +1215,7 @@
           },
           {
             "opaque": {
-              "id": 9,
+              "id": 10,
               "free_vars": [
                 "x",
                 "y",
@@ -1186,6 +1229,31 @@
             }
           }
         ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::slice::spec_slice_contains",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice",
+        "value"
+      ],
+      "body": {
+        "opaque": {
+          "id": 2,
+          "free_vars": [
+            "i",
+            "slice",
+            "value"
+          ],
+          "site": {
+            "file": "vstd/std_specs/slice.rs",
+            "line": 675,
+            "col": 5
+          }
+        }
       }
     }
   ]

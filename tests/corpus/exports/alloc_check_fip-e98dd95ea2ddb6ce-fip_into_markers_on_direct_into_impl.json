@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -117,12 +117,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
         "line": 36,
         "col": 5
       },
@@ -196,7 +198,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
         "line": 51,
         "col": 1
       },
@@ -250,7 +252,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
             "line": 52,
             "col": 5
           },
@@ -323,12 +325,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
         "line": 56,
         "col": 1
       },
@@ -354,7 +357,7 @@
                 "test_crate::C"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
                 "line": 59,
                 "col": 16
               },
@@ -411,7 +414,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
                 "line": 60,
                 "col": 16
               },
@@ -484,6 +487,44 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::convert::IntoSpec::obeys_into_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::convert::IntoSpec::into_spec",
+                    "args": [
+                      {
+                        "var": "self"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%",
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/convert.rs",
         "line": 42,

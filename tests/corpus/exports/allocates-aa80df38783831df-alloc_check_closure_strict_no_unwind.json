@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -107,19 +107,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs",
         "line": 31,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::f@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs:35:13"
+            "closure": "test_crate::f@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs:35:13"
           },
           {
             "call": {
@@ -133,9 +134,9 @@
                   }
                 }
               ],
-              "closure": "test_crate::f@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs:35:13",
+              "closure": "test_crate::f@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs:35:13",
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs",
                 "line": 36,
                 "col": 5
               },
@@ -149,7 +150,7 @@
   "external_functions": [],
   "closures": [
     {
-      "id": "test_crate::f@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs:35:13",
+      "id": "test_crate::f@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs:35:13",
       "params": [
         {
           "name": "y",
@@ -186,7 +187,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_strict_no_unwind/test.rs",
         "line": 35,
         "col": 13
       },

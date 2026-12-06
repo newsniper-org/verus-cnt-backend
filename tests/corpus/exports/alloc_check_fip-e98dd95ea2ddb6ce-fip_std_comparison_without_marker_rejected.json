@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -133,7 +133,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparison_without_marker_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparison_without_marker_rejected/test.rs",
         "line": 32,
         "col": 1
       },
@@ -161,7 +161,7 @@
             "T"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparison_without_marker_rejected/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparison_without_marker_rejected/test.rs",
             "line": 33,
             "col": 5
           },
@@ -369,10 +369,51 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "T",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "result"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::slice::spec_slice_contains",
+                    "args": [
+                      {
+                        "var": "slice"
+                      },
+                      {
+                        "var": "value"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 681,
@@ -382,5 +423,32 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::slice::spec_slice_contains",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice",
+        "value"
+      ],
+      "body": {
+        "opaque": {
+          "id": 0,
+          "free_vars": [
+            "i",
+            "slice",
+            "value"
+          ],
+          "site": {
+            "file": "vstd/std_specs/slice.rs",
+            "line": 675,
+            "col": 5
+          }
+        }
+      }
+    }
+  ]
 }

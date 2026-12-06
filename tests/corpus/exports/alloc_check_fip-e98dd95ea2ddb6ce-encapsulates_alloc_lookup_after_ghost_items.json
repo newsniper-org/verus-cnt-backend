@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -117,12 +117,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
         "line": 37,
         "col": 1
       },
@@ -164,7 +166,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
                 "line": 37,
                 "col": 70
               },
@@ -231,12 +233,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
         "line": 40,
         "col": 1
       },
@@ -278,7 +282,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
                 "line": 40,
                 "col": 71
               },
@@ -340,7 +344,7 @@
               "verus_tmp_d"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
               "line": 38,
               "col": 14
             }
@@ -348,12 +352,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
         "line": 38,
         "col": 1
       },
@@ -416,12 +421,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
         "line": 43,
         "col": 1
       },
@@ -437,7 +443,7 @@
               },
               "args": [],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
                 "line": 43,
                 "col": 32
               },
@@ -460,7 +466,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_lookup_after_ghost_items/test.rs",
                 "line": 43,
                 "col": 39
               },

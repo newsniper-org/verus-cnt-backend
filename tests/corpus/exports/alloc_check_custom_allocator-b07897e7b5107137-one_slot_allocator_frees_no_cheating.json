@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -128,7 +128,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
         "line": 87,
         "col": 5
       },
@@ -210,7 +210,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
         "line": 119,
         "col": 5
       },
@@ -260,12 +260,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
         "line": 78,
         "col": 5
       },
@@ -284,7 +285,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
                 "line": 79,
                 "col": 49
               },
@@ -306,7 +307,7 @@
                       "id": 0,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
                         "line": 79,
                         "col": 48
                       }
@@ -318,7 +319,7 @@
                 "(*mut u8, usize, usize)"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
                 "line": 79,
                 "col": 37
               },
@@ -387,8 +388,21 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "int": "5"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
         "line": 145,
         "col": 1
       },
@@ -429,7 +443,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",
             "line": 149,
             "col": 13
           },
@@ -544,10 +558,45 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "b"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::spec_box_allocator",
+                "args": [
+                  {
+                    "var": "b"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            },
+            {
+              "var": "alloc"
+            }
+          ]
+        }
+      ],
+      "ret": "b",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 507,
@@ -615,10 +664,30 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "res"
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::ptr_null_mut",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/raw_ptr.rs",
         "line": 434,
@@ -695,6 +764,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -720,6 +790,36 @@
     {
       "datatype": "test_crate::SlotPred",
       "drop_glue": []
+    }
+  ],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::raw_ptr::ptr_null_mut",
+      "typ_params": [
+        "T"
+      ],
+      "params": [],
+      "body": {
+        "app": {
+          "fun": "vstd::raw_ptr::ptr_mut_from_data",
+          "args": [
+            {
+              "opaque": {
+                "id": 4,
+                "free_vars": [],
+                "site": {
+                  "file": "vstd/raw_ptr.rs",
+                  "line": 429,
+                  "col": 23
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "T"
+          ]
+        }
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -128,7 +128,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
         "line": 34,
         "col": 5
       },
@@ -151,7 +151,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                         "line": 37,
                         "col": 44
                       }
@@ -163,7 +163,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
                 "col": 20
               },
@@ -187,7 +187,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                         "line": 37,
                         "col": 52
                       }
@@ -199,7 +199,7 @@
                 "bool"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
                 "col": 23
               },
@@ -223,7 +223,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                         "line": 37,
                         "col": 60
                       }
@@ -235,7 +235,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
                 "col": 28
               },
@@ -259,7 +259,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                         "line": 37,
                         "col": 68
                       }
@@ -271,7 +271,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
                 "col": 33
               },
@@ -295,7 +295,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                         "line": 37,
                         "col": 76
                       }
@@ -307,7 +307,7 @@
                 "char"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
                 "line": 37,
                 "col": 39
               },
@@ -329,7 +329,7 @@
                       "id": 5,
                       "free_vars": [],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -344,7 +344,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -357,7 +357,7 @@
                 "5"
               ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 24
               },
@@ -388,7 +388,7 @@
                         "tmp"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -396,8 +396,17 @@
                   }
                 }
               ],
+              "arg_apps": [
+                {
+                  "index": 1,
+                  "fun": "vstd::std_specs::fmt::fmt_allocates",
+                  "value": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 9
               },
@@ -483,6 +492,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -652,6 +662,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -732,6 +743,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -812,6 +824,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -892,6 +905,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null

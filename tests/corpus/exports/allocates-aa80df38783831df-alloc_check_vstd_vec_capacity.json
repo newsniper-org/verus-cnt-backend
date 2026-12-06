@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,51 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
         "line": 39,
         "col": 1
       },
@@ -145,7 +184,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 43,
                 "col": 26
               },
@@ -222,7 +261,7 @@
                             "v"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                             "line": 53,
                             "col": 9
                           }
@@ -240,7 +279,7 @@
                     "alloc::alloc::Global"
                   ],
                   "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                     "line": 53,
                     "col": 9
                   },
@@ -307,12 +346,51 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
         "line": 59,
         "col": 1
       },
@@ -331,7 +409,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 63,
                 "col": 26
               },
@@ -408,7 +486,7 @@
                             "v"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                             "line": 72,
                             "col": 9
                           }
@@ -426,7 +504,7 @@
                     "alloc::alloc::Global"
                   ],
                   "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                     "line": 72,
                     "col": 9
                   },
@@ -493,12 +571,51 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "v"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
         "line": 78,
         "col": 1
       },
@@ -517,7 +634,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 82,
                 "col": 26
               },
@@ -594,7 +711,7 @@
                             "v"
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                             "line": 91,
                             "col": 9
                           }
@@ -612,7 +729,7 @@
                     "alloc::alloc::Global"
                   ],
                   "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                     "line": 91,
                     "col": 9
                   },
@@ -679,12 +796,27 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
         "line": 32,
         "col": 1
       },
@@ -707,7 +839,7 @@
             "u8"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
             "line": 36,
             "col": 5
           },
@@ -770,12 +902,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
         "line": 97,
         "col": 1
       },
@@ -801,7 +935,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 100,
                 "col": 14
               },
@@ -825,7 +959,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                         "line": 101,
                         "col": 5
                       }
@@ -850,7 +984,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_vec_capacity/test.rs",
                 "line": 101,
                 "col": 5
               },
@@ -931,10 +1065,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,
@@ -1002,10 +1150,89 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, alloc::alloc::Global>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "lt": [
+                {
+                  "int": "0"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::layout::size_of",
+                    "args": [],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "alloc::alloc::Global"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 237,
@@ -1099,10 +1326,128 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, alloc::alloc::Global>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "var": "capacity"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "alloc::alloc::Global"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "var": "capacity"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "lt": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::layout::size_of",
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "alloc::alloc::Global"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 266,
@@ -1295,6 +1640,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1376,6 +1722,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1510,6 +1857,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null

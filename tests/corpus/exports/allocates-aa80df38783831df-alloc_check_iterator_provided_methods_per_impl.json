@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,7 +123,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
         "line": 42,
         "col": 1
       },
@@ -158,7 +158,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
             "line": 45,
             "col": 5
           },
@@ -221,12 +221,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
         "line": 38,
         "col": 1
       },
@@ -255,7 +256,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
                 "line": 39,
                 "col": 15
               },
@@ -279,7 +280,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
                         "line": 39,
                         "col": 15
                       }
@@ -291,7 +292,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
                 "line": 39,
                 "col": 15
               },
@@ -315,7 +316,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
                         "line": 39,
                         "col": 15
                       }
@@ -339,7 +340,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
                 "line": 39,
                 "col": 15
               },
@@ -423,7 +424,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
         "line": 32,
         "col": 1
       },
@@ -458,7 +459,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
             "line": 36,
             "col": 5
           },
@@ -538,10 +539,44 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "slice"
+                  }
+                ],
+                "typ_args": [
+                  "[T]"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "slice",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 591,
@@ -621,6 +656,42 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::IteratorSpec::obeys_prophetic_iter_laws",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "Self%"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::rev_post",
+                "args": [
+                  {
+                    "var": "self"
+                  },
+                  {
+                    "var": "r"
+                  }
+                ],
+                "typ_args": [
+                  "Self%"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 438,
@@ -764,10 +835,127 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                      "args": [
+                        {
+                          "var": "iter"
+                        }
+                      ],
+                      "typ_args": [
+                        "core::slice::iter::Iter<T>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "&T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "core::slice::impl&%0::returns_clause_autospec%len",
+                "args": [
+                  {
+                    "var": "s"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::slice::into_iter_elts",
+                "args": [
+                  {
+                    "var": "iter"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq_lib::impl&%1::unref",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                      "args": [
+                        {
+                          "var": "iter"
+                        }
+                      ],
+                      "typ_args": [
+                        "core::slice::iter::Iter<T>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::iter::IteratorSpec::decrease",
+                    "args": [
+                      {
+                        "var": "iter"
+                      }
+                    ],
+                    "typ_args": [
+                      "core::slice::iter::Iter<T>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
+            }
+          }
+        }
+      ],
+      "ret": "iter",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 887,
@@ -777,5 +965,209 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "core::slice::impl&%0::returns_clause_autospec%len",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%0::as_ref",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::new",
+          "args": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "opaque": {
+                "id": 3,
+                "free_vars": [
+                  "i",
+                  "self"
+                ],
+                "site": {
+                  "file": "vstd/seq_lib.rs",
+                  "line": 53,
+                  "col": 30
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "&A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%1::unref",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::new",
+          "args": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "&A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "opaque": {
+                "id": 4,
+                "free_vars": [
+                  "i",
+                  "self"
+                ],
+                "site": {
+                  "file": "vstd/seq_lib.rs",
+                  "line": 2569,
+                  "col": 30
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::slice::axiom_spec_len",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::slice::spec_slice_len",
+              "args": [
+                {
+                  "var": "slice"
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "slice"
+                      }
+                    ],
+                    "typ_args": [
+                      "[T]"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

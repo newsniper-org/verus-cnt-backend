@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -104,12 +104,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_allocator_drop_not_free/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_allocator_drop_not_free/test.rs",
         "line": 36,
         "col": 1
       },
@@ -184,12 +186,13 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_allocator_drop_not_free/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_allocator_drop_not_free/test.rs",
         "line": 33,
         "col": 1
       },
@@ -220,6 +223,13 @@
           },
           {
             "charge": {
+              "label": "rc_dup",
+              "amount": null,
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
               "label": "rc_drop",
               "amount": {
                 "app": {
@@ -234,6 +244,13 @@
                   ]
                 }
               },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_dup",
+              "amount": null,
               "origin": "implicit_drop"
             }
           },
@@ -323,12 +340,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_allocator_drop_not_free/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_allocator_drop_not_free/test.rs",
         "line": 34,
         "col": 1
       },

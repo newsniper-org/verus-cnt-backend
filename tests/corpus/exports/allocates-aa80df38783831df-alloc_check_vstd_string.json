@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,12 +123,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
         "line": 52,
         "col": 1
       },
@@ -155,7 +157,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                 "line": 55,
                 "col": 5
               },
@@ -179,7 +181,7 @@
                         "s"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                         "line": 56,
                         "col": 5
                       }
@@ -192,7 +194,7 @@
                       "id": 1,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                         "line": 56,
                         "col": 12
                       }
@@ -201,7 +203,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                 "line": 56,
                 "col": 5
               },
@@ -274,12 +276,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
         "line": 32,
         "col": 1
       },
@@ -306,7 +310,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                 "line": 35,
                 "col": 5
               },
@@ -330,7 +334,7 @@
                         "s"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                         "line": 36,
                         "col": 5
                       }
@@ -343,7 +347,7 @@
                       "id": 3,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                         "line": 36,
                         "col": 12
                       }
@@ -352,7 +356,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                 "line": 36,
                 "col": 5
               },
@@ -376,7 +380,7 @@
                         "s"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                         "line": 37,
                         "col": 5
                       }
@@ -385,7 +389,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                 "line": 37,
                 "col": 5
               },
@@ -393,69 +397,93 @@
             }
           },
           {
-            "call": {
-              "callee": {
-                "fun": {
-                  "id": "alloc::string::impl&%0::as_str",
-                  "resolved": null
-                }
-              },
-              "args": [
-                {
-                  "term": {
-                    "opaque": {
-                      "id": 5,
-                      "free_vars": [
-                        "s"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
-                        "line": 37,
-                        "col": 21
-                      }
-                    }
+            "if": {
+              "cond": {
+                "opaque": {
+                  "id": 5,
+                  "free_vars": [
+                    "s"
+                  ],
+                  "site": {
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                    "line": 37,
+                    "col": 5
                   }
                 }
-              ],
-              "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
-                "line": 37,
-                "col": 21
               },
-              "is_alloc_source": false
-            }
-          },
-          {
-            "call": {
-              "callee": {
-                "fun": {
-                  "id": "core::str::impl&%0::len",
-                  "resolved": null
-                }
+              "then": {
+                "seq": []
               },
-              "args": [
-                {
-                  "term": {
-                    "opaque": {
-                      "id": 6,
-                      "free_vars": [
-                        "s"
+              "els": {
+                "seq": [
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "alloc::string::impl&%0::as_str",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 6,
+                              "free_vars": [
+                                "s"
+                              ],
+                              "site": {
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                                "line": 37,
+                                "col": 21
+                              }
+                            }
+                          }
+                        }
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
                         "line": 37,
                         "col": 21
-                      }
+                      },
+                      "is_alloc_source": false
+                    }
+                  },
+                  {
+                    "call": {
+                      "callee": {
+                        "fun": {
+                          "id": "core::str::impl&%0::len",
+                          "resolved": null
+                        }
+                      },
+                      "args": [
+                        {
+                          "term": {
+                            "opaque": {
+                              "id": 7,
+                              "free_vars": [
+                                "s"
+                              ],
+                              "site": {
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                                "line": 37,
+                                "col": 21
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+                        "line": 37,
+                        "col": 21
+                      },
+                      "is_alloc_source": false
                     }
                   }
-                }
-              ],
-              "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
-                "line": 37,
-                "col": 21
-              },
-              "is_alloc_source": false
+                ]
+              }
             }
           }
         ]
@@ -516,12 +544,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
         "line": 40,
         "col": 1
       },
@@ -541,7 +571,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
             "line": 43,
             "col": 5
           },
@@ -595,12 +625,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
         "line": 46,
         "col": 1
       },
@@ -614,7 +646,7 @@
           },
           "args": [],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
             "line": 49,
             "col": 5
           },
@@ -690,10 +722,45 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "s"
+                  }
+                ],
+                "typ_args": [
+                  "StrSlice"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::string::String"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/string.rs",
         "line": 125,
@@ -767,10 +834,45 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "StrSlice"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "s"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::string::String"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/string.rs",
         "line": 433,
@@ -844,10 +946,56 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "res"
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "s"
+                            }
+                          ],
+                          "typ_args": [
+                            "alloc::string::String"
+                          ]
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "char"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/string.rs",
         "line": 517,
@@ -912,10 +1060,41 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::string::String"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "char"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/string.rs",
         "line": 476,
@@ -997,6 +1176,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1082,6 +1263,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1159,6 +1342,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null

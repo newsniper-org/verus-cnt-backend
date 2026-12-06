@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,26 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
         "line": 31,
         "col": 1
       },
@@ -191,19 +205,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
         "line": 39,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::then_ok@<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:42:12"
+            "closure": "test_crate::then_ok@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:42:12"
           },
           {
             "call": {
@@ -225,7 +240,7 @@
                       "id": 0,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
                         "line": 42,
                         "col": 12
                       }
@@ -251,10 +266,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::then_ok@<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:42:12"
+                "test_crate::then_ok@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:42:12"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
                 "line": 42,
                 "col": 5
               },
@@ -319,19 +334,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
         "line": 45,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::then_wrong@<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:48:12"
+            "closure": "test_crate::then_wrong@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:48:12"
           },
           {
             "call": {
@@ -353,7 +369,7 @@
                       "id": 1,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
                         "line": 48,
                         "col": 12
                       }
@@ -379,10 +395,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::then_wrong@<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:48:12"
+                "test_crate::then_wrong@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:48:12"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
                 "line": 48,
                 "col": 5
               },
@@ -628,6 +644,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -677,7 +694,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::then_ok@<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:42:12",
+      "id": "test_crate::then_ok@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:42:12",
       "params": [],
       "captures": [],
       "row": {
@@ -705,7 +722,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
         "line": 42,
         "col": 12
       },
@@ -725,7 +742,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
             "line": 42,
             "col": 45
           },
@@ -734,7 +751,7 @@
       }
     },
     {
-      "id": "test_crate::then_wrong@<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:48:12",
+      "id": "test_crate::then_wrong@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs:48:12",
       "params": [],
       "captures": [],
       "row": {
@@ -762,7 +779,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
         "line": 48,
         "col": 12
       },
@@ -782,7 +799,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_bool_then_charges_closure/test.rs",
             "line": 48,
             "col": 45
           },
@@ -791,5 +808,76 @@
       }
     }
   ],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::option::is_none",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "app": {
+          "fun": "is_variant",
+          "args": [
+            {
+              "var": "option"
+            }
+          ],
+          "typ_args": [
+            "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::spec_unwrap",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::std_specs::option::OptionAdditionalFns::arrow_0",
+          "args": [
+            {
+              "var": "option"
+            }
+          ],
+          "typ_args": [
+            "core::option::Option<T>",
+            "T"
+          ]
+        }
+      }
+    }
+  ]
 }

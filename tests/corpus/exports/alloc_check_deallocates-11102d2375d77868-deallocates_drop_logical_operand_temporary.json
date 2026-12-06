@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
         "line": 32,
         "col": 1
       },
@@ -176,31 +178,6 @@
             }
           },
           "inv_mentions_counter": true,
-          "exit_bounds": [
-            {
-              "label": "dealloc",
-              "hi": {
-                "add": [
-                  {
-                    "opaque": {
-                      "id": 2,
-                      "free_vars": [
-                        "i"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
-                        "line": 35,
-                        "col": 44
-                      }
-                    }
-                  },
-                  {
-                    "int": "1"
-                  }
-                ]
-              }
-            }
-          ],
           "body": {
             "seq": [
               {
@@ -213,7 +190,7 @@
                   },
                   "args": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
                     "line": 34,
                     "col": 17
                   },
@@ -232,12 +209,12 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 0,
+                          "id": 1,
                           "free_vars": [
                             "tmp"
                           ],
                           "site": {
-                            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
                             "line": 34,
                             "col": 17
                           }
@@ -246,7 +223,7 @@
                     }
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
                     "line": 34,
                     "col": 11
                   },
@@ -262,12 +239,12 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 1,
+                            "id": 2,
                             "free_vars": [
                               "tmp"
                             ],
                             "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
                               "line": 34,
                               "col": 11
                             }
@@ -355,12 +332,27 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
         "line": 31,
         "col": 1
       },
@@ -423,12 +415,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
         "line": 30,
         "col": 1
       },
@@ -451,7 +445,7 @@
             "u64"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_drop_logical_operand_temporary/test.rs",
             "line": 30,
             "col": 42
           },
@@ -530,10 +524,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,

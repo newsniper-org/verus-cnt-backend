@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,12 +121,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 57,
         "col": 5
       },
@@ -189,12 +190,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 37,
         "col": 5
       },
@@ -274,7 +276,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 63,
         "col": 5
       },
@@ -337,12 +339,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 44,
         "col": 5
       },
@@ -405,6 +408,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -417,7 +421,7 @@
               "v"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
               "line": 71,
               "col": 14
             }
@@ -425,7 +429,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 70,
         "col": 1
       },
@@ -454,7 +458,7 @@
             "test_crate::Fwd"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
             "line": 74,
             "col": 5
           },
@@ -515,12 +519,13 @@
         "dealloc": null
       },
       "terminates": false,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
         "line": 52,
         "col": 1
       },
@@ -559,7 +564,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_grow_rejected/test.rs",
                 "line": 53,
                 "col": 16
               },
@@ -695,6 +700,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null

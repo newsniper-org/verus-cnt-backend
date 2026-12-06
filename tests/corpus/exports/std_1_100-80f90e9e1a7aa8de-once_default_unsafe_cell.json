@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -106,12 +106,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
         "line": 32,
         "col": 1
       },
@@ -128,7 +130,7 @@
             "std::sync::once::Once"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
             "line": 35,
             "col": 5
           },
@@ -191,12 +193,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
         "line": 37,
         "col": 1
       },
@@ -224,7 +228,7 @@
             "u64"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-once_default_unsafe_cell/test.rs",
             "line": 40,
             "col": 42
           },
@@ -311,6 +315,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -437,6 +442,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null

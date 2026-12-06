@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -128,7 +128,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
         "line": 44,
         "col": 5
       },
@@ -148,7 +148,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
             "line": 47,
             "col": 18
           },
@@ -219,12 +219,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
         "line": 80,
         "col": 5
       },
@@ -245,7 +246,7 @@
                       "id": 0,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 83,
                         "col": 19
                       }
@@ -254,7 +255,7 @@
                 }
               ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 24
               },
@@ -278,7 +279,7 @@
                         "f"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 83,
                         "col": 16
                       }
@@ -291,7 +292,7 @@
                       "id": 2,
                       "free_vars": [],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -299,8 +300,17 @@
                   }
                 }
               ],
+              "arg_apps": [
+                {
+                  "index": 1,
+                  "fun": "vstd::std_specs::fmt::fmt_allocates",
+                  "value": {
+                    "int": "0"
+                  }
+                }
+              ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 9
               },
@@ -324,7 +334,7 @@
                         "f"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 9
                       }
@@ -340,7 +350,7 @@
                 "core::fmt::Error"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 83,
                 "col": 9
               },
@@ -373,7 +383,7 @@
                                     "residual"
                                   ],
                                   "site": {
-                                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                                     "line": 83,
                                     "col": 27
                                   }
@@ -404,10 +414,38 @@
                               "hi": {
                                 "int": "0"
                               }
+                            },
+                            {
+                              "fun": "core::convert::From::from",
+                              "typ_args": [
+                                "core::fmt::Error",
+                                "core::fmt::Error"
+                              ],
+                              "label": "alloc",
+                              "params": [
+                                "t"
+                              ],
+                              "hi": {
+                                "int": "0"
+                              }
+                            },
+                            {
+                              "fun": "core::convert::From::from",
+                              "typ_args": [
+                                "core::fmt::Error",
+                                "core::fmt::Error"
+                              ],
+                              "label": "dealloc",
+                              "params": [
+                                "t"
+                              ],
+                              "hi": {
+                                "int": "0"
+                              }
                             }
                           ],
                           "site": {
-                            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                             "line": 83,
                             "col": 9
                           },
@@ -446,7 +484,7 @@
                         "f"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 84,
                         "col": 9
                       }
@@ -459,7 +497,7 @@
                       "id": 6,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 84,
                         "col": 21
                       }
@@ -468,7 +506,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 84,
                 "col": 9
               },
@@ -546,7 +584,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
         "line": 68,
         "col": 5
       },
@@ -569,7 +607,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 72,
                         "col": 36
                       }
@@ -581,7 +619,7 @@
                 "test_crate::Inner"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 72,
                 "col": 30
               },
@@ -605,7 +643,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 72,
                         "col": 44
                       }
@@ -617,7 +655,7 @@
                 "test_crate::Inner"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 72,
                 "col": 24
               },
@@ -641,7 +679,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 72,
                         "col": 27
                       }
@@ -650,7 +688,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 72,
                 "col": 27
               },
@@ -672,7 +710,7 @@
                       "id": 10,
                       "free_vars": [],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -687,7 +725,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -700,7 +738,7 @@
                 "3"
               ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 24
               },
@@ -732,7 +770,7 @@
                         "w"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -740,8 +778,31 @@
                   }
                 }
               ],
+              "arg_apps": [
+                {
+                  "index": 1,
+                  "fun": "vstd::std_specs::fmt::fmt_allocates",
+                  "value": {
+                    "add": [
+                      {
+                        "mul": [
+                          {
+                            "int": "2"
+                          },
+                          {
+                            "int": "1"
+                          }
+                        ]
+                      },
+                      {
+                        "int": "1"
+                      }
+                    ]
+                  }
+                }
+              ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 9
               },
@@ -819,7 +880,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
         "line": 56,
         "col": 5
       },
@@ -842,7 +903,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 59,
                         "col": 29
                       }
@@ -854,7 +915,7 @@
                 "test_crate::Inner"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 59,
                 "col": 23
               },
@@ -876,7 +937,7 @@
                       "id": 14,
                       "free_vars": [],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -891,7 +952,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -904,7 +965,7 @@
                 "1"
               ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 24
               },
@@ -935,7 +996,7 @@
                         "tmp"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -943,8 +1004,24 @@
                   }
                 }
               ],
+              "arg_apps": [
+                {
+                  "index": 1,
+                  "fun": "vstd::std_specs::fmt::fmt_allocates",
+                  "value": {
+                    "mul": [
+                      {
+                        "int": "2"
+                      },
+                      {
+                        "int": "1"
+                      }
+                    ]
+                  }
+                }
+              ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 9
               },
@@ -1022,7 +1099,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
         "line": 92,
         "col": 5
       },
@@ -1045,7 +1122,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                         "line": 95,
                         "col": 29
                       }
@@ -1057,7 +1134,7 @@
                 "test_crate::Inner"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
                 "line": 95,
                 "col": 23
               },
@@ -1079,7 +1156,7 @@
                       "id": 18,
                       "free_vars": [],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -1094,7 +1171,7 @@
                         "args"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -1107,7 +1184,7 @@
                 "1"
               ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 24
               },
@@ -1138,7 +1215,7 @@
                         "tmp"
                       ],
                       "site": {
-                        "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                        "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                         "line": 610,
                         "col": 24
                       }
@@ -1146,8 +1223,24 @@
                   }
                 }
               ],
+              "arg_apps": [
+                {
+                  "index": 1,
+                  "fun": "vstd::std_specs::fmt::fmt_allocates",
+                  "value": {
+                    "mul": [
+                      {
+                        "int": "2"
+                      },
+                      {
+                        "int": "1"
+                      }
+                    ]
+                  }
+                }
+              ],
               "site": {
-                "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
+                "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/macros/mod.rs",
                 "line": 610,
                 "col": 9
               },
@@ -1212,12 +1305,26 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_format_template/test.rs",
         "line": 31,
         "col": 1
       },
@@ -1299,6 +1406,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1384,6 +1492,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1550,10 +1659,36 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::fmt::fmt_allocates",
+                "args": [
+                  {
+                    "var": "args"
+                  }
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "ret": "args",
       "site": {
         "file": "vstd/std_specs/fmt.rs",
         "line": 201,
@@ -1627,6 +1762,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1643,6 +1780,30 @@
           ]
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::fmt::fmt_arg_allocates",
+                "args": [
+                  {
+                    "var": "arg"
+                  }
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "ret": "arg",
       "site": {
         "file": "vstd/std_specs/fmt.rs",
         "line": 189,
@@ -1719,6 +1880,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1887,6 +2049,42 @@
           }
         }
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::control_flow::TrySpec::branch_model_is_valid",
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::control_flow::TrySpec::branch_model",
+                    "args": [
+                      {
+                        "var": "self"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/control_flow.rs",
         "line": 38,
@@ -1964,6 +2162,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind_when",
         "cond": {
@@ -2030,9 +2229,10 @@
               "ite": [
                 {
                   "opaque": {
-                    "id": 21,
+                    "id": 24,
                     "free_vars": [
-                      "e"
+                      "e",
+                      "result"
                     ],
                     "site": {
                       "file": "vstd/std_specs/control_flow.rs",
@@ -2049,7 +2249,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 22,
+                            "id": 25,
                             "free_vars": [
                               "e"
                             ],
@@ -2082,9 +2282,10 @@
               "ite": [
                 {
                   "opaque": {
-                    "id": 23,
+                    "id": 26,
                     "free_vars": [
-                      "e"
+                      "e",
+                      "result"
                     ],
                     "site": {
                       "file": "vstd/std_specs/control_flow.rs",
@@ -2101,7 +2302,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 24,
+                            "id": 27,
                             "free_vars": [
                               "e"
                             ],
@@ -2139,9 +2340,10 @@
               "ite": [
                 {
                   "opaque": {
-                    "id": 21,
+                    "id": 24,
                     "free_vars": [
-                      "e"
+                      "e",
+                      "result"
                     ],
                     "site": {
                       "file": "vstd/std_specs/control_flow.rs",
@@ -2158,7 +2360,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 22,
+                            "id": 25,
                             "free_vars": [
                               "e"
                             ],
@@ -2189,9 +2391,10 @@
               "ite": [
                 {
                   "opaque": {
-                    "id": 23,
+                    "id": 26,
                     "free_vars": [
-                      "e"
+                      "e",
+                      "result"
                     ],
                     "site": {
                       "file": "vstd/std_specs/control_flow.rs",
@@ -2208,7 +2411,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 24,
+                            "id": 27,
                             "free_vars": [
                               "e"
                             ],
@@ -2246,9 +2449,10 @@
               "ite": [
                 {
                   "opaque": {
-                    "id": 25,
+                    "id": 32,
                     "free_vars": [
-                      "e"
+                      "e",
+                      "result"
                     ],
                     "site": {
                       "file": "vstd/std_specs/control_flow.rs",
@@ -2265,7 +2469,7 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 26,
+                            "id": 33,
                             "free_vars": [
                               "e"
                             ],
@@ -2293,6 +2497,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind_when",
         "cond": {

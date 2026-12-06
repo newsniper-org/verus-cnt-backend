@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -125,12 +125,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
         "line": 42,
         "col": 5
       },
@@ -237,7 +239,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
         "line": 34,
         "col": 5
       },
@@ -316,7 +318,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
         "line": 59,
         "col": 1
       },
@@ -344,7 +346,7 @@
             "A"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
             "line": 62,
             "col": 5
           },
@@ -417,7 +419,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
         "line": 48,
         "col": 1
       },
@@ -445,7 +447,7 @@
             "T"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
             "line": 49,
             "col": 5
           },
@@ -510,12 +512,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
         "line": 53,
         "col": 1
       },
@@ -543,7 +547,7 @@
             "test_crate::P"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_trait_decl_deallocates_when/test.rs",
             "line": 54,
             "col": 5
           },
@@ -634,6 +638,22 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::rust_1_100::allocator_block_fits",
+            "args": [
+              {
+                "var": "r"
+              },
+              {
+                "var": "layout"
+              }
+            ]
+          }
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 265,
@@ -647,6 +667,123 @@
     {
       "datatype": "test_crate::P",
       "drop_glue": []
+    }
+  ],
+  "spec_functions": [
+    {
+      "id": "vstd::alloc_check::block_len",
+      "params": [
+        "block"
+      ],
+      "body": {
+        "opaque": {
+          "id": 3,
+          "free_vars": [
+            "block"
+          ],
+          "site": {
+            "file": "vstd/alloc_check.rs",
+            "line": 482,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::rust_1_100::allocator_block_fits",
+      "params": [
+        "r",
+        "layout"
+      ],
+      "body": {
+        "ite": [
+          {
+            "opaque": {
+              "id": 0,
+              "free_vars": [
+                "b",
+                "layout",
+                "r"
+              ],
+              "site": {
+                "file": "vstd/std_specs/rust_1_100.rs",
+                "line": 257,
+                "col": 5
+              }
+            }
+          },
+          {
+            "and": [
+              {
+                "le": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::rust_1_100::spec_layout_size",
+                      "args": [
+                        {
+                          "var": "layout"
+                        }
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::block_len",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 1,
+                            "free_vars": [
+                              "b"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/rust_1_100.rs",
+                              "line": 257,
+                              "col": 62
+                            }
+                          }
+                        }
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "b",
+                        "layout"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/rust_1_100.rs",
+                        "line": 258,
+                        "col": 12
+                      }
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "bool": true
+          }
+        ]
+      }
     }
   ]
 }

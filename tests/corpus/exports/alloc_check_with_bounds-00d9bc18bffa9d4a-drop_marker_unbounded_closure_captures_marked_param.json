@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
         "line": 61,
         "col": 5
       },
@@ -134,7 +135,7 @@
           },
           "args": [],
           "site": {
-            "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
             "line": 66,
             "col": 18
           },
@@ -256,7 +257,7 @@
                     "x"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
                     "line": 34,
                     "col": 20
                   }
@@ -272,7 +273,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
         "line": 31,
         "col": 1
       },
@@ -289,7 +290,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
             "line": 37,
             "col": 5
           },
@@ -371,7 +372,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
         "line": 40,
         "col": 1
       },
@@ -425,12 +426,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
         "line": 52,
         "col": 1
       },
@@ -508,14 +510,14 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
         "line": 71,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::wrap@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs:75:9"
+            "closure": "test_crate::wrap@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs:75:9"
           },
           {
             "call": {
@@ -534,7 +536,7 @@
                         "t"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
                         "line": 75,
                         "col": 9
                       }
@@ -546,10 +548,10 @@
                 "crate::anonymous_closure%19"
               ],
               "arg_closures": [
-                "test_crate::wrap@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs:75:9"
+                "test_crate::wrap@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs:75:9"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
                 "line": 75,
                 "col": 5
               },
@@ -563,7 +565,7 @@
   "external_functions": [],
   "closures": [
     {
-      "id": "test_crate::wrap@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs:75:9",
+      "id": "test_crate::wrap@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs:75:9",
       "params": [],
       "captures": [
         {
@@ -594,7 +596,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-drop_marker_unbounded_closure_captures_marked_param/test.rs",
         "line": 75,
         "col": 9
       },

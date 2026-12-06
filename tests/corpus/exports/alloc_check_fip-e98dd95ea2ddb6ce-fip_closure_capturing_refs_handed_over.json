@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -125,6 +125,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -147,14 +148,14 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
         "line": 32,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::g1@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30"
+            "closure": "test_crate::g1@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30"
           },
           {
             "call": {
@@ -178,7 +179,7 @@
                         "c"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
                         "line": 37,
                         "col": 11
                       }
@@ -205,10 +206,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::g1@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30"
+                "test_crate::g1@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
                 "line": 37,
                 "col": 5
               },
@@ -283,6 +284,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -305,14 +307,14 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
         "line": 41,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::g2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30"
+            "closure": "test_crate::g2@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30"
           },
           {
             "call": {
@@ -336,7 +338,7 @@
                         "c"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
                         "line": 46,
                         "col": 11
                       }
@@ -363,10 +365,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::g2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30"
+                "test_crate::g2@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
                 "line": 46,
                 "col": 5
               },
@@ -441,6 +443,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -463,14 +466,14 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
         "line": 50,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::g3@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30"
+            "closure": "test_crate::g3@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30"
           },
           {
             "call": {
@@ -494,7 +497,7 @@
                         "c"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
                         "line": 55,
                         "col": 19
                       }
@@ -521,10 +524,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::g3@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30"
+                "test_crate::g3@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
                 "line": 55,
                 "col": 13
               },
@@ -891,6 +894,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -942,6 +946,39 @@
           ]
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "ret"
+                  }
+                ],
+                "typ_args": [
+                  "U"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "a"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 241,
@@ -952,7 +989,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::g1@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30",
+      "id": "test_crate::g1@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:36:30",
       "params": [
         {
           "name": "x",
@@ -996,7 +1033,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
         "line": 36,
         "col": 30
       },
@@ -1005,7 +1042,7 @@
       }
     },
     {
-      "id": "test_crate::g2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30",
+      "id": "test_crate::g2@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:45:30",
       "params": [
         {
           "name": "x",
@@ -1049,7 +1086,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
         "line": 45,
         "col": 30
       },
@@ -1058,7 +1095,7 @@
       }
     },
     {
-      "id": "test_crate::g3@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30",
+      "id": "test_crate::g3@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs:54:30",
       "params": [
         {
           "name": "x",
@@ -1102,7 +1139,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_capturing_refs_handed_over/test.rs",
         "line": 54,
         "col": 30
       },
@@ -1112,9 +1149,12 @@
     }
   ],
   "drop_types": [],
-  "spec_functions": [
+  "generic_spec_functions": [
     {
       "id": "vstd::std_specs::option::is_some",
+      "typ_params": [
+        "T"
+      ],
       "params": [
         "option"
       ],
@@ -1133,9 +1173,7 @@
           }
         }
       }
-    }
-  ],
-  "generic_spec_functions": [
+    },
     {
       "id": "vstd::std_specs::option::spec_unwrap",
       "typ_params": [

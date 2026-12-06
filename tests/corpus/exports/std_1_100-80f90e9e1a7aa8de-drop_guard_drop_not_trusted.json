@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,7 +123,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-drop_guard_drop_not_trusted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-drop_guard_drop_not_trusted/test.rs",
         "line": 31,
         "col": 1
       },

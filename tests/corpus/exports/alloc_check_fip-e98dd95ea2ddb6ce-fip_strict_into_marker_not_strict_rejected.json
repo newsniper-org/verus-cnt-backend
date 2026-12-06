@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -126,7 +126,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_into_marker_not_strict_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_into_marker_not_strict_rejected/test.rs",
         "line": 33,
         "col": 1
       },
@@ -226,7 +226,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_into_marker_not_strict_rejected/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_into_marker_not_strict_rejected/test.rs",
             "line": 34,
             "col": 5
           },
@@ -297,6 +297,44 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::convert::IntoSpec::obeys_into_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::convert::IntoSpec::into_spec",
+                    "args": [
+                      {
+                        "var": "self"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%",
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/convert.rs",
         "line": 42,
@@ -488,6 +526,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null

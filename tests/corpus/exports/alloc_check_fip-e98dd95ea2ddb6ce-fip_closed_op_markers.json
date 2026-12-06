@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -125,12 +125,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
         "line": 35,
         "col": 5
       },
@@ -203,12 +205,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
         "line": 45,
         "col": 1
       },
@@ -284,7 +287,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
             "line": 48,
             "col": 5
           },
@@ -366,12 +369,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
         "line": 51,
         "col": 1
       },
@@ -447,7 +451,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closed_op_markers/test.rs",
             "line": 55,
             "col": 5
           },
@@ -526,6 +530,49 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "Rhs"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "r"
+                },
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::std_specs::cmp::PartialEqSpec::eq_spec",
+                      "args": [
+                        {
+                          "var": "self"
+                        },
+                        {
+                          "var": "other"
+                        }
+                      ],
+                      "typ_args": [
+                        "Self%",
+                        "Rhs"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/cmp.rs",
         "line": 28,

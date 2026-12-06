@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -133,7 +133,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_not_strict_rejected/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_not_strict_rejected/test.rs",
         "line": 33,
         "col": 1
       },
@@ -205,7 +205,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_not_strict_rejected/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_not_strict_rejected/test.rs",
             "line": 34,
             "col": 5
           },
@@ -283,6 +283,45 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::OrdSpec::obeys_cmp_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "r"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::cmp::OrdSpec::cmp_spec",
+                    "args": [
+                      {
+                        "var": "self"
+                      },
+                      {
+                        "var": "other"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/cmp.rs",
         "line": 128,

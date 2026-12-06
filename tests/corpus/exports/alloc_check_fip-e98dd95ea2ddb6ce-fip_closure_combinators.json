@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -117,19 +117,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 32,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::b2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:33:28"
+            "closure": "test_crate::b2@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:33:28"
           },
           {
             "call": {
@@ -153,7 +154,7 @@
                         "x"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                         "line": 33,
                         "col": 28
                       }
@@ -180,10 +181,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::b2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:33:28"
+                "test_crate::b2@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:33:28"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 33,
                 "col": 5
               },
@@ -250,12 +251,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 54,
         "col": 1
       },
@@ -279,7 +281,7 @@
                   "id": 1,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                     "line": 55,
                     "col": 11
                   }
@@ -309,7 +311,7 @@
             "fn:test_crate::id"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
             "line": 55,
             "col": 5
           },
@@ -374,12 +376,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 49,
         "col": 1
       },
@@ -460,19 +464,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 37,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:41:37"
+            "closure": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:41:37"
           },
           {
             "call": {
@@ -496,7 +501,7 @@
                         "x"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                         "line": 41,
                         "col": 37
                       }
@@ -523,10 +528,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:41:37"
+                "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:41:37"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 41,
                 "col": 9
               },
@@ -534,7 +539,7 @@
             }
           },
           {
-            "closure": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:42:36"
+            "closure": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:42:36"
           },
           {
             "call": {
@@ -558,7 +563,7 @@
                         "e"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                         "line": 42,
                         "col": 36
                       }
@@ -586,10 +591,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:42:36"
+                "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:42:36"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 42,
                 "col": 9
               },
@@ -597,7 +602,7 @@
             }
           },
           {
-            "closure": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:43:33"
+            "closure": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:43:33"
           },
           {
             "call": {
@@ -619,7 +624,7 @@
                       "id": 4,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                         "line": 43,
                         "col": 33
                       }
@@ -645,10 +650,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:43:33"
+                "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:43:33"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 43,
                 "col": 9
               },
@@ -656,7 +661,7 @@
             }
           },
           {
-            "closure": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:44:39"
+            "closure": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:44:39"
           },
           {
             "call": {
@@ -678,7 +683,7 @@
                       "id": 5,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                         "line": 44,
                         "col": 39
                       }
@@ -705,10 +710,10 @@
               ],
               "arg_closures": [
                 null,
-                "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:44:39"
+                "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:44:39"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
                 "line": 44,
                 "col": 9
               },
@@ -954,6 +959,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1355,6 +1361,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1384,7 +1391,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 7,
+                      "id": 8,
                       "free_vars": [
                         "option"
                       ],
@@ -1406,6 +1413,39 @@
           ]
         }
       ],
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_none",
+                "args": [
+                  {
+                    "var": "option"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_none",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "U"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 300,
@@ -1768,6 +1808,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1797,7 +1838,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 8,
+                      "id": 10,
                       "free_vars": [
                         "a"
                       ],
@@ -1819,6 +1860,39 @@
           ]
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "ret"
+                  }
+                ],
+                "typ_args": [
+                  "U"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "a"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 241,
@@ -2111,6 +2185,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -2140,7 +2215,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 9,
+                      "id": 12,
                       "free_vars": [],
                       "site": {
                         "file": "vstd/std_specs/option.rs",
@@ -2538,6 +2613,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -2568,7 +2644,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 10,
+                      "id": 15,
                       "free_vars": [
                         "result"
                       ],
@@ -2600,7 +2676,7 @@
   ],
   "closures": [
     {
-      "id": "test_crate::b2@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:33:28",
+      "id": "test_crate::b2@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:33:28",
       "params": [
         {
           "name": "x",
@@ -2639,7 +2715,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 33,
         "col": 28
       },
@@ -2648,7 +2724,7 @@
       }
     },
     {
-      "id": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:41:37",
+      "id": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:41:37",
       "params": [
         {
           "name": "x",
@@ -2687,7 +2763,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 41,
         "col": 37
       },
@@ -2696,7 +2772,7 @@
       }
     },
     {
-      "id": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:42:36",
+      "id": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:42:36",
       "params": [
         {
           "name": "e",
@@ -2735,7 +2811,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 42,
         "col": 36
       },
@@ -2744,7 +2820,7 @@
       }
     },
     {
-      "id": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:43:33",
+      "id": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:43:33",
       "params": [],
       "captures": [],
       "row": {
@@ -2774,7 +2850,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 43,
         "col": 33
       },
@@ -2783,7 +2859,7 @@
       }
     },
     {
-      "id": "test_crate::others@<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:44:39",
+      "id": "test_crate::others@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs:44:39",
       "params": [],
       "captures": [],
       "row": {
@@ -2813,7 +2889,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_closure_combinators/test.rs",
         "line": 44,
         "col": 39
       },
@@ -2823,9 +2899,12 @@
     }
   ],
   "drop_types": [],
-  "spec_functions": [
+  "generic_spec_functions": [
     {
       "id": "vstd::std_specs::option::is_none",
+      "typ_params": [
+        "T"
+      ],
       "params": [
         "option"
       ],
@@ -2845,6 +2924,9 @@
     },
     {
       "id": "vstd::std_specs::option::is_some",
+      "typ_params": [
+        "T"
+      ],
       "params": [
         "option"
       ],
@@ -2865,29 +2947,6 @@
       }
     },
     {
-      "id": "vstd::std_specs::result::is_err",
-      "params": [
-        "result"
-      ],
-      "body": {
-        "not": {
-          "app": {
-            "fun": "is_variant",
-            "args": [
-              {
-                "var": "result"
-              }
-            ],
-            "typ_args": [
-              "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
-            ]
-          }
-        }
-      }
-    }
-  ],
-  "generic_spec_functions": [
-    {
       "id": "vstd::std_specs::option::spec_unwrap",
       "typ_params": [
         "T"
@@ -2906,6 +2965,54 @@
           "typ_args": [
             "core::option::Option<T>",
             "T"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::result::is_err",
+      "typ_params": [
+        "T",
+        "E"
+      ],
+      "params": [
+        "result"
+      ],
+      "body": {
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "result"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::result::is_ok",
+      "typ_params": [
+        "T",
+        "E"
+      ],
+      "params": [
+        "result"
+      ],
+      "body": {
+        "app": {
+          "fun": "is_variant",
+          "args": [
+            {
+              "var": "result"
+            }
+          ],
+          "typ_args": [
+            "Path(Path(core, [\"t%result\" :: \"t%Result\"]))::Ok"
           ]
         }
       }

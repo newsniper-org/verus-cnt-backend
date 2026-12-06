@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -123,12 +123,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
         "line": 32,
         "col": 1
       },
@@ -216,6 +218,36 @@
               }
             },
             {
+              "fun": "core::cmp::PartialOrd::le",
+              "typ_args": [
+                "usize",
+                "usize"
+              ],
+              "label": "alloc",
+              "params": [
+                "x",
+                "y"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::le",
+              "typ_args": [
+                "usize",
+                "usize"
+              ],
+              "label": "dealloc",
+              "params": [
+                "x",
+                "y"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
               "fun": "core::cmp::PartialOrd::lt",
               "typ_args": [
                 "usize",
@@ -259,10 +291,40 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::lt",
+              "typ_args": [
+                "usize",
+                "usize"
+              ],
+              "label": "alloc",
+              "params": [
+                "x",
+                "y"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::lt",
+              "typ_args": [
+                "usize",
+                "usize"
+              ],
+              "label": "dealloc",
+              "params": [
+                "x",
+                "y"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
             "line": 35,
             "col": 5
           },
@@ -325,12 +387,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
         "line": 50,
         "col": 1
       },
@@ -354,7 +418,7 @@
             "u32"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
             "line": 53,
             "col": 5
           },
@@ -417,12 +481,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
         "line": 38,
         "col": 1
       },
@@ -481,7 +547,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
             "line": 41,
             "col": 5
           },
@@ -552,12 +618,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_misc_bounds/test.rs",
         "line": 44,
         "col": 1
       },
@@ -789,10 +857,71 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vecdeque::spec_vec_dequeue_len",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vecdeque::spec_vec_dequeue_len",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "app": {
+            "fun": "vstd::std_specs::vecdeque::vec_dequeue_clone_trigger",
+            "args": [
+              {
+                "var": "v"
+              },
+              {
+                "var": "res"
+              }
+            ],
+            "typ_args": [
+              "T",
+              "A"
+            ]
+          }
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/vecdeque.rs",
         "line": 340,
@@ -928,6 +1057,44 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::convert::TryFromSpec::obeys_try_from_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::convert::TryFromSpec::try_from_spec",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%",
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/convert.rs",
         "line": 96,
@@ -1001,6 +1168,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1102,7 +1271,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 2,
+                                "id": 4,
                                 "free_vars": [
                                   "r"
                                 ],
@@ -1135,7 +1304,7 @@
                             },
                             {
                               "opaque": {
-                                "id": 3,
+                                "id": 5,
                                 "free_vars": [
                                   "r"
                                 ],
@@ -1174,7 +1343,7 @@
               "args": [
                 {
                   "opaque": {
-                    "id": 0,
+                    "id": 2,
                     "free_vars": [
                       "r"
                     ],
@@ -1213,7 +1382,7 @@
                 },
                 {
                   "opaque": {
-                    "id": 1,
+                    "id": 3,
                     "free_vars": [
                       "r"
                     ],
@@ -1282,7 +1451,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 2,
+                                "id": 4,
                                 "free_vars": [
                                   "r"
                                 ],
@@ -1315,7 +1484,7 @@
                             },
                             {
                               "opaque": {
-                                "id": 3,
+                                "id": 5,
                                 "free_vars": [
                                   "r"
                                 ],
@@ -1374,10 +1543,54 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::range::ContainsSpec::obeys_contains",
+                "args": [],
+                "typ_args": [
+                  "core::ops::range::Range<Idx>",
+                  "Idx",
+                  "U"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "ret"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::range::ContainsSpec::contains_spec",
+                    "args": [
+                      {
+                        "var": "r"
+                      },
+                      {
+                        "var": "i"
+                      }
+                    ],
+                    "typ_args": [
+                      "core::ops::range::Range<Idx>",
+                      "Idx",
+                      "U"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "ret",
       "site": {
         "file": "vstd/std_specs/range.rs",
         "line": 138,
@@ -1388,6 +1601,22 @@
   ],
   "closures": [],
   "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::vecdeque::vec_dequeue_clone_trigger",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v1",
+        "v2"
+      ],
+      "body": {
+        "bool": true
+      }
+    }
+  ],
   "lin_axioms": [
     {
       "id": "vstd::std_specs::vecdeque::axiom_spec_len",

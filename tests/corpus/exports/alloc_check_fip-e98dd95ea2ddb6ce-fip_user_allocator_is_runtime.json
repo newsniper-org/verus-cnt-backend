@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,12 +121,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 57,
         "col": 5
       },
@@ -189,12 +190,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 37,
         "col": 5
       },
@@ -274,7 +276,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 63,
         "col": 5
       },
@@ -337,12 +339,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 44,
         "col": 5
       },
@@ -405,12 +408,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 108,
         "col": 1
       },
@@ -433,7 +437,7 @@
             "test_crate::Fwd"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 111,
             "col": 5
           },
@@ -506,12 +510,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 101,
         "col": 1
       },
@@ -539,7 +544,7 @@
             "test_crate::Fwd"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 104,
             "col": 5
           },
@@ -604,12 +609,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 122,
         "col": 1
       },
@@ -628,7 +635,7 @@
                   "id": 0,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
                     "line": 125,
                     "col": 5
                   }
@@ -645,7 +652,7 @@
             "alloc::alloc::Global"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 125,
             "col": 5
           },
@@ -710,12 +717,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 115,
         "col": 1
       },
@@ -771,12 +779,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 94,
         "col": 1
       },
@@ -800,7 +809,7 @@
                   "id": 1,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
                     "line": 97,
                     "col": 30
                   }
@@ -825,7 +834,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 97,
             "col": 5
           },
@@ -890,6 +899,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -922,7 +932,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 70,
         "col": 1
       },
@@ -951,7 +961,7 @@
             "test_crate::Fwd"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 74,
             "col": 5
           },
@@ -1016,6 +1026,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1048,7 +1059,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 78,
         "col": 1
       },
@@ -1077,7 +1088,7 @@
             "test_crate::Fwd"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 82,
             "col": 5
           },
@@ -1177,7 +1188,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 86,
         "col": 1
       },
@@ -1206,7 +1217,7 @@
             "A"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
             "line": 90,
             "col": 5
           },
@@ -1267,12 +1278,13 @@
         "dealloc": null
       },
       "terminates": false,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
         "line": 52,
         "col": 1
       },
@@ -1311,7 +1323,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_user_allocator_is_runtime/test.rs",
                 "line": 53,
                 "col": 16
               },
@@ -1398,10 +1410,28 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::rust_1_100::allocator_block_fits",
+            "args": [
+              {
+                "var": "r"
+              },
+              {
+                "var": "layout"
+              }
+            ]
+          }
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 337,
@@ -1532,6 +1562,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1662,10 +1693,149 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "var": "capacity"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "var": "capacity"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "lt": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::layout::size_of",
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_allocator",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            },
+            {
+              "var": "alloc"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 277,
@@ -1754,6 +1924,22 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::rust_1_100::allocator_block_fits",
+            "args": [
+              {
+                "var": "r"
+              },
+              {
+                "var": "layout"
+              }
+            ]
+          }
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 265,
@@ -1834,6 +2020,123 @@
     {
       "datatype": "test_crate::Fwd",
       "drop_glue": null
+    }
+  ],
+  "spec_functions": [
+    {
+      "id": "vstd::alloc_check::block_len",
+      "params": [
+        "block"
+      ],
+      "body": {
+        "opaque": {
+          "id": 5,
+          "free_vars": [
+            "block"
+          ],
+          "site": {
+            "file": "vstd/alloc_check.rs",
+            "line": 482,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::rust_1_100::allocator_block_fits",
+      "params": [
+        "r",
+        "layout"
+      ],
+      "body": {
+        "ite": [
+          {
+            "opaque": {
+              "id": 2,
+              "free_vars": [
+                "b",
+                "layout",
+                "r"
+              ],
+              "site": {
+                "file": "vstd/std_specs/rust_1_100.rs",
+                "line": 257,
+                "col": 5
+              }
+            }
+          },
+          {
+            "and": [
+              {
+                "le": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::rust_1_100::spec_layout_size",
+                      "args": [
+                        {
+                          "var": "layout"
+                        }
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::alloc_check::block_len",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 3,
+                            "free_vars": [
+                              "b"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/rust_1_100.rs",
+                              "line": 257,
+                              "col": 62
+                            }
+                          }
+                        }
+                      ],
+                      "bound": {
+                        "lo": "0",
+                        "hi": null
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "opaque": {
+                      "id": 4,
+                      "free_vars": [
+                        "b",
+                        "layout"
+                      ],
+                      "site": {
+                        "file": "vstd/std_specs/rust_1_100.rs",
+                        "line": 258,
+                        "col": 12
+                      }
+                    }
+                  },
+                  {
+                    "int": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "bool": true
+          }
+        ]
+      }
     }
   ],
   "generic_spec_functions": [

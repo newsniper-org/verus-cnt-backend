@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
         "line": 30,
         "col": 1
       },
@@ -140,7 +142,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
             "line": 34,
             "col": 5
           },
@@ -192,12 +194,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
         "line": 36,
         "col": 1
       },
@@ -220,7 +224,7 @@
                         "b"
                       ],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
                         "line": 38,
                         "col": 5
                       }
@@ -229,7 +233,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
                 "line": 38,
                 "col": 5
               },
@@ -253,7 +257,7 @@
                         "b"
                       ],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
                         "line": 39,
                         "col": 5
                       }
@@ -262,7 +266,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
                 "line": 39,
                 "col": 5
               },
@@ -286,7 +290,7 @@
                         "b"
                       ],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
                         "line": 41,
                         "col": 5
                       }
@@ -295,7 +299,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-bool_toggle/test.rs",
                 "line": 41,
                 "col": 5
               },
@@ -373,6 +377,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null

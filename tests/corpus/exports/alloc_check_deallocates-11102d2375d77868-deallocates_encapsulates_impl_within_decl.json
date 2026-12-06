@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,7 +121,7 @@
               "verus_tmp_d"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
               "line": 32,
               "col": 32
             }
@@ -129,12 +129,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
         "line": 32,
         "col": 16
       },
@@ -212,7 +213,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
         "line": 30,
         "col": 11
       },
@@ -279,7 +280,7 @@
               "verus_tmp_d"
             ],
             "site": {
-              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
+              "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
               "line": 34,
               "col": 32
             }
@@ -287,12 +288,13 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_impl_within_decl/test.rs",
         "line": 34,
         "col": 16
       },

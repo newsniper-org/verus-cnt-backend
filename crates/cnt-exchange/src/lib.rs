@@ -125,10 +125,28 @@ pub struct FunctionRec {
     /// The function is checked to terminate (no `exec_allows_no_decreases_clause`), so a lower
     /// bound holds on every terminating run that returns normally
     pub terminates: bool,
+    /// (format 2.7) The function can be called: each parameter's type is shown to have a value,
+    /// and no type parameter has a bound (so that a type argument exists). False where not shown
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub inputs_exist: bool,
+    /// (format 2.7) Every call whose inputs satisfy the `requires` (and whose return type has a
+    /// value) has a run that returns normally, in Verus's model of the functions it calls: the
+    /// function terminates, and (with a body) every function it calls, at the call's return
+    /// type, returns; (trusted) each `ensures` conjunct mentions an output. False where not shown
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub returns: bool,
     pub unwind: Unwind,
     /// The `requires` clauses, over the parameters' entry values (format 1.1)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub requires: Vec<Term>,
+    /// (format 2.7) The `ensures` conjuncts that mention the return value `ret`, over the
+    /// parameters' entry values and `ret` (none that mentions a `&mut` parameter, a counter or
+    /// an opaque term): they hold when the function returns normally
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ensures: Vec<Term>,
+    /// (format 2.7) The name of the return value in `ensures`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ret: Option<String>,
     /// Bounds that the `requires` give the calls of a function for every argument (format 2.1):
     /// a bound specification `T: Tr with { fn m(..) allocates e; }` is the requires
     /// `forall|self_, ..| call_allocations(<T>::m, (self_, ..)) <= e`
@@ -337,10 +355,30 @@ pub struct CallRec {
     /// For each argument (where any is one): the closure that it is, by id (format 2.5)
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub arg_closures: Vec<Option<String>>,
+    /// (format 2.7) Values of spec applications to arguments, known from how the arguments are
+    /// built (`fmt_allocates(a)` of the `Arguments` that `format_args!` builds)
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub arg_apps: Vec<ArgApp>,
+    /// (format 2.7) The call's return value, as a term: where the caller binds it to an
+    /// immutable local and the next mention of the local mutably borrows it (`let mut v =
+    /// Vec::new(); v.push(1)`), the borrow's argument is this term too
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub result: Option<Term>,
     pub site: Site,
     /// The callee is the allocator runtime's code or `encapsulates` an allocator: each call is
     /// a source of the counted events
     pub is_alloc_source: bool,
+}
+
+/// (format 2.7) `fun::<typ_args>(args[index]) == value` at a call: the value of a spec
+/// function's application to an argument, over the caller's terms
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ArgApp {
+    pub index: usize,
+    pub fun: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub typ_args: Vec<String>,
+    pub value: Term,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

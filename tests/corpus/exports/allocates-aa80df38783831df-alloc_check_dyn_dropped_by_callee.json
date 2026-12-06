@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,7 +121,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
         "line": 32,
         "col": 5
       },
@@ -187,7 +187,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
         "line": 35,
         "col": 1
       },
@@ -204,7 +204,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
             "line": 39,
             "col": 5
           },
@@ -272,7 +272,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
         "line": 43,
         "col": 1
       },
@@ -338,7 +338,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
         "line": 48,
         "col": 1
       },
@@ -358,7 +358,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_dyn_dropped_by_callee/test.rs",
             "line": 51,
             "col": 5
           },

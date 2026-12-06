@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -113,12 +113,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
         "line": 49,
         "col": 5
       },
@@ -179,12 +180,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
         "line": 35,
         "col": 5
       },
@@ -238,12 +240,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
         "line": 62,
         "col": 1
       },
@@ -302,19 +305,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
         "line": 69,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::unchecked_outer@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs:70:13"
+            "closure": "test_crate::unchecked_outer@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs:70:13"
           },
           {
             "call": {
@@ -322,9 +326,9 @@
                 "local": "c"
               },
               "args": [],
-              "closure": "test_crate::unchecked_outer@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs:70:13",
+              "closure": "test_crate::unchecked_outer@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs:70:13",
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
                 "line": 74,
                 "col": 5
               },
@@ -338,7 +342,7 @@
   "external_functions": [],
   "closures": [
     {
-      "id": "test_crate::unchecked_outer@<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs:70:13",
+      "id": "test_crate::unchecked_outer@/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs:70:13",
       "params": [],
       "captures": [
         {
@@ -371,7 +375,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_closure_capture_drop/test.rs",
         "line": 70,
         "col": 13
       },

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -104,12 +104,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
         "line": 42,
         "col": 1
       },
@@ -181,12 +183,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
         "line": 30,
         "col": 1
       },
@@ -211,7 +215,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                 "line": 30,
                 "col": 50
               },
@@ -294,6 +298,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -314,7 +320,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
         "line": 31,
         "col": 1
       },
@@ -330,7 +336,7 @@
                     "id": 0,
                     "free_vars": [],
                     "site": {
-                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                      "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                       "line": 31,
                       "col": 80
                     }
@@ -414,12 +420,14 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
         "line": 33,
         "col": 1
       },
@@ -444,7 +452,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                 "line": 33,
                 "col": 44
               },
@@ -527,6 +535,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -568,7 +578,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
         "line": 34,
         "col": 1
       },
@@ -591,7 +601,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                         "line": 35,
                         "col": 18
                       }
@@ -609,7 +619,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                 "line": 35,
                 "col": 18
               },
@@ -635,7 +645,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                 "line": 36,
                 "col": 10
               },
@@ -718,6 +728,8 @@
         }
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -759,7 +771,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
         "line": 38,
         "col": 1
       },
@@ -784,7 +796,7 @@
                 "u64"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                 "line": 39,
                 "col": 14
               },
@@ -816,7 +828,7 @@
                       "id": 2,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                         "line": 39,
                         "col": 14
                       }
@@ -840,7 +852,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_fails/test.rs",
                 "line": 39,
                 "col": 5
               },
@@ -921,10 +933,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,
@@ -1091,6 +1117,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1207,6 +1234,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -1262,29 +1290,6 @@
       "drop_glue": null
     }
   ],
-  "spec_functions": [
-    {
-      "id": "vstd::std_specs::option::is_some",
-      "params": [
-        "option"
-      ],
-      "body": {
-        "not": {
-          "app": {
-            "fun": "is_variant",
-            "args": [
-              {
-                "var": "option"
-              }
-            ],
-            "typ_args": [
-              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
-            ]
-          }
-        }
-      }
-    }
-  ],
   "generic_spec_functions": [
     {
       "id": "vstd::seq::impl&%2::spec_index",
@@ -1309,6 +1314,30 @@
           "typ_args": [
             "A"
           ]
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::is_some",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "not": {
+          "app": {
+            "fun": "is_variant",
+            "args": [
+              {
+                "var": "option"
+              }
+            ],
+            "typ_args": [
+              "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+            ]
+          }
         }
       }
     }

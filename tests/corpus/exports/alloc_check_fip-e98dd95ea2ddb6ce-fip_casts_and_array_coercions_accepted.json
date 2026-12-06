@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -117,12 +117,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 87,
         "col": 1
       },
@@ -145,7 +147,7 @@
             "u32"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 91,
             "col": 5
           },
@@ -208,12 +210,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 31,
         "col": 1
       },
@@ -237,7 +241,7 @@
             "f64"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 35,
             "col": 5
           },
@@ -302,12 +306,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 79,
         "col": 1
       },
@@ -331,7 +337,7 @@
             "8"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 83,
             "col": 5
           },
@@ -396,12 +402,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 55,
         "col": 1
       },
@@ -422,7 +430,7 @@
                     "a"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
                     "line": 58,
                     "col": 25
                   }
@@ -435,7 +443,7 @@
             "4"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 58,
             "col": 25
           },
@@ -500,12 +508,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 63,
         "col": 1
       },
@@ -529,7 +539,7 @@
             "4"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 66,
             "col": 21
           },
@@ -594,12 +604,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 39,
         "col": 1
       },
@@ -623,7 +635,7 @@
             "f32"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 43,
             "col": 5
           },
@@ -688,12 +700,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 71,
         "col": 1
       },
@@ -758,12 +772,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
         "line": 47,
         "col": 1
       },
@@ -787,7 +803,7 @@
             "i32"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_fip-e98dd95ea2ddb6ce-fip_casts_and_array_coercions_accepted/test.rs",
             "line": 51,
             "col": 5
           },
@@ -867,10 +883,65 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "out"
+            },
+            {
+              "app": {
+                "fun": "vstd::array::spec_array_as_slice",
+                "args": [
+                  {
+                    "var": "ar"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "N"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "ar"
+                  }
+                ],
+                "typ_args": [
+                  "[T; N]"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "out"
+                  }
+                ],
+                "typ_args": [
+                  "[T]"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "out",
       "site": {
         "file": "vstd/array.rs",
         "line": 127,
@@ -948,10 +1019,35 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "res"
+            },
+            {
+              "app": {
+                "fun": "vstd::array::spec_array_fill_for_copy_type",
+                "args": [
+                  {
+                    "var": "t"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "N"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/array.rs",
         "line": 169,
@@ -1029,6 +1125,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
@@ -1110,10 +1207,31 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::float::float_cast_spec",
+            "args": [
+              {
+                "var": "from"
+              },
+              {
+                "var": "to"
+              }
+            ],
+            "typ_args": [
+              "From",
+              "To"
+            ]
+          }
+        }
+      ],
+      "ret": "to",
       "site": {
         "file": "vstd/float.rs",
         "line": 137,
@@ -1190,10 +1308,38 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "result"
+            },
+            {
+              "app": {
+                "fun": "vstd::raw_ptr::spec_cast_ptr_to_usize",
+                "args": [
+                  {
+                    "var": "ptr"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/raw_ptr.rs",
         "line": 621,
@@ -1203,5 +1349,29 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::raw_ptr::spec_cast_ptr_to_usize",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "ptr"
+      ],
+      "body": {
+        "opaque": {
+          "id": 1,
+          "free_vars": [
+            "ptr"
+          ],
+          "site": {
+            "file": "vstd/raw_ptr.rs",
+            "line": 611,
+            "col": 5
+          }
+        }
+      }
+    }
+  ]
 }

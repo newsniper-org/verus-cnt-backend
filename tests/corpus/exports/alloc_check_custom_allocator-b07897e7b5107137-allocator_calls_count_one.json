@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,12 +121,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 48,
         "col": 5
       },
@@ -206,7 +207,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 52,
         "col": 5
       },
@@ -273,12 +274,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 36,
         "col": 5
       },
@@ -358,7 +360,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 40,
         "col": 5
       },
@@ -410,12 +412,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 69,
         "col": 1
       },
@@ -433,10 +436,10 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 0,
+                      "id": 1,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 72,
                         "col": 43
                       }
@@ -448,8 +451,31 @@
                 "u8",
                 "test_crate::Fwd"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::layout::size_of",
+                  "typ_args": [
+                    "u8"
+                  ],
+                  "bound": {
+                    "lo": "1",
+                    "hi": "1"
+                  }
+                }
+              ],
+              "result": {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [],
+                  "site": {
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                    "line": 72,
+                    "col": 31
+                  }
+                }
+              },
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 72,
                 "col": 31
               },
@@ -468,14 +494,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "v"
-                      ],
+                      "id": 0,
+                      "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
-                        "line": 73,
-                        "col": 5
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "line": 72,
+                        "col": 31
                       }
                     }
                   }
@@ -491,7 +515,7 @@
                 "test_crate::Fwd"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 73,
                 "col": 5
               },
@@ -518,7 +542,7 @@
                       "id": 2,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 74,
                         "col": 31
                       }
@@ -543,7 +567,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 74,
                 "col": 13
               },
@@ -567,7 +591,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 75,
                         "col": 5
                       }
@@ -580,7 +604,7 @@
                 "test_crate::Fwd"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 75,
                 "col": 5
               },
@@ -653,7 +677,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 88,
         "col": 1
       },
@@ -682,7 +706,7 @@
             "A"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
             "line": 91,
             "col": 5
           },
@@ -745,12 +769,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 63,
         "col": 1
       },
@@ -779,7 +804,7 @@
             "test_crate::Arena"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
             "line": 66,
             "col": 5
           },
@@ -842,12 +867,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 57,
         "col": 1
       },
@@ -876,7 +902,7 @@
             "test_crate::Fwd"
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
             "line": 60,
             "col": 5
           },
@@ -930,12 +956,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
         "line": 79,
         "col": 1
       },
@@ -961,7 +988,7 @@
                       "id": 4,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 82,
                         "col": 55
                       }
@@ -986,7 +1013,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 82,
                 "col": 30
               },
@@ -1008,7 +1035,7 @@
                       "id": 5,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 83,
                         "col": 25
                       }
@@ -1021,7 +1048,7 @@
                       "id": 6,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 83,
                         "col": 29
                       }
@@ -1046,7 +1073,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 83,
                 "col": 13
               },
@@ -1073,7 +1100,7 @@
                       "id": 7,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 84,
                         "col": 56
                       }
@@ -1098,7 +1125,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 84,
                 "col": 30
               },
@@ -1122,7 +1149,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                         "line": 85,
                         "col": 5
                       }
@@ -1135,7 +1162,7 @@
                 "test_crate::Arena"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_custom_allocator-b07897e7b5107137-allocator_calls_count_one/test.rs",
                 "line": 85,
                 "col": 5
               },
@@ -1252,10 +1279,45 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "b"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::spec_box_allocator",
+                "args": [
+                  {
+                    "var": "b"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            },
+            {
+              "var": "alloc"
+            }
+          ]
+        }
+      ],
+      "ret": "b",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 507,
@@ -1333,10 +1395,39 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "capacity"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "capacity",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 225,
@@ -1414,10 +1505,39 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "len"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "len",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 119,
@@ -1495,10 +1615,110 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_allocator",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            },
+            {
+              "var": "alloc"
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "lt": [
+                {
+                  "int": "0"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::layout::size_of",
+                    "args": [],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 255,
@@ -1629,6 +1849,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1759,10 +1980,149 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::empty",
+                "args": [],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "var": "capacity"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "and": [
+                {
+                  "eq": [
+                    {
+                      "var": "capacity"
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "lt": [
+                    {
+                      "int": "0"
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::layout::size_of",
+                        "args": [],
+                        "typ_args": [
+                          "T"
+                        ],
+                        "bound": {
+                          "lo": "0",
+                          "hi": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::vec::spec_vec_capacity",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "T",
+                      "A"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_allocator",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            },
+            {
+              "var": "alloc"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 277,
@@ -2073,6 +2433,83 @@
               "typ_args": [
                 "T",
                 "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
               ],
               "bound": {
                 "lo": "0",

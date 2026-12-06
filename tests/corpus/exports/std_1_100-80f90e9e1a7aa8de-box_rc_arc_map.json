@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,6 +115,8 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -131,8 +133,28 @@
           ]
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "mul": [
+                {
+                  "int": "2"
+                },
+                {
+                  "var": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 32,
         "col": 1
       },
@@ -195,6 +217,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -211,8 +234,28 @@
           ]
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "mul": [
+                {
+                  "int": "2"
+                },
+                {
+                  "var": "b"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 39,
         "col": 1
       },
@@ -236,7 +279,7 @@
                   "id": 0,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                     "line": 44,
                     "col": 17
                   }
@@ -287,7 +330,7 @@
             "fn:test_crate::double"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 44,
             "col": 5
           },
@@ -358,12 +401,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 52,
         "col": 1
       },
@@ -386,10 +430,10 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 3,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                         "line": 56,
                         "col": 17
                       }
@@ -430,7 +474,7 @@
                 "fn:test_crate::len_of"
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                 "line": 56,
                 "col": 6
               },
@@ -454,10 +498,10 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 4,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                         "line": 56,
                         "col": 38
                       }
@@ -498,7 +542,7 @@
                 "fn:test_crate::len_of"
               ],
               "site": {
-                "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                 "line": 56,
                 "col": 26
               },
@@ -563,12 +607,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 70,
         "col": 1
       },
@@ -589,10 +634,10 @@
             {
               "term": {
                 "opaque": {
-                  "id": 3,
+                  "id": 5,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                     "line": 73,
                     "col": 17
                   }
@@ -663,7 +708,7 @@
             "fn:test_crate::widen"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 73,
             "col": 5
           },
@@ -726,12 +771,51 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::view::View::view",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "u8"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 46,
         "col": 1
       },
@@ -755,7 +839,7 @@
             "alloc::alloc::Global"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 50,
             "col": 5
           },
@@ -818,6 +902,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -835,7 +920,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 59,
         "col": 1
       },
@@ -856,10 +941,10 @@
             {
               "term": {
                 "opaque": {
-                  "id": 4,
+                  "id": 6,
                   "free_vars": [],
                   "site": {
-                    "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
                     "line": 63,
                     "col": 17
                   }
@@ -910,7 +995,7 @@
             "fn:test_crate::double"
           ],
           "site": {
-            "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
             "line": 63,
             "col": 5
           },
@@ -973,12 +1058,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/std_1_100-80f90e9e1a7aa8de-box_rc_arc_map/test.rs",
         "line": 65,
         "col": 1
       },
@@ -1375,6 +1462,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1389,7 +1477,7 @@
               },
               {
                 "opaque": {
-                  "id": 5,
+                  "id": 7,
                   "free_vars": [
                     "this"
                   ],
@@ -1409,6 +1497,41 @@
           }
         }
       ],
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::spec_box_allocator",
+                "args": [
+                  {
+                    "var": "r"
+                  }
+                ],
+                "typ_args": [
+                  "U",
+                  "A"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::rust_1_100::spec_box_allocator",
+                "args": [
+                  {
+                    "var": "this"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/rust_1_100.rs",
         "line": 540,
@@ -1624,6 +1747,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1638,7 +1762,7 @@
               },
               {
                 "opaque": {
-                  "id": 6,
+                  "id": 9,
                   "free_vars": [
                     "this"
                   ],
@@ -1873,6 +1997,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1887,7 +2012,7 @@
               },
               {
                 "opaque": {
-                  "id": 7,
+                  "id": 11,
                   "free_vars": [
                     "this"
                   ],
@@ -1984,10 +2109,39 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "len"
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "len",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 119,
@@ -1997,5 +2151,84 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "lin_axioms": [
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

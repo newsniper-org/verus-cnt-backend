@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -129,12 +129,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 44,
         "col": 1
       },
@@ -209,12 +211,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 84,
         "col": 1
       },
@@ -236,7 +240,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                 "line": 87,
                 "col": 13
               },
@@ -259,7 +263,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                 "line": 88,
                 "col": 13
               },
@@ -280,7 +284,7 @@
                           "b"
                         ],
                         "site": {
-                          "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                           "line": 86,
                           "col": 1
                         }
@@ -322,7 +326,7 @@
                           "a"
                         ],
                         "site": {
-                          "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                           "line": 86,
                           "col": 1
                         }
@@ -348,6 +352,1110 @@
                 "int": "1"
               },
               "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::cast_lossless_ok",
+      "rust_path": "test_crate::cast_lossless_ok",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "n",
+          "index": 1,
+          "mode": "exec",
+          "typ": "u32",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "var": "n"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "n"
+            },
+            {
+              "int": "10"
+            }
+          ]
+        }
+      ],
+      "site": {
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "line": 151,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 2,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 155,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<usize>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<usize>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 155,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 3,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 155,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<usize>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 155,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "var": "n"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "var": "n"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
+                      "inv_mentions_counter": false,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 4,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                        "line": 155,
+                                        "col": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<usize>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                "line": 155,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_dup",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "clone"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 5,
+                                        "free_vars": [
+                                          "a"
+                                        ],
+                                        "site": {
+                                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                          "line": 155,
+                                          "col": 30
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "Rc<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "1"
+                                  }
+                                }
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_drop",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::cast_range_np",
+      "rust_path": "test_crate::cast_range_np",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "n",
+          "index": 1,
+          "mode": "exec",
+          "typ": "i64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "requires": [
+        {
+          "lt": [
+            {
+              "var": "n"
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "site": {
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "line": 131,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 7,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 135,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<usize>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<usize>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 135,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 8,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 135,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<usize>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 135,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "opaque": {
+                                    "id": 6,
+                                    "free_vars": [
+                                      "n"
+                                    ],
+                                    "site": {
+                                      "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                      "line": 135,
+                                      "col": 18
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "opaque": {
+                                    "id": 6,
+                                    "free_vars": [
+                                      "n"
+                                    ],
+                                    "site": {
+                                      "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                      "line": 135,
+                                      "col": 18
+                                    }
+                                  }
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
+                      "inv_mentions_counter": false,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 9,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                        "line": 135,
+                                        "col": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<usize>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<usize>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                "line": 135,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_dup",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "clone"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 10,
+                                        "free_vars": [
+                                          "a"
+                                        ],
+                                        "site": {
+                                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                          "line": 135,
+                                          "col": 30
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "Rc<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "1"
+                                  }
+                                }
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_drop",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::cast_requires_np",
+      "rust_path": "test_crate::cast_requires_np",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "n",
+          "index": 1,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "requires": [
+        {
+          "eq": [
+            {
+              "opaque": {
+                "id": 11,
+                "free_vars": [
+                  "n"
+                ],
+                "site": {
+                  "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                  "line": 122,
+                  "col": 15
+                }
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "site": {
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "line": 121,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 12,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 125,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 125,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 13,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 125,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 125,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "var": "n"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "var": "n"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
+                      "inv_mentions_counter": false,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 14,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                        "line": 125,
+                                        "col": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                "line": 125,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_dup",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "clone"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 15,
+                                        "free_vars": [
+                                          "a"
+                                        ],
+                                        "site": {
+                                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                          "line": 125,
+                                          "col": 19
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "Rc<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "1"
+                                  }
+                                }
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_drop",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -420,12 +1528,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 99,
         "col": 1
       },
@@ -454,12 +1564,12 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 2,
+                            "id": 16,
                             "free_vars": [
                               "a"
                             ],
                             "site": {
-                              "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                               "line": 102,
                               "col": 10
                             }
@@ -562,12 +1672,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 91,
         "col": 1
       },
@@ -596,12 +1708,12 @@
                       "args": [
                         {
                           "opaque": {
-                            "id": 3,
+                            "id": 17,
                             "free_vars": [
                               "a"
                             ],
                             "site": {
-                              "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                              "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                               "line": 94,
                               "col": 10
                             }
@@ -696,12 +1808,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 52,
         "col": 1
       },
@@ -803,12 +1917,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 56,
         "col": 1
       },
@@ -910,12 +2026,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 65,
         "col": 1
       },
@@ -1031,12 +2149,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 60,
         "col": 1
       },
@@ -1160,12 +2280,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 48,
         "col": 1
       },
@@ -1267,12 +2389,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 69,
         "col": 1
       },
@@ -1388,12 +2512,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 73,
         "col": 1
       },
@@ -1495,12 +2621,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 40,
         "col": 1
       },
@@ -1583,12 +2711,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 36,
         "col": 1
       },
@@ -1671,6 +2801,8 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -1688,7 +2820,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 107,
         "col": 1
       },
@@ -1706,12 +2838,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 18,
                       "free_vars": [
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                         "line": 111,
                         "col": 5
                       }
@@ -1726,7 +2858,7 @@
                 "core::ops::range::Range<u64>"
               ],
               "site": {
-                "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                 "line": 111,
                 "col": 5
               },
@@ -1745,12 +2877,12 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 19,
                       "free_vars": [
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                         "line": 111,
                         "col": 5
                       }
@@ -1762,7 +2894,7 @@
                 "core::ops::range::Range<u64>"
               ],
               "site": {
-                "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                 "line": 111,
                 "col": 5
               },
@@ -1828,12 +2960,12 @@
                                 {
                                   "term": {
                                     "opaque": {
-                                      "id": 6,
+                                      "id": 20,
                                       "free_vars": [
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                                         "line": 111,
                                         "col": 5
                                       }
@@ -1867,7 +2999,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                                 "line": 111,
                                 "col": 5
                               },
@@ -1914,12 +3046,12 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 7,
+                                        "id": 21,
                                         "free_vars": [
                                           "a"
                                         ],
                                         "site": {
-                                          "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                                           "line": 111,
                                           "col": 19
                                         }
@@ -2027,12 +3159,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 77,
         "col": 1
       },
@@ -2065,12 +3199,12 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 8,
+                        "id": 22,
                         "free_vars": [
                           "b"
                         ],
                         "site": {
-                          "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                           "line": 79,
                           "col": 1
                         }
@@ -2107,12 +3241,12 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 9,
+                        "id": 23,
                         "free_vars": [
                           "a"
                         ],
                         "site": {
-                          "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
                           "line": 79,
                           "col": 1
                         }
@@ -2204,12 +3338,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
         "line": 116,
         "col": 1
       },
@@ -2259,6 +3395,374 @@
                 }
               },
               "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "test_crate::wrapping_add_np",
+      "rust_path": "test_crate::wrapping_add_np",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "r",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&Rc<u64, alloc::alloc::Global>",
+          "callable": false,
+          "grade": null
+        },
+        {
+          "name": "n",
+          "index": 1,
+          "mode": "exec",
+          "typ": "u64",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "requires": [
+        {
+          "eq": [
+            {
+              "opaque": {
+                "id": 24,
+                "free_vars": [
+                  "n"
+                ],
+                "site": {
+                  "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                  "line": 142,
+                  "col": 14
+                }
+              }
+            },
+            {
+              "int": "0"
+            }
+          ]
+        }
+      ],
+      "site": {
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+        "line": 141,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::iter::traits::collect::IntoIterator::into_iter",
+                  "resolved": "core::iter::traits::collect::impl&%0::into_iter"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 25,
+                      "free_vars": [
+                        "VERUS_iter_init"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 145,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "resolved_typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 145,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "vstd::std_specs::iter::impl&%12::new",
+                  "resolved": null
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "opaque": {
+                      "id": 26,
+                      "free_vars": [
+                        "VERUS_exec_iter"
+                      ],
+                      "site": {
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                        "line": 145,
+                        "col": 5
+                      }
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::ops::range::Range<u64>"
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                "line": 145,
+                "col": 5
+              },
+              "is_alloc_source": false
+            }
+          },
+          {
+            "match": {
+              "arms": [
+                {
+                  "guard": {
+                    "bool": true
+                  },
+                  "body": {
+                    "loop": {
+                      "source": "for",
+                      "label": "#0",
+                      "decreases": true,
+                      "iters": {
+                        "lo": {
+                          "int": "0"
+                        },
+                        "hi": {
+                          "ite": [
+                            {
+                              "le": [
+                                {
+                                  "int": "0"
+                                },
+                                {
+                                  "var": "n"
+                                }
+                              ]
+                            },
+                            {
+                              "sub": [
+                                {
+                                  "var": "n"
+                                },
+                                {
+                                  "int": "0"
+                                }
+                              ]
+                            },
+                            {
+                              "int": "0"
+                            }
+                          ]
+                        }
+                      },
+                      "inv_mentions_counter": false,
+                      "body": {
+                        "seq": [
+                          {
+                            "call": {
+                              "callee": {
+                                "fun": {
+                                  "id": "vstd::std_specs::iter::impl&%12::next",
+                                  "resolved": null
+                                }
+                              },
+                              "args": [
+                                {
+                                  "term": {
+                                    "opaque": {
+                                      "id": 27,
+                                      "free_vars": [
+                                        "VERUS_ghost_iter"
+                                      ],
+                                      "site": {
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                        "line": 145,
+                                        "col": 5
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "core::ops::range::Range<u64>"
+                              ],
+                              "app_bounds": [
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_cost",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                },
+                                {
+                                  "fun": "vstd::std_specs::iter::iter_next_deallocations",
+                                  "typ_args": [
+                                    "core::ops::range::Range<u64>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              ],
+                              "site": {
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                "line": 145,
+                                "col": 5
+                              },
+                              "is_alloc_source": false
+                            }
+                          },
+                          {
+                            "match": {
+                              "arms": [
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "seq": []
+                                  }
+                                },
+                                {
+                                  "guard": {
+                                    "bool": true
+                                  },
+                                  "body": {
+                                    "break": "#0"
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_dup",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "clone"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "dealloc",
+                              "amount": {
+                                "app": {
+                                  "fun": "vstd::alloc_check::drop_deallocations",
+                                  "args": [
+                                    {
+                                      "opaque": {
+                                        "id": 28,
+                                        "free_vars": [
+                                          "a"
+                                        ],
+                                        "site": {
+                                          "file": "/home/user/verus/source/target-verus/release/test_inputs/cnt_export-1e232e2221640630-cnt_export_rc/test.rs",
+                                          "line": 145,
+                                          "col": 19
+                                        }
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "Rc<u64, alloc::alloc::Global>"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "1"
+                                  }
+                                }
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          },
+                          {
+                            "charge": {
+                              "label": "rc_drop",
+                              "amount": {
+                                "int": "1"
+                              },
+                              "origin": "implicit_drop"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
             }
           }
         ]
@@ -2402,10 +3906,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "i"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 680,
@@ -2482,10 +4000,27 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "var": "s"
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
+      "ret": "s",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 1368,
@@ -2534,7 +4069,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 10,
+                      "id": 33,
                       "free_vars": [
                         "self"
                       ],
@@ -2566,7 +4101,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 11,
+                      "id": 34,
                       "free_vars": [
                         "self"
                       ],
@@ -2609,7 +4144,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 12,
+                      "id": 35,
                       "free_vars": [
                         "self"
                       ],
@@ -2634,6 +4169,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -2666,27 +4202,6 @@
     {
       "datatype": "test_crate::Pair",
       "drop_glue": null
-    }
-  ],
-  "spec_functions": [
-    {
-      "id": "vstd::std_specs::iter::impl&%12::index",
-      "params": [
-        "self"
-      ],
-      "body": {
-        "opaque": {
-          "id": 20,
-          "free_vars": [
-            "self"
-          ],
-          "site": {
-            "file": "vstd/std_specs/iter.rs",
-            "line": 1341,
-            "col": 9
-          }
-        }
-      }
     }
   ],
   "generic_spec_functions": [
@@ -2730,7 +4245,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 19,
+          "id": 42,
           "free_vars": [
             "i",
             "pred",
@@ -2739,6 +4254,28 @@
           "site": {
             "file": "vstd/seq_lib.rs",
             "line": 131,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::index",
+      "typ_params": [
+        "I"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 43,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/std_specs/iter.rs",
+            "line": 1341,
             "col": 9
           }
         }
@@ -2758,7 +4295,7 @@
             "and": [
               {
                 "opaque": {
-                  "id": 13,
+                  "id": 36,
                   "free_vars": [
                     "self"
                   ],
@@ -2792,7 +4329,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 14,
+                        "id": 37,
                         "free_vars": [
                           "self"
                         ],
@@ -2821,7 +4358,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 15,
+                                    "id": 38,
                                     "free_vars": [
                                       "self"
                                     ],
@@ -2859,7 +4396,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 16,
+                          "id": 39,
                           "free_vars": [
                             "i",
                             "self"
@@ -2887,7 +4424,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 17,
+                                        "id": 40,
                                         "free_vars": [
                                           "self"
                                         ],
@@ -2925,7 +4462,7 @@
                         },
                         {
                           "opaque": {
-                            "id": 18,
+                            "id": 41,
                             "free_vars": [
                               "p"
                             ],

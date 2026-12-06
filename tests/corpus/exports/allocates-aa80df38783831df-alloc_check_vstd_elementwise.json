@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 42,
         "col": 1
       },
@@ -181,7 +183,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 45,
                 "col": 13
               },
@@ -205,7 +207,7 @@
                         "b"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                         "line": 46,
                         "col": 8
                       }
@@ -263,7 +265,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 46,
                 "col": 8
               },
@@ -280,7 +282,7 @@
                     "b"
                   ],
                   "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                     "line": 46,
                     "col": 8
                   }
@@ -376,12 +378,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 31,
         "col": 1
       },
@@ -415,8 +419,264 @@
                 "[u8]",
                 "[u8]"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::cmp::PartialEq::eq",
+                  "typ_args": [
+                    "[u8]",
+                    "[u8]"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "left",
+                    "right"
+                  ],
+                  "hi": {
+                    "ite": [
+                      {
+                        "le": [
+                          {
+                            "int": "0"
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::slice::seq_eq_allocates",
+                              "args": [
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "left"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "[u8]"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "right"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "[u8]"
+                                    ]
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "u8",
+                                "u8"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": "0"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::slice::seq_eq_allocates",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::view::View::view",
+                                "args": [
+                                  {
+                                    "var": "left"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "[u8]"
+                                ]
+                              }
+                            },
+                            {
+                              "app": {
+                                "fun": "vstd::view::View::view",
+                                "args": [
+                                  {
+                                    "var": "right"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "[u8]"
+                                ]
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "u8",
+                            "u8"
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": "0"
+                          }
+                        }
+                      },
+                      {
+                        "int": "0"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fun": "core::cmp::PartialEq::eq",
+                  "typ_args": [
+                    "[u8]",
+                    "[u8]"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "left",
+                    "right"
+                  ],
+                  "hi": {
+                    "ite": [
+                      {
+                        "le": [
+                          {
+                            "int": "0"
+                          },
+                          {
+                            "ite": [
+                              {
+                                "not": {
+                                  "app": {
+                                    "fun": "vstd::alloc_check::partial_eq_is_fip",
+                                    "args": [],
+                                    "typ_args": [
+                                      "u8",
+                                      "u8"
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::slice::seq_eq_deallocations",
+                                  "args": [
+                                    {
+                                      "app": {
+                                        "fun": "vstd::view::View::view",
+                                        "args": [
+                                          {
+                                            "var": "left"
+                                          }
+                                        ],
+                                        "typ_args": [
+                                          "[u8]"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "app": {
+                                        "fun": "vstd::view::View::view",
+                                        "args": [
+                                          {
+                                            "var": "right"
+                                          }
+                                        ],
+                                        "typ_args": [
+                                          "[u8]"
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "u8",
+                                    "u8"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              },
+                              {
+                                "int": "0"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "ite": [
+                          {
+                            "not": {
+                              "app": {
+                                "fun": "vstd::alloc_check::partial_eq_is_fip",
+                                "args": [],
+                                "typ_args": [
+                                  "u8",
+                                  "u8"
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::slice::seq_eq_deallocations",
+                              "args": [
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "left"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "[u8]"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "right"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "[u8]"
+                                    ]
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "u8",
+                                "u8"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": "0"
+                              }
+                            }
+                          },
+                          {
+                            "int": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "int": "0"
+                      }
+                    ]
+                  }
+                }
+              ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 34,
                 "col": 13
               },
@@ -443,7 +703,7 @@
                       "id": 2,
                       "free_vars": [],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                         "line": 35,
                         "col": 25
                       }
@@ -488,7 +748,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 35,
                 "col": 13
               },
@@ -554,7 +814,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 36,
                 "col": 13
               },
@@ -589,8 +849,264 @@
                 "alloc::vec::Vec<u8, alloc::alloc::Global>",
                 "alloc::vec::Vec<u8, alloc::alloc::Global>"
               ],
+              "call_bounds": [
+                {
+                  "fun": "core::cmp::PartialEq::eq",
+                  "typ_args": [
+                    "alloc::vec::Vec<u8, alloc::alloc::Global>",
+                    "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "x",
+                    "y"
+                  ],
+                  "hi": {
+                    "ite": [
+                      {
+                        "le": [
+                          {
+                            "int": "0"
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::slice::seq_eq_allocates",
+                              "args": [
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "x"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "y"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                    ]
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "u8",
+                                "u8"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": "0"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::slice::seq_eq_allocates",
+                          "args": [
+                            {
+                              "app": {
+                                "fun": "vstd::view::View::view",
+                                "args": [
+                                  {
+                                    "var": "x"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                ]
+                              }
+                            },
+                            {
+                              "app": {
+                                "fun": "vstd::view::View::view",
+                                "args": [
+                                  {
+                                    "var": "y"
+                                  }
+                                ],
+                                "typ_args": [
+                                  "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                ]
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "u8",
+                            "u8"
+                          ],
+                          "bound": {
+                            "lo": "0",
+                            "hi": "0"
+                          }
+                        }
+                      },
+                      {
+                        "int": "0"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "fun": "core::cmp::PartialEq::eq",
+                  "typ_args": [
+                    "alloc::vec::Vec<u8, alloc::alloc::Global>",
+                    "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "x",
+                    "y"
+                  ],
+                  "hi": {
+                    "ite": [
+                      {
+                        "le": [
+                          {
+                            "int": "0"
+                          },
+                          {
+                            "ite": [
+                              {
+                                "not": {
+                                  "app": {
+                                    "fun": "vstd::alloc_check::partial_eq_is_fip",
+                                    "args": [],
+                                    "typ_args": [
+                                      "u8",
+                                      "u8"
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "app": {
+                                  "fun": "vstd::std_specs::slice::seq_eq_deallocations",
+                                  "args": [
+                                    {
+                                      "app": {
+                                        "fun": "vstd::view::View::view",
+                                        "args": [
+                                          {
+                                            "var": "x"
+                                          }
+                                        ],
+                                        "typ_args": [
+                                          "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                        ]
+                                      }
+                                    },
+                                    {
+                                      "app": {
+                                        "fun": "vstd::view::View::view",
+                                        "args": [
+                                          {
+                                            "var": "y"
+                                          }
+                                        ],
+                                        "typ_args": [
+                                          "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                        ]
+                                      }
+                                    }
+                                  ],
+                                  "typ_args": [
+                                    "u8",
+                                    "u8"
+                                  ],
+                                  "bound": {
+                                    "lo": "0",
+                                    "hi": "0"
+                                  }
+                                }
+                              },
+                              {
+                                "int": "0"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "ite": [
+                          {
+                            "not": {
+                              "app": {
+                                "fun": "vstd::alloc_check::partial_eq_is_fip",
+                                "args": [],
+                                "typ_args": [
+                                  "u8",
+                                  "u8"
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::slice::seq_eq_deallocations",
+                              "args": [
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "x"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "app": {
+                                    "fun": "vstd::view::View::view",
+                                    "args": [
+                                      {
+                                        "var": "y"
+                                      }
+                                    ],
+                                    "typ_args": [
+                                      "alloc::vec::Vec<u8, alloc::alloc::Global>"
+                                    ]
+                                  }
+                                }
+                              ],
+                              "typ_args": [
+                                "u8",
+                                "u8"
+                              ],
+                              "bound": {
+                                "lo": "0",
+                                "hi": "0"
+                              }
+                            }
+                          },
+                          {
+                            "int": "0"
+                          }
+                        ]
+                      },
+                      {
+                        "int": "0"
+                      }
+                    ]
+                  }
+                }
+              ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 37,
                 "col": 13
               },
@@ -656,7 +1172,7 @@
                 }
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
                 "line": 38,
                 "col": 13
               },
@@ -712,12 +1228,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 68,
         "col": 1
       },
@@ -805,10 +1323,36 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "u8"
+              ],
+              "label": "alloc",
+              "params": [
+                "x"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "u8"
+              ],
+              "label": "dealloc",
+              "params": [
+                "x"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
-            "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/alloc/src/macros.rs",
+            "file": "/root/.rustup/toolchains/1.100.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/macros.rs",
             "line": 48,
             "col": 9
           },
@@ -879,6 +1423,8 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -947,7 +1493,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 49,
         "col": 1
       },
@@ -1008,7 +1554,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
             "line": 53,
             "col": 5
           },
@@ -1079,12 +1625,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 56,
         "col": 1
       },
@@ -1145,7 +1693,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
             "line": 59,
             "col": 5
           },
@@ -1208,12 +1756,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 62,
         "col": 1
       },
@@ -1307,10 +1857,36 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "u8"
+              ],
+              "label": "alloc",
+              "params": [
+                "x"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "u8"
+              ],
+              "label": "dealloc",
+              "params": [
+                "x"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
             "line": 65,
             "col": 5
           },
@@ -1381,12 +1957,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
         "line": 74,
         "col": 1
       },
@@ -1447,7 +2025,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_vstd_elementwise/test.rs",
             "line": 77,
             "col": 5
           },
@@ -1734,10 +2312,39 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "var": "v"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "alloc::alloc::Global"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "var": "n"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 877,
@@ -2126,6 +2733,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -3309,6 +3917,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -3488,6 +4097,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -3554,7 +4164,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 3,
+                      "id": 4,
                       "free_vars": [],
                       "site": {
                         "file": "vstd/std_specs/clone.rs",
@@ -3606,7 +4216,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 4,
+                          "id": 5,
                           "free_vars": [],
                           "site": {
                             "file": "vstd/std_specs/clone.rs",
@@ -3650,6 +4260,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -3797,6 +4408,47 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "Self%",
+                  "Rhs"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "r"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::cmp::PartialEqSpec::eq_spec",
+                    "args": [
+                      {
+                        "var": "self"
+                      },
+                      {
+                        "var": "other"
+                      }
+                    ],
+                    "typ_args": [
+                      "Self%",
+                      "Rhs"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/cmp.rs",
         "line": 24,
@@ -3990,6 +4642,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -4199,10 +4852,51 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "T",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "result"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::slice::spec_slice_contains",
+                    "args": [
+                      {
+                        "var": "slice"
+                      },
+                      {
+                        "var": "value"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 681,
@@ -4750,10 +5444,118 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "lt": [
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "slice"
+                            }
+                          ],
+                          "typ_args": [
+                            "[T]"
+                          ]
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "needle"
+                            }
+                          ],
+                          "typ_args": [
+                            "[T]"
+                          ]
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "not": {
+                "var": "result"
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "T",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "result"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::slice::spec_slice_ends_with",
+                    "args": [
+                      {
+                        "var": "slice"
+                      },
+                      {
+                        "var": "needle"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 495,
@@ -5191,10 +5993,118 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "lt": [
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "slice"
+                            }
+                          ],
+                          "typ_args": [
+                            "[T]"
+                          ]
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "app": {
+                    "fun": "vstd::seq::Seq::len",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::view::View::view",
+                          "args": [
+                            {
+                              "var": "needle"
+                            }
+                          ],
+                          "typ_args": [
+                            "[T]"
+                          ]
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "not": {
+                "var": "result"
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::cmp::PartialEqSpec::obeys_eq_spec",
+                "args": [],
+                "typ_args": [
+                  "T",
+                  "T"
+                ]
+              }
+            },
+            {
+              "eq": [
+                {
+                  "var": "result"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::slice::spec_slice_starts_with",
+                    "args": [
+                      {
+                        "var": "slice"
+                      },
+                      {
+                        "var": "needle"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 454,
@@ -5451,6 +6361,205 @@
           },
           {
             "int": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::slice::spec_slice_contains",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice",
+        "value"
+      ],
+      "body": {
+        "opaque": {
+          "id": 8,
+          "free_vars": [
+            "i",
+            "slice",
+            "value"
+          ],
+          "site": {
+            "file": "vstd/std_specs/slice.rs",
+            "line": 675,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::slice::spec_slice_ends_with",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice",
+        "needle"
+      ],
+      "body": {
+        "and": [
+          {
+            "le": [
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "app": {
+                        "fun": "vstd::view::View::view",
+                        "args": [
+                          {
+                            "var": "needle"
+                          }
+                        ],
+                        "typ_args": [
+                          "[T]"
+                        ]
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "app": {
+                        "fun": "vstd::view::View::view",
+                        "args": [
+                          {
+                            "var": "slice"
+                          }
+                        ],
+                        "typ_args": [
+                          "[T]"
+                        ]
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "opaque": {
+              "id": 9,
+              "free_vars": [
+                "i",
+                "needle",
+                "slice"
+              ],
+              "site": {
+                "file": "vstd/std_specs/slice.rs",
+                "line": 485,
+                "col": 9
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::slice::spec_slice_starts_with",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice",
+        "needle"
+      ],
+      "body": {
+        "and": [
+          {
+            "le": [
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "app": {
+                        "fun": "vstd::view::View::view",
+                        "args": [
+                          {
+                            "var": "needle"
+                          }
+                        ],
+                        "typ_args": [
+                          "[T]"
+                        ]
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              },
+              {
+                "app": {
+                  "fun": "vstd::seq::Seq::len",
+                  "args": [
+                    {
+                      "app": {
+                        "fun": "vstd::view::View::view",
+                        "args": [
+                          {
+                            "var": "slice"
+                          }
+                        ],
+                        "typ_args": [
+                          "[T]"
+                        ]
+                      }
+                    }
+                  ],
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "opaque": {
+              "id": 10,
+              "free_vars": [
+                "i",
+                "needle",
+                "slice"
+              ],
+              "site": {
+                "file": "vstd/std_specs/slice.rs",
+                "line": 444,
+                "col": 9
+              }
+            }
           }
         ]
       }

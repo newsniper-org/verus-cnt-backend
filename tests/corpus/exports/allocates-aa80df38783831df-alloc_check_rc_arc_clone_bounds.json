@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -112,7 +112,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
         "line": 32,
         "col": 16
       },
@@ -167,12 +167,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
         "line": 34,
         "col": 30
       },
@@ -226,12 +227,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
         "line": 35,
         "col": 1
       },
@@ -251,7 +254,7 @@
             "Rc<u8, alloc::alloc::Global>"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
             "line": 35,
             "col": 23
           },
@@ -305,12 +308,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
         "line": 36,
         "col": 1
       },
@@ -330,7 +335,7 @@
             "Arc<u8, alloc::alloc::Global>"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
             "line": 36,
             "col": 23
           },
@@ -393,12 +398,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_arc_clone_bounds/test.rs",
         "line": 37,
         "col": 1
       },

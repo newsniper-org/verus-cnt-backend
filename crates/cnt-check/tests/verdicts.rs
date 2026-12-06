@@ -35,6 +35,8 @@ fn fun(id: &str, params: &[&str], alloc_hi: Value, body: Option<Value>) -> Value
         "row": row(alloc_hi),
         "may": { "alloc": null, "dealloc": null },
         "terminates": true,
+        "inputs_exist": true,
+        "returns": true,
         "unwind": { "kind": "may", "cond": null },
         "site": { "file": "test.rs", "line": 1, "col": 1 },
         "body": body
@@ -124,6 +126,137 @@ fn more_calls_than_the_bound_is_refuted() {
     assert!(
         matches!(alloc_verdict(&r, "twice"), Verdict::Refuted { .. }),
         "{r:?}"
+    );
+}
+
+/// `refuted` needs a run that returns normally: a function that no run returns from meets every
+/// bound (Verus verifies `fn f() requires false allocates 0 { Box::new(1); }`)
+#[test]
+fn a_function_that_no_run_returns_from_is_not_refuted() {
+    let body = || Some(seq(vec![call("alloc_one", vec![])]));
+    let verdict = |ex: &Exchange, id: &str| {
+        let r = check(ex);
+        let v = alloc_verdict(&r, id);
+        assert!(matches!(v, Verdict::Unknown { .. }), "{id}: {v:?}");
+    };
+    // the requires hold for no input
+    let mut f = fun("requires_false", &[], int(0), body());
+    f["requires"] = json!([{ "bool": false }]);
+    verdict(&export(vec![f]), "requires_false");
+    // no input is shown to exist
+    let mut f = fun("no_inputs", &["x"], int(0), body());
+    f["inputs_exist"] = json!(false);
+    verdict(&export(vec![f]), "no_inputs");
+    // it may loop forever (`loop {}` after the allocation)
+    let mut f = fun("loops", &[], int(0), body());
+    f["terminates"] = json!(false);
+    verdict(&export(vec![f]), "loops");
+    // it calls a function that may not return
+    let mut spin = fun("spin", &[], int(0), None);
+    spin["terminates"] = json!(false);
+    let f = fun(
+        "calls_spin",
+        &[],
+        int(0),
+        Some(seq(vec![call("alloc_one", vec![]), call("spin", vec![])])),
+    );
+    verdict(&export(vec![f, spin]), "calls_spin");
+    // it returns on no run (a function it calls returns on none: `ensures false`, `-> !`)
+    let mut f = fun("no_return", &[], int(0), body());
+    f["returns"] = json!(false);
+    verdict(&export(vec![f]), "no_return");
+    // it calls a function that returns on no run
+    let mut exit = fun("exit", &[], int(0), None);
+    exit["returns"] = json!(false);
+    let f = fun(
+        "calls_exit",
+        &[],
+        int(0),
+        Some(seq(vec![call("alloc_one", vec![]), call("exit", vec![])])),
+    );
+    verdict(&export(vec![f, exit]), "calls_exit");
+    // it calls a function value
+    let mut f = fun(
+        "calls_param",
+        &["g"],
+        int(0),
+        Some(seq(vec![
+            call("alloc_one", vec![]),
+            json!({ "call": {
+                "callee": { "param": "g" }, "args": [],
+                "site": { "file": "test.rs", "line": 1, "col": 1 }, "is_alloc_source": false
+            } }),
+        ])),
+    );
+    f["params"][0]["callable"] = json!(true);
+    verdict(&export(vec![f]), "calls_param");
+    // an impl of a trait method whose declaration has requires (which the impl's record does
+    // not list), or whose declaration is not in the export
+    let mut decl = fun("Tr::m", &[], int(0), None);
+    decl["kind"] = json!("trait_method_decl");
+    decl["requires"] = json!([{ "bool": false }]);
+    let mut f = fun("S::m", &[], int(0), body());
+    f["kind"] = json!("trait_method_impl");
+    f["trait_method"] = json!("Tr::m");
+    verdict(&export(vec![f.clone(), decl]), "S::m");
+    verdict(&export(vec![f]), "S::m");
+    // it passes a function that may not return (`Some(1).map(spin)`), or a closure that calls one
+    let mut spin = fun("spin", &["x"], int(0), None);
+    spin["terminates"] = json!(false);
+    spin["returns"] = json!(false);
+    let mut map = fun("map", &["o", "f"], int(0), None);
+    map["params"][1]["callable"] = json!(true);
+    let mut c = call("map", vec![int(1), int(0)]);
+    c["call"]["arg_closures"] = json!([null, "fn:spin"]);
+    let f = fun(
+        "passes_spin",
+        &[],
+        int(0),
+        Some(seq(vec![c.clone(), call("alloc_one", vec![])])),
+    );
+    verdict(&export(vec![f, spin.clone(), map.clone()]), "passes_spin");
+    c["call"]["arg_closures"] = json!([null, "passes_closure@test.rs:1:1"]);
+    let f = fun(
+        "passes_closure",
+        &[],
+        int(0),
+        Some(seq(vec![c, call("alloc_one", vec![])])),
+    );
+    let mut ex = serde_json::to_value(export(vec![f, spin, map])).unwrap();
+    ex["closures"] = json!([{
+        "id": "passes_closure@test.rs:1:1",
+        "params": [{ "name": "x", "index": 0, "mode": "exec", "typ": "u64", "callable": false, "grade": null }],
+        "captures": [],
+        "row": row(int(0)),
+        "site": { "file": "test.rs", "line": 1, "col": 1 },
+        "body": seq(vec![call("spin", vec![var("x")])])
+    }]);
+    verdict(
+        &read(&serde_json::to_string(&ex).unwrap()).unwrap(),
+        "passes_closure",
+    );
+    // the requires contradict a vstd axiom (`v@.len() == k`, `spec_vec_capacity(v) < k`, with
+    // `spec_vec_capacity(v) >= v@.len()`): they decide `k == 0` false, and the other branch
+    // deallocates (an export of `drop_vec(v: &Vec<u64>, k: usize) deallocates 0 { if k == 0 {}
+    // else { let b = Box::new(1u64); } }` with those requires)
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/fixtures/vacuous_requires.json"
+    );
+    let ex = read(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let r = check(&ex);
+    let f = r.iter().find(|f| f.id.ends_with("::drop_vec")).unwrap();
+    let l = f
+        .labels
+        .as_ref()
+        .unwrap()
+        .iter()
+        .find(|l| l.label == "dealloc")
+        .unwrap();
+    assert!(
+        matches!(l.verdict, Verdict::Unknown { .. }),
+        "{:?}",
+        l.verdict
     );
 }
 
@@ -569,7 +702,7 @@ fn rc_ground_truth() {
             );
         }
     }
-    assert_eq!(seen, 16);
+    assert_eq!(seen, 20);
 
     // `loop_ok` calls the standard library (`into_iter`, the for loop's `next`), whose RC counts
     // come from the declarations: without them it is not proved
@@ -1085,9 +1218,18 @@ fn a_comparison_of_bounded_terms_is_decided() {
         let amount = ite(json!({ "eq": [s, int(0)] }), int(0), int(1));
         export(vec![fun("f", &[], int(0), Some(charge(amount)))])
     };
-    assert_eq!(alloc_verdict(&check(&ex_with("0", "0")), "f"), Verdict::Proved);
-    assert_ne!(alloc_verdict(&check(&ex_with("0", "8")), "f"), Verdict::Proved);
-    assert!(matches!(alloc_verdict(&check(&ex_with("8", "8")), "f"), Verdict::Refuted { .. }));
+    assert_eq!(
+        alloc_verdict(&check(&ex_with("0", "0")), "f"),
+        Verdict::Proved
+    );
+    assert_ne!(
+        alloc_verdict(&check(&ex_with("0", "8")), "f"),
+        Verdict::Proved
+    );
+    assert!(matches!(
+        alloc_verdict(&check(&ex_with("8", "8")), "f"),
+        Verdict::Refuted { .. }
+    ));
 }
 
 #[test]
@@ -1153,7 +1295,12 @@ fn a_linear_fact_of_the_requires_shows_the_declared_bound_large_enough() {
     // `requires 1 <= len(v)`, `allocates len(v)`; the body allocates 1
     let len = json!({ "app": { "fun": "len", "args": [var("v")], "typ_args": [] } });
     let mk = |requires: Value| {
-        let mut f = fun("f", &["v"], len.clone(), Some(seq(vec![call("alloc_one", vec![])])));
+        let mut f = fun(
+            "f",
+            &["v"],
+            len.clone(),
+            Some(seq(vec![call("alloc_one", vec![])])),
+        );
         f["requires"] = requires;
         export(vec![f])
     };
@@ -1244,7 +1391,12 @@ fn regressions_are_not_proved() {
         ("pm1", "pm1::m3", "rc_drop", true),
         ("f1_shortcircuit", "f1_shortcircuit::sc_and", "rc_dup", true),
         ("f1_shortcircuit", "f1_shortcircuit::sc_or", "rc_dup", true),
-        ("f1_shortcircuit", "f1_shortcircuit::sc_never", "rc_dup", false),
+        (
+            "f1_shortcircuit",
+            "f1_shortcircuit::sc_never",
+            "rc_dup",
+            false,
+        ),
         ("f2_guard", "f2_guard::guard", "rc_dup", true),
         ("f2_guard", "f2_guard::guard_always", "rc_dup", false),
         ("f3_letelse", "f3_letelse::let_else", "rc_dup", true),
@@ -1273,7 +1425,10 @@ fn regressions_are_not_proved() {
         let text = std::fs::read_to_string(format!("{dir}/{file}.json")).unwrap();
         let ex = read(&text).unwrap();
         let r = check(&ex);
-        let f = r.iter().find(|f| f.id == id).unwrap_or_else(|| panic!("no {id}"));
+        let f = r
+            .iter()
+            .find(|f| f.id == id)
+            .unwrap_or_else(|| panic!("no {id}"));
         let l = f
             .labels
             .iter()
@@ -1289,6 +1444,188 @@ fn regressions_are_not_proved() {
     }
 }
 
+fn opq(id: u64) -> Value {
+    json!({ "opaque": { "id": id, "free_vars": [], "site": { "file": "test.rs", "line": 1, "col": 1 } } })
+}
+
+/// Format 2.7 `CallRec::arg_apps`: `write(a)` allocates `fmt_allocates(a)`; the call passes an
+/// opaque term whose `fmt_allocates` the call states
+#[test]
+fn an_argument_app_value_bounds_the_callee_cost() {
+    let fa = |x: Value| json!({ "app": { "fun": "fmt_allocates", "args": [x], "bound": { "lo": "0", "hi": null } } });
+    let write = fun("write", &["a"], fa(var("a")), None);
+    let verdict = |apps: Value, call_bounds: Value| {
+        let mut c = call("write", vec![opq(1)]);
+        c["call"]["arg_apps"] = apps;
+        c["call"]["call_bounds"] = call_bounds;
+        let f = fun("f", &[], int(0), Some(seq(vec![c])));
+        alloc_verdict(&check(&export(vec![f, write.clone()])), "f")
+    };
+    let app = |value: Value| json!([{ "index": 0, "fun": "fmt_allocates", "value": value }]);
+    // (a) no value: unknown
+    assert!(matches!(
+        verdict(json!([]), json!([])),
+        Verdict::Unknown { .. }
+    ));
+    // (b) the value 0
+    assert_eq!(verdict(app(int(0)), json!([])), Verdict::Proved);
+    // (c) a count of a trait method's calls, unbounded: unknown, not refuted
+    let count = json!({ "call_count": { "label": "alloc", "row": {
+        "param": "fn:Display::fmt", "args": [opq(2), opq(3)], "typ_args": ["X"] } } });
+    assert!(matches!(
+        verdict(app(count.clone()), json!([])),
+        Verdict::Unknown { .. }
+    ));
+    // (d) with the call's bound 0 on that method at `X`
+    let cb = json!([{ "fun": "Display::fmt", "typ_args": ["X"], "label": "alloc",
+        "params": ["s", "w"], "hi": int(0) }]);
+    assert_eq!(verdict(app(count), cb), Verdict::Proved);
+    // (e) the value of another argument's application: unknown
+    let other = json!([{ "index": 1, "fun": "fmt_allocates", "value": int(0) }]);
+    assert!(matches!(verdict(other, json!([])), Verdict::Unknown { .. }));
+}
+
+/// Format 2.7 `CallRec::result` and `FunctionRec::ensures`: `let mut v = mk(); grow(&mut v)`,
+/// where `mk` ensures `cap(r) == 0` and `grow(v)` allocates when `0 < cap(v)`
+#[test]
+fn a_callee_ensures_on_the_result_decides_the_next_call() {
+    let cap = |x: Value| json!({ "app": { "fun": "cap", "args": [x], "bound": { "lo": "0", "hi": null } } });
+    let mut mk = fun("mk", &[], int(0), None);
+    mk["ret"] = json!("r");
+    mk["ensures"] = json!([{ "eq": [cap(var("r")), int(0)] }]);
+    let grow = fun(
+        "grow",
+        &["v"],
+        ite(json!({ "lt": [int(0), cap(var("v"))] }), int(1), int(0)),
+        None,
+    );
+    let mk_call = |result: bool| {
+        let mut c = call("mk", vec![]);
+        if result {
+            c["call"]["result"] = opq(5);
+        }
+        c
+    };
+    let verdict = |body: Value| {
+        let f = fun("f", &["c"], int(0), Some(body));
+        alloc_verdict(&check(&export(vec![f, mk.clone(), grow.clone()])), "f")
+    };
+    assert_eq!(
+        verdict(seq(vec![mk_call(true), call("grow", vec![opq(5)])])),
+        Verdict::Proved
+    );
+    // without the result term
+    assert!(matches!(
+        verdict(seq(vec![mk_call(false), call("grow", vec![opq(5)])])),
+        Verdict::Unknown { .. }
+    ));
+    // the fact holds after the call only in the sequence that has it (not after the `if`)
+    let leak = seq(vec![
+        json!({ "if": { "cond": var("c"), "then": seq(vec![mk_call(true)]), "else": null } }),
+        call("grow", vec![opq(5)]),
+    ]);
+    assert!(matches!(verdict(leak), Verdict::Unknown { .. }));
+}
+
+/// A refutation that needs a callee's `ensures` is not one: `mk(n)` ensures `len(r) == n` and
+/// `cap(r) < n`, which contradict the axiom `len(w) <= cap(w)` (so `mk` returns on no run), but
+/// no two of the three facts do; they decide `k == 0` false, and the other branch allocates
+#[test]
+fn a_refutation_never_needs_a_callees_ensures() {
+    let app = |f: &str, x: Value| json!({ "app": { "fun": f, "args": [x], "typ_args": [], "bound": { "lo": "0", "hi": null } } });
+    let mut mk = fun("mk", &["n"], int(0), None);
+    mk["ret"] = json!("r");
+    mk["ensures"] = json!([
+        { "eq": [app("len", var("r")), var("n")] },
+        { "lt": [app("cap", var("r")), var("n")] }
+    ]);
+    let mut c = call("mk", vec![var("k")]);
+    c["call"]["result"] = opq(5);
+    let body = seq(vec![
+        c.clone(),
+        json!({ "if": { "cond": { "eq": [var("k"), int(0)] }, "then": seq(vec![]),
+            "else": call("alloc_one", vec![]) } }),
+    ]);
+    let f = fun("f", &["k"], int(0), Some(body));
+    let mut ex = serde_json::to_value(export(vec![f, mk.clone()])).unwrap();
+    let w = var("w");
+    ex["lin_axioms"] = json!([{
+        "id": "ax", "typ_params": [], "params": ["w"],
+        "trigger": app("cap", w.clone()),
+        "fact": { "le": [app("len", w.clone()), app("cap", w.clone())] }
+    }]);
+    let ex = read(&serde_json::to_string(&ex).unwrap()).unwrap();
+    // (proved is right: `f` returns on no run)
+    let v = alloc_verdict(&check(&ex), "f");
+    assert!(!matches!(v, Verdict::Refuted { .. }), "{v:?}");
+    // a refutation that needs the facts is given up, even where they hold: `mk2(n)` ensures
+    // `cap(r) == n`, and `f2(k)` allocates when `cap(r) == k`
+    let mut mk2 = fun("mk2", &["n"], int(0), None);
+    mk2["ret"] = json!("r");
+    mk2["ensures"] = json!([{ "eq": [app("cap", var("r")), var("n")] }]);
+    let mut c2 = call("mk2", vec![var("k")]);
+    c2["call"]["result"] = opq(6);
+    let body = seq(vec![
+        c2,
+        json!({ "if": { "cond": { "eq": [app("cap", opq(6)), var("k")] },
+            "then": call("alloc_one", vec![]), "else": null } }),
+    ]);
+    let f2 = fun("f2", &["k"], int(0), Some(body));
+    let v = alloc_verdict(&check(&export(vec![f2, mk2])), "f2");
+    assert!(matches!(v, Verdict::Unknown { .. }), "{v:?}");
+    // a refutation that holds without them stays
+    let f = fun(
+        "g",
+        &["k"],
+        int(0),
+        Some(seq(vec![c, call("alloc_one", vec![])])),
+    );
+    let v = alloc_verdict(&check(&export(vec![f, mk])), "g");
+    assert!(matches!(v, Verdict::Refuted { .. }), "{v:?}");
+}
+
+/// An `ensures` conjunct with a counter of the callee's parameter is not used: the counter names
+/// the callee's parameter `f`, which is not the caller's `f`
+#[test]
+fn ensures_with_a_counter_are_not_used() {
+    let cap =
+        json!({ "app": { "fun": "cap", "args": [var("r")], "bound": { "lo": "0", "hi": null } } });
+    let count =
+        json!({ "call_count": { "label": "alloc", "row": { "param": "f", "args": [int(1)] } } });
+    let mut mk = fun("mk", &["f"], int(0), None);
+    mk["params"][0]["callable"] = json!(true);
+    mk["ret"] = json!("r");
+    mk["ensures"] = json!([{ "eq": [cap.clone(), count] }, { "eq": [cap, int(0)] }]);
+    let mut c = call("mk", vec![var("f2")]);
+    c["call"]["result"] = opq(5);
+    let param_call = json!({ "call": {
+        "callee": { "param": "f" }, "args": [{ "term": int(1) }],
+        "site": { "file": "test.rs", "line": 1, "col": 1 }, "is_alloc_source": false
+    } });
+    let mut h = fun("h", &["f", "f2"], int(0), Some(seq(vec![c, param_call])));
+    h["params"][0]["callable"] = json!(true);
+    h["params"][1]["callable"] = json!(true);
+    let v = alloc_verdict(&check(&export(vec![h, mk])), "h");
+    assert_ne!(v, Verdict::Proved);
+}
+
+/// A bound at a call (`call_bounds`) that counts a function by a parameter of the impl it was
+/// read from is not used: the parameter is not the caller's
+#[test]
+fn a_call_bound_that_counts_a_function_is_not_used() {
+    let mut cb_call = call("Tr::m", vec![var("s"), var("g")]);
+    cb_call["call"]["call_bounds"] = json!([{
+        "fun": "Tr::m", "typ_args": [], "label": "alloc", "params": ["self", "f"],
+        "hi": { "call_count": { "label": "alloc", "row": { "param": "f", "args": [int(1)] } } }
+    }]);
+    let mut f = fun("c", &["s", "g", "f"], int(0), Some(seq(vec![cb_call])));
+    f["params"][1]["callable"] = json!(true);
+    f["params"][2]["callable"] = json!(true);
+    f["requires"] = json!([{ "eq": [{ "call_count": { "label": "alloc", "row": { "param": "f", "args": [int(1)] } } }, int(0)] }]);
+    let r = check(&export(vec![f]));
+    assert_ne!(alloc_verdict(&r, "c"), Verdict::Proved, "{r:?}");
+}
+
 /// An impl that keeps its trait method declaration's Rc bound (checked against it, as it states
 /// none of its own) lets the declaration's bound stand for it, by name and for any impl (the
 /// impls of other crates trusted, and listed)
@@ -1298,11 +1635,32 @@ fn impls_keep_declared_bounds() {
     let ex = read(&std::fs::read_to_string(path).unwrap()).unwrap();
     let r = check(&ex);
     for id in ["tok::S::m", "tok::direct", "tok::gen"] {
-        let f = r.iter().find(|f| f.id == id).unwrap_or_else(|| panic!("no {id}"));
-        let l = f.labels.iter().flatten().find(|l| l.label == "rc_dup").unwrap();
-        assert!(matches!(l.verdict, Verdict::Proved), "{id}: {:?}", l.verdict);
+        let f = r
+            .iter()
+            .find(|f| f.id == id)
+            .unwrap_or_else(|| panic!("no {id}"));
+        let l = f
+            .labels
+            .iter()
+            .flatten()
+            .find(|l| l.label == "rc_dup")
+            .unwrap();
+        assert!(
+            matches!(l.verdict, Verdict::Proved),
+            "{id}: {:?}",
+            l.verdict
+        );
     }
     let g = r.iter().find(|f| f.id == "tok::gen").unwrap();
-    let l = g.labels.iter().flatten().find(|l| l.label == "rc_dup").unwrap();
-    assert!(l.trusted.iter().any(|t| t.contains("other crates")), "{:?}", l.trusted);
+    let l = g
+        .labels
+        .iter()
+        .flatten()
+        .find(|l| l.label == "rc_dup")
+        .unwrap();
+    assert!(
+        l.trusted.iter().any(|t| t.contains("other crates")),
+        "{:?}",
+        l.trusted
+    );
 }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 61,
         "col": 5
       },
@@ -134,7 +135,7 @@
           },
           "args": [],
           "site": {
-            "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
             "line": 66,
             "col": 18
           },
@@ -256,7 +257,7 @@
                     "x"
                   ],
                   "site": {
-                    "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+                    "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
                     "line": 34,
                     "col": 20
                   }
@@ -272,7 +273,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 31,
         "col": 1
       },
@@ -289,7 +290,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
             "line": 37,
             "col": 5
           },
@@ -350,19 +351,20 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 79,
         "col": 1
       },
       "body": {
         "seq": [
           {
-            "closure": "test_crate::caller@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs:80:14"
+            "closure": "test_crate::caller@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs:80:14"
           },
           {
             "call": {
@@ -382,7 +384,7 @@
                         "w"
                       ],
                       "site": {
-                        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
                         "line": 80,
                         "col": 14
                       }
@@ -394,10 +396,10 @@
                 "crate::anonymous_closure%23"
               ],
               "arg_closures": [
-                "test_crate::caller@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs:80:14"
+                "test_crate::caller@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs:80:14"
               ],
               "site": {
-                "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
                 "line": 80,
                 "col": 5
               },
@@ -481,7 +483,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 40,
         "col": 1
       },
@@ -577,7 +579,7 @@
         }
       ],
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 74,
         "col": 1
       },
@@ -631,12 +633,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "no_unwind",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 52,
         "col": 1
       },
@@ -646,7 +649,7 @@
   "external_functions": [],
   "closures": [
     {
-      "id": "test_crate::caller@<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs:80:14",
+      "id": "test_crate::caller@/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs:80:14",
       "params": [],
       "captures": [
         {
@@ -677,7 +680,7 @@
         "residual": []
       },
       "site": {
-        "file": "<test_inputs>/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/alloc_check_with_bounds-00d9bc18bffa9d4a-with_bound_drop_unbounded_closure/test.rs",
         "line": 80,
         "col": 14
       },

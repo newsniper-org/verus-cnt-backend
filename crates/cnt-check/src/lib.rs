@@ -33,7 +33,8 @@ const FN_PREFIX: &str = "fn:";
 
 /// Does `t` count a function value (a parameter, a local, a closure) or a function by name?
 fn has_row_var(t: &Term) -> bool {
-    serde_json::to_string(t).is_ok_and(|s| s.contains("\"call_count\"") || s.contains("\"call_bound\""))
+    serde_json::to_string(t)
+        .is_ok_and(|s| s.contains("\"call_count\"") || s.contains("\"call_bound\""))
 }
 
 /// The labels that V2 checks
@@ -167,6 +168,13 @@ struct Checker<'a> {
     cur_call_bounds: Vec<cnt_exchange::MethodBound>,
     /// The closures, by id
     closures: HashMap<&'a str, &'a cnt_exchange::ClosureRec>,
+    /// Why no run of the current function that returns normally is shown to exist, if none is
+    /// ([`Checker::no_run`]): a `refuted` verdict needs one
+    no_run: Option<String>,
+    /// Whether the current case used a fact from a callee's `ensures` (`CallRec::result`)
+    used_results: bool,
+    /// Do not use the callees' `ensures` (to see whether a refutation needs them)
+    no_results: bool,
 }
 
 /// At most how many linear facts `implied_nonneg` combines (in pairs)
@@ -385,8 +393,12 @@ impl<'a> Checker<'a> {
                     if m.fun != fun || &m.label != label || m.params.len() != args.len() {
                         return None;
                     }
-                    let map: HashMap<&str, Term> =
-                        m.params.iter().map(|p| p.as_str()).zip(args.iter().cloned()).collect();
+                    let map: HashMap<&str, Term> = m
+                        .params
+                        .iter()
+                        .map(|p| p.as_str())
+                        .zip(args.iter().cloned())
+                        .collect();
                     lin::const_int(&subst(&m.hi, &map))
                 });
                 match hi {
@@ -529,6 +541,94 @@ impl<'a> Checker<'a> {
         self.lin_facts = facts;
     }
 
+    /// After the call `c` returns `r` (`CallRec::result`): the callee's `ensures` (format 2.7)
+    /// at the call's arguments and `r`, as facts for what follows it. Only the record's own
+    /// terms: one with an opaque term or a counter of a parameter is left out (an opaque term
+    /// of the callee is a value of its own; a counter names the callee's parameter).
+    fn assume_result(&mut self, c: &cnt_exchange::CallRec, r: &Term) {
+        if self.no_results {
+            return;
+        }
+        let Callee::Fun { id, .. } = &c.callee else {
+            return;
+        };
+        let Some(rec) = self.funs.get(id.as_str()).copied() else {
+            return;
+        };
+        let Some(ret) = &rec.ret else { return };
+        if rec.params.len() != c.args.len() || rec.typ_params.len() != c.typ_args.len() {
+            return;
+        }
+        let mut map: HashMap<&str, Term> = rec
+            .params
+            .iter()
+            .zip(c.args.iter())
+            .map(|(p, a)| {
+                let t = match a {
+                    Arg::Graded(g) => Term::Var(g.clone()),
+                    Arg::Term(t) => t.clone(),
+                };
+                (p.name.as_str(), t)
+            })
+            .collect();
+        map.insert(ret.as_str(), r.clone());
+        let tmap: HashMap<String, String> = rec
+            .typ_params
+            .iter()
+            .cloned()
+            .zip(c.typ_args.iter().cloned())
+            .collect();
+        fn foreign(t: &Term) -> bool {
+            match t {
+                Term::Opaque { .. } | Term::CallCount { .. } | Term::CallBound { .. } => true,
+                Term::Int(_) | Term::Bool(_) | Term::Var(_) => false,
+                Term::Add(ts) | Term::And(ts) | Term::Or(ts) => ts.iter().any(foreign),
+                Term::Sub(a, b)
+                | Term::Mul(a, b)
+                | Term::Implies(a, b)
+                | Term::Eq(a, b)
+                | Term::Le(a, b)
+                | Term::Lt(a, b) => foreign(a) || foreign(b),
+                Term::Ite(a, b, c) => foreign(a) || foreign(b) || foreign(c),
+                Term::Not(a) => foreign(a),
+                Term::App { args, .. } => args.iter().any(foreign),
+            }
+        }
+        let mut todo: Vec<Term> = rec
+            .ensures
+            .iter()
+            .filter(|t| !foreign(t))
+            .map(|t| subst(&subst_typs(t, &tmap), &map))
+            .collect();
+        while let Some(t) = todo.pop() {
+            match t {
+                Term::And(ts) => todo.extend(ts),
+                // (a fact under a premise that holds here)
+                Term::Implies(a, b) => {
+                    if self.cond_value(&a) == Some(true) {
+                        todo.push(*b);
+                    }
+                }
+                Term::Not(x) => {
+                    let facts = self.comparison_facts(&x, false);
+                    self.given
+                        .entry(serde_json::to_string(&*x).expect("terms serialize"))
+                        .or_insert(false);
+                    self.lin_facts.extend(facts);
+                    self.used_results = true;
+                }
+                t => {
+                    let facts = self.comparison_facts(&t, true);
+                    self.given
+                        .entry(serde_json::to_string(&t).expect("terms serialize"))
+                        .or_insert(true);
+                    self.lin_facts.extend(facts);
+                    self.used_results = true;
+                }
+            }
+        }
+    }
+
     /// The term `t` as a single linear expression, where it is one
     fn single_lin(&self, t: &Term) -> Option<Lin> {
         let (lo, hi) = self.term_bounds(t)?;
@@ -542,12 +642,16 @@ impl<'a> Checker<'a> {
     /// What the comparison `c` holding (or, with `holds` false, failing) says as linear facts
     /// `l >= 0` (none where its sides are not linear)
     fn comparison_facts(&self, c: &Term, holds: bool) -> Vec<Lin> {
-        let (Term::Eq(a, b) | Term::Le(a, b) | Term::Lt(a, b)) = c else { return vec![] };
+        let (Term::Eq(a, b) | Term::Le(a, b) | Term::Lt(a, b)) = c else {
+            return vec![];
+        };
         let was = self.in_facts.replace(true);
         let sides = self.single_lin(a).zip(self.single_lin(b));
         self.in_facts.set(was);
         let Some((la, lb)) = sides else { return vec![] };
-        let (Some(d), Some(nd)) = (lb.sub(&la), la.sub(&lb)) else { return vec![] };
+        let (Some(d), Some(nd)) = (lb.sub(&la), la.sub(&lb)) else {
+            return vec![];
+        };
         let minus1 = |l: Lin| l.add(&Lin::constant(-1));
         let out = match (c, holds) {
             (Term::Le(..), true) => vec![Some(d)],
@@ -613,12 +717,24 @@ impl<'a> Checker<'a> {
     /// The facts of the broadcast axioms whose trigger the application `a` matches
     fn axiom_instances(&self, a: &Atom) -> Vec<Term> {
         let Atom::App(key) = a else { return vec![] };
-        let Ok(Term::App { fun, args, typ_args, .. }) = serde_json::from_str::<Term>(key) else {
+        let Ok(Term::App {
+            fun,
+            args,
+            typ_args,
+            ..
+        }) = serde_json::from_str::<Term>(key)
+        else {
             return vec![];
         };
         let mut out = Vec::new();
         for ax in self.lin_axioms.iter() {
-            let Term::App { fun: tf, args: targs, typ_args: ttyps, .. } = &ax.trigger else {
+            let Term::App {
+                fun: tf,
+                args: targs,
+                typ_args: ttyps,
+                ..
+            } = &ax.trigger
+            else {
                 continue;
             };
             if *tf != fun || targs.len() != args.len() || ttyps.len() != typ_args.len() {
@@ -665,6 +781,7 @@ impl<'a> Checker<'a> {
         callee: &FunctionRec,
         args: &[Arg],
         arg_closures: &[Option<String>],
+        arg_apps: &[cnt_exchange::ArgApp],
         typ_args: &[String],
         label: &str,
     ) -> Cost {
@@ -675,15 +792,18 @@ impl<'a> Checker<'a> {
             params: &callee.params,
             row: &callee.row,
         };
-        self.call_row(&callee, args, arg_closures, typ_args, label)
+        self.call_row(&callee, args, arg_closures, arg_apps, typ_args, label)
     }
 
-    /// A call of `callee` (a function or a closure) on `args`
+    /// A call of `callee` (a function or a closure) on `args`; `arg_apps`: the values of spec
+    /// applications to the arguments (`CallRec::arg_apps`), put in for them in the callee's
+    /// bounds once those are over the caller's terms
     fn call_row(
         &mut self,
         callee: &CalleeRow,
         args: &[Arg],
         arg_closures: &[Option<String>],
+        arg_apps: &[cnt_exchange::ArgApp],
         typ_args: &[String],
         label: &str,
     ) -> Cost {
@@ -785,7 +905,15 @@ impl<'a> Checker<'a> {
             }
             go(t, &map)
         };
-        let lo = rename(&subst_typs(&lo, &tmap));
+        // (after the renaming: the arguments are the caller's terms then, so that a caller's
+        // term that happens to look like a callee's is not replaced)
+        let put_apps = |t: Term| -> Term {
+            arg_apps.iter().fold(t, |t, aa| match args.get(aa.index) {
+                Some(Arg::Term(a)) => lin::replace_app(&t, &aa.fun, &aa.typ_args, a, &aa.value),
+                _ => t,
+            })
+        };
+        let lo = put_apps(rename(&subst_typs(&lo, &tmap)));
         let lo = self.closure_counters(&lo, false).unwrap_or(lo);
         let what = format!("the bound of `{}`", callee.id);
         let lo = match self.bounds(&lo, &what) {
@@ -793,7 +921,7 @@ impl<'a> Checker<'a> {
             None => Lower::zero(),
         };
         let hi = match hi.map(|h| {
-            let h = rename(&subst_typs(&h, &tmap));
+            let h = put_apps(rename(&subst_typs(&h, &tmap)));
             self.closure_counters(&h, true).unwrap_or(h)
         }) {
             None => {
@@ -905,7 +1033,11 @@ impl<'a> Checker<'a> {
     /// Record that the current verdict uses the row of `id` for `label`
     fn note_row(&self, id: &str, label: &str) {
         if !LABELS.contains(&label) {
-            let id = self.note_as.borrow().clone().unwrap_or_else(|| id.to_string());
+            let id = self
+                .note_as
+                .borrow()
+                .clone()
+                .unwrap_or_else(|| id.to_string());
             self.used_rows.borrow_mut().insert(id);
         }
     }
@@ -948,7 +1080,11 @@ impl<'a> Checker<'a> {
             .zip(row.args.iter().cloned())
             .collect();
         let tmap: HashMap<String, String> = if f.typ_params.len() == row.typ_args.len() {
-            f.typ_params.iter().cloned().zip(row.typ_args.iter().cloned()).collect()
+            f.typ_params
+                .iter()
+                .cloned()
+                .zip(row.typ_args.iter().cloned())
+                .collect()
         } else if f.typ_params.is_empty() {
             HashMap::new()
         } else {
@@ -969,16 +1105,15 @@ impl<'a> Checker<'a> {
             .collect::<Option<Vec<_>>>()?
             .into_iter()
             .max()?;
-        let lo = lo
-            .0
-            .iter()
-            .map(|l| {
-                let neg = l.scale(-1)?;
-                self.at_extremes(&neg).as_constant().map(|x| -x)
-            })
-            .collect::<Option<Vec<_>>>()?
-            .into_iter()
-            .min()?;
+        let lo =
+            lo.0.iter()
+                .map(|l| {
+                    let neg = l.scale(-1)?;
+                    self.at_extremes(&neg).as_constant().map(|x| -x)
+                })
+                .collect::<Option<Vec<_>>>()?
+                .into_iter()
+                .min()?;
         Some((lo, hi))
     }
 
@@ -1003,6 +1138,12 @@ impl<'a> Checker<'a> {
     fn body(&mut self, b: &Body, label: &str) -> Cost {
         match b {
             Body::Seq(bs) => {
+                // (the facts from the callees' `ensures` that this sequence adds hold in the rest
+                // of it, and only there)
+                let saved = bs
+                    .iter()
+                    .any(|b| matches!(b, Body::Call(c) if c.result.is_some()))
+                    .then(|| (self.given.clone(), self.lin_facts.clone()));
                 let top = std::mem::replace(&mut self.at_top, false);
                 let mut c = Cost::zero();
                 let mut lo_open = true;
@@ -1035,6 +1176,11 @@ impl<'a> Checker<'a> {
                         }
                     }
                     let x = self.body(b, label);
+                    if let Body::Call(call) = b
+                        && let Some(r) = &call.result
+                    {
+                        self.assume_result(call, r);
+                    }
                     if x.exits {
                         left = join_opt(left, Some(before.add(&x.hi)));
                     }
@@ -1050,6 +1196,10 @@ impl<'a> Checker<'a> {
                 }
                 c.hi = join_opt(left, running.clone()).unwrap_or(Upper::zero());
                 c.fall_hi = running;
+                if let Some((given, lin_facts)) = saved {
+                    self.given = given;
+                    self.lin_facts = lin_facts;
+                }
                 c
             }
             Body::If { cond, then, els } => {
@@ -1179,6 +1329,15 @@ impl<'a> Checker<'a> {
                         })
                         .collect();
                     let hi = subst(&mb.hi.clone(), &map);
+                    // (a counter in the bound names the parameters of the impl or declaration
+                    // it was read from, which `subst` does not rename: not used, as in
+                    // `named_fn_bound`)
+                    if has_row_var(&hi) {
+                        self.give_up(format!(
+                            "the bound of `{id}` at this call counts a function"
+                        ));
+                        return Cost::exact(Lower::zero(), Upper::Inf);
+                    }
                     match self.bounds(&hi, "a bound specification") {
                         Some((_, u)) => Cost::exact(Lower::zero(), u),
                         None => Cost::exact(Lower::zero(), Upper::Inf),
@@ -1209,7 +1368,14 @@ impl<'a> Checker<'a> {
                         Some((rec, typs)) => {
                             self.cur_call_bounds = c.call_bounds.clone();
                             *self.note_as.borrow_mut() = note_as;
-                            let cost = self.call_fun(rec, &c.args, &c.arg_closures, typs, label);
+                            let cost = self.call_fun(
+                                rec,
+                                &c.args,
+                                &c.arg_closures,
+                                &c.arg_apps,
+                                typs,
+                                label,
+                            );
                             *self.note_as.borrow_mut() = None;
                             self.cur_call_bounds.clear();
                             cost
@@ -1254,7 +1420,7 @@ impl<'a> Checker<'a> {
                         params: &cl.params,
                         row: &cl.row,
                     };
-                    self.call_row(&callee, &c.args, &c.arg_closures, &[], label)
+                    self.call_row(&callee, &c.args, &c.arg_closures, &[], &[], label)
                 }
                 Callee::Local(x) => {
                     self.give_up(format!("call of the local function value `{x}`"));
@@ -1389,6 +1555,7 @@ impl<'a> Checker<'a> {
 
     fn check_case(&mut self, f: &FunctionRec, body: &Body, label: &str) -> (Verdict, String) {
         self.reasons.clear();
+        self.used_results = false;
         // (the function's body as one sequence: nested sequences and one-arm matches spliced in,
         // so that a loop in it, such as a `for` loop's, is an element of it)
         fn splice(b: &Body, out: &mut Vec<Body>) {
@@ -1442,7 +1609,10 @@ impl<'a> Checker<'a> {
                         let reason = format!(
                             "{label}: every path that returns normally costs at least {lo}, more than the declared upper bound {d}"
                         );
-                        return (Verdict::Refuted { reason }, String::new());
+                        match &self.no_run {
+                            None => return (Verdict::Refuted { reason }, String::new()),
+                            Some(why) => reasons.push(format!("{reason}, but not refuted: {why}")),
+                        }
                     }
                     reasons.push(format!("{label}: the computed upper bound is not shown to be within the declared one"));
                 }
@@ -1461,8 +1631,9 @@ impl<'a> Checker<'a> {
                 // (a count is never negative, so a declared lower bound that is at most 0 holds)
                 let at_most_zero = |d: &Lin| d.scale(-1).is_some_and(|x| self.implied_nonneg(&x));
                 let ok = cost.lo.0.iter().all(|l| {
-                    ds.iter()
-                        .all(|d| at_most_zero(d) || l.sub(d).is_some_and(|x| self.implied_nonneg(&x)))
+                    ds.iter().all(|d| {
+                        at_most_zero(d) || l.sub(d).is_some_and(|x| self.implied_nonneg(&x))
+                    })
                 });
                 if !ok {
                     if let (Upper::Max(hs), Some(d)) = (&cost.hi, min_const_lin(ds))
@@ -1472,7 +1643,10 @@ impl<'a> Checker<'a> {
                         let reason = format!(
                             "{label}: every path costs at most {h}, less than the declared lower bound {d}"
                         );
-                        return (Verdict::Refuted { reason }, String::new());
+                        match &self.no_run {
+                            None => return (Verdict::Refuted { reason }, String::new()),
+                            Some(why) => reasons.push(format!("{reason}, but not refuted: {why}")),
+                        }
                     }
                     reasons.push(format!(
                         "{label}: the computed lower bound is not shown to reach the declared one"
@@ -1497,12 +1671,129 @@ impl<'a> Checker<'a> {
         (Verdict::Unknown { reasons }, summary)
     }
 
+    /// Why no run of `f` that returns normally is shown to exist, if none is. `refuted` says
+    /// that such a run costs more (or less) than the bound allows, so it needs one: a function
+    /// that no run returns from (its requires hold for no input, it loops forever, it calls a
+    /// function that never returns) meets every bound. A run exists when `f` can be called on
+    /// some input (no requires; `inputs_exist`) and every run returns normally: Verus checks
+    /// that `f` terminates (`terminates`), every function that it calls terminates, and (as for
+    /// every verdict, the export being of a function whose other specifications Verus verified)
+    /// the calls' requires and the arithmetic hold, so that no run panics.
+    fn no_run(&self, f: &FunctionRec, body: &Body) -> Option<String> {
+        if f.requires.iter().any(|t| *t != Term::Bool(true)) {
+            return Some("its requires may hold for no input".into());
+        }
+        if !f.inputs_exist {
+            return Some(
+                "no input is shown to exist (a parameter's type, a bounded type parameter)".into(),
+            );
+        }
+        if !f.terminates {
+            return Some("it is not checked to terminate".into());
+        }
+        // (a function it calls may return on no run: `ensures false`, a `!` return type)
+        if !f.returns {
+            return Some("a run that returns normally is not shown to exist (a function it calls may not return)".into());
+        }
+        // (an impl of a trait method has the method's `requires`, which its record does not
+        // list)
+        if let Some(m) = &f.trait_method {
+            match self.funs.get(m.as_str()) {
+                Some(d) if d.requires.iter().all(|t| *t == Term::Bool(true)) => {}
+                _ => {
+                    return Some(format!(
+                        "it inherits the requires of {m}, which may hold for no input"
+                    ));
+                }
+            }
+        }
+        fn calls<'b>(b: &'b Body, out: &mut Vec<&'b cnt_exchange::CallRec>) {
+            match b {
+                Body::Seq(bs) => bs.iter().for_each(|b| calls(b, out)),
+                Body::If { then, els, .. } => {
+                    calls(then, out);
+                    if let Some(e) = els {
+                        calls(e, out);
+                    }
+                }
+                Body::Match { arms } => arms.iter().for_each(|a| calls(&a.body, out)),
+                Body::Loop(l) => calls(&l.body, out),
+                Body::Call(c) => out.push(c),
+                Body::Charge { .. }
+                | Body::Closure(_)
+                | Body::Return
+                | Body::Break(_)
+                | Body::Continue(_) => {}
+            }
+        }
+        let returns = |id: &str| {
+            self.funs
+                .get(id)
+                .is_some_and(|r| r.terminates && r.returns && r.kind != "trait_method_decl")
+        };
+        // (the calls of the body, and those of the closures and functions it passes, which what
+        // it passes them to may call)
+        let mut todo = vec![body];
+        let mut seen: HashSet<&str> = HashSet::new();
+        while let Some(b) = todo.pop() {
+            let mut cs = Vec::new();
+            calls(b, &mut cs);
+            for c in cs {
+                let Callee::Fun { id, resolved } = &c.callee else {
+                    return Some("it calls a function value, which may not return".into());
+                };
+                // (an impl that a trait method call does not resolve to may be one that does
+                // not terminate)
+                let id = resolved.as_deref().unwrap_or(id);
+                if !returns(id) {
+                    return Some(format!("it calls {id}, which may not return"));
+                }
+                for a in c.arg_closures.iter().flatten().chain(c.closure.iter()) {
+                    match a.strip_prefix("fn:") {
+                        Some(g) if returns(g) => {}
+                        Some(g) => return Some(format!("it passes {g}, which may not return")),
+                        None => match self.closures.get(a.as_str()) {
+                            Some(cl) if seen.insert(a.as_str()) => todo.push(&cl.body),
+                            Some(_) => {}
+                            None => return Some(format!("it passes {a}, which is not known")),
+                        },
+                    }
+                }
+            }
+        }
+        None
+    }
+
     fn check_label(&mut self, f: &FunctionRec, body: &Body, label: &str) -> Verdict {
         self.cur = f.id.clone();
+        self.no_run = self.no_run(f, body);
         self.assume_requires(f);
         self.env.clear();
         self.undecided.borrow_mut().clear();
         let (verdict, summary) = self.check_case(f, body, label);
+        // a refutation that needs the callees' `ensures` is not one: a callee whose `ensures`
+        // hold on no value (with the axioms) returns on no run, and the facts may then decide the
+        // conditions any way (`implied_nonneg` combines only two facts, so it may not see that
+        // they contradict each other)
+        let (verdict, summary) = match verdict {
+            Verdict::Refuted { reason } if self.used_results => {
+                self.no_results = true;
+                let again = self.check_case(f, body, label);
+                self.no_results = false;
+                match again.0 {
+                    Verdict::Refuted { .. } => return again.0,
+                    _ => (
+                        Verdict::Unknown {
+                            reasons: vec![format!(
+                                "{reason}, but not refuted: the refutation relies on a callee's ensures"
+                            )],
+                        },
+                        again.1,
+                    ),
+                }
+            }
+            v => (v, summary),
+        };
         let Verdict::Unknown { mut reasons } = verdict else {
             return verdict;
         };
@@ -1679,7 +1970,10 @@ fn app_bounds(ex: &Exchange) -> AppBounds {
     // which is none of the functions': not used)
     for s in ex.generic_spec_functions.iter() {
         let mut found = Vec::new();
-        walk(&serde_json::to_value(s).expect("exports serialize"), &mut found);
+        walk(
+            &serde_json::to_value(s).expect("exports serialize"),
+            &mut found,
+        );
         for (fun, typ_args, b) in found {
             if typ_args
                 .iter()
@@ -1745,6 +2039,9 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         method_bounds: Vec::new(),
         cur_call_bounds: Vec::new(),
         closures: ex.closures.iter().map(|c| (c.id.as_str(), c)).collect(),
+        no_run: None,
+        used_results: false,
+        no_results: false,
         app_bounds: app_bounds(ex),
         cur: String::new(),
         used_rows: RefCell::new(BTreeSet::new()),
@@ -1816,8 +2113,12 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
     let mut extra: Vec<FunctionResult> = Vec::new();
     let mut impls_of: HashMap<String, Vec<(String, Vec<String>)>> = HashMap::new();
     for f in ex.functions.iter() {
-        let Some(d_id) = &f.trait_method else { continue };
-        let Some(d) = checker.funs.get(d_id.as_str()).copied() else { continue };
+        let Some(d_id) = &f.trait_method else {
+            continue;
+        };
+        let Some(d) = checker.funs.get(d_id.as_str()).copied() else {
+            continue;
+        };
         let inherited: Vec<String> = d
             .row
             .closed
@@ -1825,7 +2126,10 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
             .filter(|l| !LABELS.contains(&l.as_str()))
             .cloned()
             .collect();
-        impls_of.entry(d_id.clone()).or_default().push((f.id.clone(), inherited.clone()));
+        impls_of
+            .entry(d_id.clone())
+            .or_default()
+            .push((f.id.clone(), inherited.clone()));
         let Some(body) = &f.body else { continue };
         if f.attrs.external_body || f.attrs.trusted_only {
             continue;
@@ -1845,7 +2149,10 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
             let mut fi = f.clone();
             fi.row.closed.insert(
                 l.clone(),
-                Interval { lo: subst(&iv.lo, &map), hi: iv.hi.as_ref().map(|h| subst(h, &map)) },
+                Interval {
+                    lo: subst(&iv.lo, &map),
+                    hi: iv.hi.as_ref().map(|h| subst(h, &map)),
+                },
             );
             checker.trusted.clear();
             checker.used_rows.borrow_mut().clear();
@@ -1873,16 +2180,31 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
                     ls.push(r);
                 }
             } else {
-                extra.push(FunctionResult { id, labels: Some(vec![r]), skipped: None });
+                extra.push(FunctionResult {
+                    id,
+                    labels: Some(vec![r]),
+                    skipped: None,
+                });
             }
         }
     }
     // a declaration's row holds of any impl where its default body (if any) and every impl
     // here keep it
     let mut all_impls: Vec<(String, String, Vec<(String, String)>)> = Vec::new();
-    for (g, _) in uses.iter().flat_map(|(_, us)| us.iter().filter_map(|u| u.strip_suffix(ALL_IMPLS)).map(|g| (g.to_string(), ()))) {
-        let Some(d) = checker.funs.get(g.as_str()).copied() else { continue };
-        for l in d.row.closed.keys().filter(|l| !LABELS.contains(&l.as_str())) {
+    for (g, _) in uses.iter().flat_map(|(_, us)| {
+        us.iter()
+            .filter_map(|u| u.strip_suffix(ALL_IMPLS))
+            .map(|g| (g.to_string(), ()))
+    }) {
+        let Some(d) = checker.funs.get(g.as_str()).copied() else {
+            continue;
+        };
+        for l in d
+            .row
+            .closed
+            .keys()
+            .filter(|l| !LABELS.contains(&l.as_str()))
+        {
             let mut need: Vec<(String, String)> = Vec::new();
             if ex.functions.iter().any(|f| f.id == g) && d.body.is_some() {
                 need.push((g.clone(), l.clone()));
@@ -1916,7 +2238,11 @@ fn row_owner(g: &str) -> String {
 /// The id of the verdict that the impl `i` keeps its declaration `d`'s bound on `label`: its own
 /// verdict, where it states no bound on the label, else a separate one
 fn inherit_id(i: &FunctionRec, d: &str, label: &str) -> String {
-    if i.row.closed.contains_key(label) { format!("{}@{d}", i.id) } else { i.id.clone() }
+    if i.row.closed.contains_key(label) {
+        format!("{}@{d}", i.id)
+    } else {
+        i.id.clone()
+    }
 }
 
 /// The id of the verdict that every impl of the declaration `d` keeps its bound
@@ -1956,7 +2282,9 @@ fn rely_on_proved_rows(
     };
     let unproved = |ok: &HashSet<(String, String)>, id: &str, label: &str| -> Option<String> {
         let used = uses.get(&(id.to_string(), label.to_string()))?;
-        used.iter().find(|g| !ok.contains(&((*g).clone(), label.to_string()))).cloned()
+        used.iter()
+            .find(|g| !ok.contains(&((*g).clone(), label.to_string())))
+            .cloned()
     };
     loop {
         let ok = proved(out, extra);
@@ -2015,10 +2343,8 @@ fn continues_out<'b>(b: &'b Body, inside: &mut Vec<&'b str>) -> bool {
             inside.pop();
             r
         }
-        Body::Call(_)
-        | Body::Charge { .. }
-        | Body::Closure(_)
-        | Body::Return
-        | Body::Break(_) => false,
+        Body::Call(_) | Body::Charge { .. } | Body::Closure(_) | Body::Return | Body::Break(_) => {
+            false
+        }
     }
 }

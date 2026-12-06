@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
         "line": 31,
         "col": 1
       },
@@ -168,7 +170,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 35,
             "col": 14
           },
@@ -239,12 +241,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
         "line": 43,
         "col": 1
       },
@@ -300,7 +304,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 47,
             "col": 5
           },
@@ -371,12 +375,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
         "line": 49,
         "col": 1
       },
@@ -432,7 +438,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 53,
             "col": 5
           },
@@ -495,12 +501,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
         "line": 37,
         "col": 1
       },
@@ -548,7 +556,7 @@
             }
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_std_iterators_still_bounded/test.rs",
             "line": 41,
             "col": 14
           },
@@ -614,6 +622,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -835,6 +844,7 @@
         "dealloc": null
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -851,6 +861,32 @@
           }
         }
       ],
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::hash::hash_map_contains_key_ensures",
+            "args": [
+              {
+                "var": "m"
+              },
+              {
+                "var": "k"
+              },
+              {
+                "var": "result"
+              }
+            ],
+            "typ_args": [
+              "Key",
+              "Value",
+              "S",
+              "A",
+              "Q"
+            ]
+          }
+        }
+      ],
+      "ret": "result",
       "site": {
         "file": "vstd/std_specs/hash.rs",
         "line": 1065,
@@ -860,5 +896,164 @@
     }
   ],
   "closures": [],
-  "drop_types": []
+  "drop_types": [],
+  "generic_spec_functions": [
+    {
+      "id": "vstd::std_specs::hash::hash_map_contains_key_ensures",
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A",
+        "Q"
+      ],
+      "params": [
+        "m",
+        "k",
+        "result"
+      ],
+      "body": {
+        "implies": [
+          {
+            "and": [
+              {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "and": [
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::hash::obeys_key_model",
+                              "args": [],
+                              "typ_args": [
+                                "Key"
+                              ]
+                            }
+                          },
+                          {
+                            "app": {
+                              "fun": "vstd::std_specs::hash::obeys_key_model",
+                              "args": [],
+                              "typ_args": [
+                                "Q"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::hash::builds_valid_hashers",
+                          "args": [],
+                          "typ_args": [
+                            "S"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::borrow::BorrowSpec::obeys_borrow_spec",
+                      "args": [],
+                      "typ_args": [
+                        "Key",
+                        "Q"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "app": {
+                  "fun": "vstd::std_specs::hash::hash_map_inv",
+                  "args": [
+                    {
+                      "var": "m"
+                    }
+                  ],
+                  "typ_args": [
+                    "Key",
+                    "Value",
+                    "S",
+                    "A"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "result"
+              },
+              {
+                "opaque": {
+                  "id": 0,
+                  "free_vars": [
+                    "k",
+                    "key",
+                    "m"
+                  ],
+                  "site": {
+                    "file": "vstd/std_specs/hash.rs",
+                    "line": 1057,
+                    "col": 19
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::hash::hash_map_inv",
+      "typ_params": [
+        "Key",
+        "Value",
+        "S",
+        "A"
+      ],
+      "params": [
+        "m"
+      ],
+      "body": {
+        "and": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::hash::hash_map_wf",
+              "args": [
+                {
+                  "var": "m"
+                }
+              ],
+              "typ_args": [
+                "Key",
+                "Value",
+                "S",
+                "A"
+              ]
+            }
+          },
+          {
+            "opaque": {
+              "id": 1,
+              "free_vars": [
+                "k1",
+                "k2",
+                "m"
+              ],
+              "site": {
+                "file": "vstd/std_specs/hash.rs",
+                "line": 897,
+                "col": 9
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

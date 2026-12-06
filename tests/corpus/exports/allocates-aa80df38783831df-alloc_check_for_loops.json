@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 87,
         "col": 1
       },
@@ -143,7 +144,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 90,
                         "col": 5
                       }
@@ -158,7 +159,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 90,
                 "col": 5
               },
@@ -182,7 +183,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 90,
                         "col": 5
                       }
@@ -194,7 +195,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 90,
                 "col": 5
               },
@@ -246,6 +247,14 @@
                         }
                       },
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "hi": {
+                            "var": "n"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -265,7 +274,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                         "line": 90,
                                         "col": 5
                                       }
@@ -299,7 +308,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 90,
                                 "col": 5
                               },
@@ -344,7 +353,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 93,
                                 "col": 18
                               },
@@ -417,12 +426,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 97,
         "col": 1
       },
@@ -445,7 +455,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 100,
                         "col": 5
                       }
@@ -460,7 +470,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 100,
                 "col": 5
               },
@@ -484,7 +494,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 100,
                         "col": 5
                       }
@@ -496,7 +506,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 100,
                 "col": 5
               },
@@ -548,6 +558,14 @@
                         }
                       },
                       "inv_mentions_counter": true,
+                      "exit_bounds": [
+                        {
+                          "label": "alloc",
+                          "hi": {
+                            "var": "n"
+                          }
+                        }
+                      ],
                       "body": {
                         "seq": [
                           {
@@ -567,7 +585,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                         "line": 100,
                                         "col": 5
                                       }
@@ -601,7 +619,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 100,
                                 "col": 5
                               },
@@ -646,7 +664,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 103,
                                 "col": 18
                               },
@@ -719,12 +737,26 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "x"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 31,
         "col": 1
       },
@@ -785,12 +817,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 39,
         "col": 1
       },
@@ -813,7 +847,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 43,
                         "col": 5
                       }
@@ -828,7 +862,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 43,
                 "col": 5
               },
@@ -852,7 +886,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 43,
                         "col": 5
                       }
@@ -864,7 +898,7 @@
                 "core::ops::range::Range<usize>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 43,
                 "col": 5
               },
@@ -946,7 +980,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                         "line": 43,
                                         "col": 5
                                       }
@@ -980,7 +1014,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 43,
                                 "col": 5
                               },
@@ -1075,12 +1109,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 51,
         "col": 1
       },
@@ -1105,7 +1141,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 55,
                 "col": 14
               },
@@ -1129,7 +1165,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 55,
                         "col": 5
                       }
@@ -1144,7 +1180,7 @@
                 "core::slice::iter::Iter<u8>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 55,
                 "col": 5
               },
@@ -1168,7 +1204,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 55,
                         "col": 5
                       }
@@ -1180,7 +1216,7 @@
                 "core::slice::iter::Iter<u8>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 55,
                 "col": 5
               },
@@ -1231,7 +1267,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                         "line": 55,
                                         "col": 5
                                       }
@@ -1265,7 +1301,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 55,
                                 "col": 5
                               },
@@ -1360,12 +1396,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 75,
         "col": 1
       },
@@ -1388,7 +1426,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 79,
                         "col": 5
                       }
@@ -1404,7 +1442,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 79,
                 "col": 5
               },
@@ -1428,7 +1466,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 79,
                         "col": 5
                       }
@@ -1440,7 +1478,7 @@
                 "alloc::vec::into_iter::IntoIter<u8, alloc::alloc::Global>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 79,
                 "col": 5
               },
@@ -1491,7 +1529,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                         "line": 79,
                                         "col": 5
                                       }
@@ -1525,7 +1563,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 79,
                                 "col": 5
                               },
@@ -1620,12 +1658,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
         "line": 63,
         "col": 1
       },
@@ -1654,7 +1694,7 @@
                 "alloc::alloc::Global"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 67,
                 "col": 14
               },
@@ -1678,7 +1718,7 @@
                         "v"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 67,
                         "col": 14
                       }
@@ -1690,7 +1730,7 @@
                 "u8"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 67,
                 "col": 14
               },
@@ -1714,7 +1754,7 @@
                         "VERUS_iter_init"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 67,
                         "col": 5
                       }
@@ -1729,7 +1769,7 @@
                 "core::slice::iter::Iter<u8>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 67,
                 "col": 5
               },
@@ -1753,7 +1793,7 @@
                         "VERUS_exec_iter"
                       ],
                       "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                         "line": 67,
                         "col": 5
                       }
@@ -1765,7 +1805,7 @@
                 "core::slice::iter::Iter<u8>"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                 "line": 67,
                 "col": 5
               },
@@ -1816,7 +1856,7 @@
                                         "VERUS_ghost_iter"
                                       ],
                                       "site": {
-                                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                         "line": 67,
                                         "col": 5
                                       }
@@ -1850,7 +1890,7 @@
                                 }
                               ],
                               "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
+                                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_for_loops/test.rs",
                                 "line": 67,
                                 "col": 5
                               },
@@ -1962,10 +2002,44 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "slice"
+                  }
+                ],
+                "typ_args": [
+                  "[T]"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "ret": "slice",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 591,
@@ -2043,10 +2117,149 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                "args": [
+                  {
+                    "var": "iter"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::into_iter::IntoIter<T, A>"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::view::View::view",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::Vec<T, A>"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                      "args": [
+                        {
+                          "var": "iter"
+                        }
+                      ],
+                      "typ_args": [
+                        "alloc::vec::into_iter::IntoIter<T, A>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::spec_vec_len",
+                "args": [
+                  {
+                    "var": "vec"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::vec::into_iter_elts",
+                "args": [
+                  {
+                    "var": "iter"
+                  }
+                ],
+                "typ_args": [
+                  "T",
+                  "A"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                "args": [
+                  {
+                    "var": "iter"
+                  }
+                ],
+                "typ_args": [
+                  "alloc::vec::into_iter::IntoIter<T, A>"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::iter::IteratorSpec::decrease",
+                    "args": [
+                      {
+                        "var": "iter"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::into_iter::IntoIter<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
+            }
+          }
+        }
+      ],
+      "ret": "iter",
       "site": {
         "file": "vstd/std_specs/vec.rs",
         "line": 884,
@@ -2190,10 +2403,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "r"
+            },
+            {
+              "var": "i"
+            }
+          ]
+        }
+      ],
+      "ret": "r",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 680,
@@ -2337,10 +2564,127 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                      "args": [
+                        {
+                          "var": "iter"
+                        }
+                      ],
+                      "typ_args": [
+                        "core::slice::iter::Iter<T>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "&T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "app": {
+                "fun": "core::slice::impl&%0::returns_clause_autospec%len",
+                "args": [
+                  {
+                    "var": "s"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::slice::into_iter_elts",
+                "args": [
+                  {
+                    "var": "iter"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::seq_lib::impl&%1::unref",
+                "args": [
+                  {
+                    "app": {
+                      "fun": "vstd::std_specs::iter::IteratorSpec::remaining",
+                      "args": [
+                        {
+                          "var": "iter"
+                        }
+                      ],
+                      "typ_args": [
+                        "core::slice::iter::Iter<T>"
+                      ]
+                    }
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "not": {
+            "app": {
+              "fun": "is_variant",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::iter::IteratorSpec::decrease",
+                    "args": [
+                      {
+                        "var": "iter"
+                      }
+                    ],
+                    "typ_args": [
+                      "core::slice::iter::Iter<T>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+              ]
+            }
+          }
+        }
+      ],
+      "ret": "iter",
       "site": {
         "file": "vstd/std_specs/slice.rs",
         "line": 887,
@@ -2417,10 +2761,27 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "app": {
+            "fun": "vstd::std_specs::iter::impl&%12::wf",
+            "args": [
+              {
+                "var": "s"
+              }
+            ],
+            "typ_args": [
+              "I"
+            ]
+          }
+        }
+      ],
+      "ret": "s",
       "site": {
         "file": "vstd/std_specs/iter.rs",
         "line": 1368,
@@ -2469,7 +2830,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 19,
+                      "id": 24,
                       "free_vars": [
                         "self"
                       ],
@@ -2501,7 +2862,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 20,
+                      "id": 25,
                       "free_vars": [
                         "self"
                       ],
@@ -2544,7 +2905,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 21,
+                      "id": 26,
                       "free_vars": [
                         "self"
                       ],
@@ -2569,6 +2930,7 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
@@ -2598,28 +2960,33 @@
   ],
   "closures": [],
   "drop_types": [],
-  "spec_functions": [
+  "generic_spec_functions": [
     {
-      "id": "vstd::std_specs::iter::impl&%12::index",
+      "id": "core::slice::impl&%0::returns_clause_autospec%len",
+      "typ_params": [
+        "T"
+      ],
       "params": [
-        "self"
+        "slice"
       ],
       "body": {
-        "opaque": {
-          "id": 29,
-          "free_vars": [
-            "self"
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
           ],
-          "site": {
-            "file": "vstd/std_specs/iter.rs",
-            "line": 1341,
-            "col": 9
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
           }
         }
       }
-    }
-  ],
-  "generic_spec_functions": [
+    },
     {
       "id": "vstd::seq::impl&%2::take",
       "typ_params": [
@@ -2660,7 +3027,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 28,
+          "id": 35,
           "free_vars": [
             "i",
             "pred",
@@ -2669,6 +3036,128 @@
           "site": {
             "file": "vstd/seq_lib.rs",
             "line": 131,
+            "col": 9
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%0::as_ref",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::new",
+          "args": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "opaque": {
+                "id": 27,
+                "free_vars": [
+                  "i",
+                  "self"
+                ],
+                "site": {
+                  "file": "vstd/seq_lib.rs",
+                  "line": 53,
+                  "col": 30
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "&A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::seq_lib::impl&%1::unref",
+      "typ_params": [
+        "A"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::seq::Seq::new",
+          "args": [
+            {
+              "app": {
+                "fun": "vstd::seq::Seq::len",
+                "args": [
+                  {
+                    "var": "self"
+                  }
+                ],
+                "typ_args": [
+                  "&A"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
+              }
+            },
+            {
+              "opaque": {
+                "id": 28,
+                "free_vars": [
+                  "i",
+                  "self"
+                ],
+                "site": {
+                  "file": "vstd/seq_lib.rs",
+                  "line": 2569,
+                  "col": 30
+                }
+              }
+            }
+          ],
+          "typ_args": [
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::iter::impl&%12::index",
+      "typ_params": [
+        "I"
+      ],
+      "params": [
+        "self"
+      ],
+      "body": {
+        "opaque": {
+          "id": 36,
+          "free_vars": [
+            "self"
+          ],
+          "site": {
+            "file": "vstd/std_specs/iter.rs",
+            "line": 1341,
             "col": 9
           }
         }
@@ -2688,7 +3177,7 @@
             "and": [
               {
                 "opaque": {
-                  "id": 22,
+                  "id": 29,
                   "free_vars": [
                     "self"
                   ],
@@ -2722,7 +3211,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 23,
+                        "id": 30,
                         "free_vars": [
                           "self"
                         ],
@@ -2751,7 +3240,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 24,
+                                    "id": 31,
                                     "free_vars": [
                                       "self"
                                     ],
@@ -2789,7 +3278,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 25,
+                          "id": 32,
                           "free_vars": [
                             "i",
                             "self"
@@ -2817,7 +3306,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 26,
+                                        "id": 33,
                                         "free_vars": [
                                           "self"
                                         ],
@@ -2855,7 +3344,7 @@
                         },
                         {
                           "opaque": {
-                            "id": 27,
+                            "id": 34,
                             "free_vars": [
                               "p"
                             ],
@@ -2875,6 +3364,159 @@
                 ]
               }
             ]
+          }
+        ]
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::slice::axiom_spec_len",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::slice::spec_slice_len",
+              "args": [
+                {
+                  "var": "slice"
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "slice"
+                      }
+                    ],
+                    "typ_args": [
+                      "[T]"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
           }
         ]
       }

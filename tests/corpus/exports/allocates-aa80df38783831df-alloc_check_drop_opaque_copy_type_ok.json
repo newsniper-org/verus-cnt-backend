@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -121,8 +121,21 @@
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "return%"
+            },
+            {
+              "var": "self"
+            }
+          ]
+        }
+      ],
+      "ret": "return%",
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_drop_opaque_copy_type_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_drop_opaque_copy_type_ok/test.rs",
         "line": 31,
         "col": 10
       },
@@ -190,7 +203,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_drop_opaque_copy_type_ok/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_drop_opaque_copy_type_ok/test.rs",
         "line": 36,
         "col": 1
       },

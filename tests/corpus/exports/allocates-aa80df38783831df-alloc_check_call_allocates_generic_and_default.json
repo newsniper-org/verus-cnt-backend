@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,12 +115,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 39,
         "col": 5
       },
@@ -183,12 +185,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 55,
         "col": 5
       },
@@ -249,12 +252,14 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 100,
         "col": 5
       },
@@ -277,7 +282,7 @@
             "u8"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 103,
             "col": 18
           },
@@ -346,7 +351,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 88,
         "col": 5
       },
@@ -438,7 +443,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 90,
         "col": 5
       },
@@ -463,7 +468,7 @@
                 "Self%"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
                 "line": 93,
                 "col": 10
               },
@@ -489,7 +494,7 @@
                 "Self%"
               ],
               "site": {
-                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
                 "line": 93,
                 "col": 22
               },
@@ -585,7 +590,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 63,
         "col": 1
       },
@@ -608,7 +613,7 @@
             "T"
           ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 66,
             "col": 5
           },
@@ -671,12 +676,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 69,
         "col": 1
       },
@@ -698,8 +704,23 @@
           "typ_args": [
             "test_crate::C"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::C"
+              ],
+              "label": "alloc",
+              "params": [
+                "self"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 72,
             "col": 14
           },
@@ -762,12 +783,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 75,
         "col": 1
       },
@@ -789,8 +811,23 @@
           "typ_args": [
             "test_crate::H"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::H"
+              ],
+              "label": "alloc",
+              "params": [
+                "self"
+              ],
+              "hi": {
+                "int": "1"
+              }
+            }
+          ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 78,
             "col": 14
           },
@@ -853,12 +890,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 81,
         "col": 1
       },
@@ -880,8 +918,23 @@
           "typ_args": [
             "test_crate::H"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::H"
+              ],
+              "label": "alloc",
+              "params": [
+                "self"
+              ],
+              "hi": {
+                "int": "1"
+              }
+            }
+          ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 84,
             "col": 14
           },
@@ -944,12 +997,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 108,
         "col": 1
       },
@@ -974,8 +1028,23 @@
           "resolved_typ_args": [
             "test_crate::S"
           ],
+          "call_bounds": [
+            {
+              "fun": "test_crate::Tr::req",
+              "typ_args": [
+                "test_crate::S"
+              ],
+              "label": "alloc",
+              "params": [
+                "self"
+              ],
+              "hi": {
+                "int": "1"
+              }
+            }
+          ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 111,
             "col": 14
           },
@@ -1038,12 +1107,13 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 114,
         "col": 1
       },
@@ -1068,8 +1138,23 @@
           "resolved_typ_args": [
             "test_crate::S"
           ],
+          "call_bounds": [
+            {
+              "fun": "test_crate::Tr::req",
+              "typ_args": [
+                "test_crate::S"
+              ],
+              "label": "alloc",
+              "params": [
+                "self"
+              ],
+              "hi": {
+                "int": "1"
+              }
+            }
+          ],
           "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+            "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
             "line": 117,
             "col": 14
           },
@@ -1148,10 +1233,24 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "eq": [
+            {
+              "var": "v"
+            },
+            {
+              "var": "t"
+            }
+          ]
+        }
+      ],
+      "ret": "v",
       "site": {
         "file": "vstd/std_specs/smart_ptrs.rs",
         "line": 51,
@@ -1308,7 +1407,7 @@
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
         "line": 90,
         "col": 5
       },

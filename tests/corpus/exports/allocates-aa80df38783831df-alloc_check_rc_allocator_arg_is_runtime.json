@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.6",
+  "version": "2.7",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -115,43 +115,104 @@
         "dealloc": null
       },
       "terminates": true,
+      "inputs_exist": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
       "site": {
-        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_allocator_arg_is_runtime/test.rs",
+        "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_allocator_arg_is_runtime/test.rs",
         "line": 45,
         "col": 1
       },
       "body": {
-        "call": {
-          "callee": {
-            "fun": {
-              "id": "core::clone::Clone::clone",
-              "resolved": "core::option::impl&%6::clone"
+        "seq": [
+          {
+            "call": {
+              "callee": {
+                "fun": {
+                  "id": "core::clone::Clone::clone",
+                  "resolved": "core::option::impl&%6::clone"
+                }
+              },
+              "args": [
+                {
+                  "term": {
+                    "var": "o"
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::option::Option<Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>>"
+              ],
+              "resolved_typ_args": [
+                "Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "source"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "source"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
+              ],
+              "site": {
+                "file": "/home/user/verus/source/target-verus/release/test_inputs/allocates-aa80df38783831df-alloc_check_rc_allocator_arg_is_runtime/test.rs",
+                "line": 48,
+                "col": 5
+              },
+              "is_alloc_source": false
             }
           },
-          "args": [
-            {
-              "term": {
-                "var": "o"
-              }
+          {
+            "charge": {
+              "label": "rc_dup",
+              "amount": null,
+              "origin": "allocator"
             }
-          ],
-          "typ_args": [
-            "core::option::Option<Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>>"
-          ],
-          "resolved_typ_args": [
-            "Rc<u8, Rc<alloc::alloc::Global, test_crate::MyA>>"
-          ],
-          "site": {
-            "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_rc_allocator_arg_is_runtime/test.rs",
-            "line": 48,
-            "col": 5
           },
-          "is_alloc_source": false
-        }
+          {
+            "charge": {
+              "label": "rc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_dup",
+              "amount": null,
+              "origin": "allocator"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_drop",
+              "amount": null,
+              "origin": "allocator"
+            }
+          }
+        ]
       }
     }
   ],
@@ -514,10 +575,114 @@
         }
       },
       "terminates": true,
+      "returns": true,
       "unwind": {
         "kind": "may",
         "cond": null
       },
+      "ensures": [
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_none",
+                "args": [
+                  {
+                    "var": "opt"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_none",
+                "args": [
+                  {
+                    "var": "res"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "implies": [
+            {
+              "app": {
+                "fun": "vstd::std_specs::option::is_some",
+                "args": [
+                  {
+                    "var": "opt"
+                  }
+                ],
+                "typ_args": [
+                  "T"
+                ]
+              }
+            },
+            {
+              "and": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::option::is_some",
+                    "args": [
+                      {
+                        "var": "res"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                },
+                {
+                  "app": {
+                    "fun": "vstd::pervasive::cloned",
+                    "args": [
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::option::spec_unwrap",
+                          "args": [
+                            {
+                              "var": "opt"
+                            }
+                          ],
+                          "typ_args": [
+                            "T"
+                          ]
+                        }
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::option::spec_unwrap",
+                          "args": [
+                            {
+                              "var": "res"
+                            }
+                          ],
+                          "typ_args": [
+                            "T"
+                          ]
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "ret": "res",
       "site": {
         "file": "vstd/std_specs/option.rs",
         "line": 399,
@@ -533,9 +698,98 @@
       "drop_glue": []
     }
   ],
-  "spec_functions": [
+  "generic_spec_functions": [
+    {
+      "id": "vstd::pervasive::cloned",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "a",
+        "b"
+      ],
+      "body": {
+        "or": [
+          {
+            "app": {
+              "fun": "vstd::pervasive::strictly_cloned",
+              "args": [
+                {
+                  "var": "a"
+                },
+                {
+                  "var": "b"
+                }
+              ],
+              "typ_args": [
+                "T"
+              ]
+            }
+          },
+          {
+            "eq": [
+              {
+                "var": "a"
+              },
+              {
+                "var": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vstd::pervasive::strictly_cloned",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "a",
+        "b"
+      ],
+      "body": {
+        "opaque": {
+          "id": 2,
+          "free_vars": [
+            "a",
+            "b"
+          ],
+          "site": {
+            "file": "vstd/pervasive.rs",
+            "line": 447,
+            "col": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::is_none",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "app": {
+          "fun": "is_variant",
+          "args": [
+            {
+              "var": "option"
+            }
+          ],
+          "typ_args": [
+            "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
+          ]
+        }
+      }
+    },
     {
       "id": "vstd::std_specs::option::is_some",
+      "typ_params": [
+        "T"
+      ],
       "params": [
         "option"
       ],
@@ -552,6 +806,29 @@
               "Path(Path(core, [\"t%option\" :: \"t%Option\"]))::None"
             ]
           }
+        }
+      }
+    },
+    {
+      "id": "vstd::std_specs::option::spec_unwrap",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "option"
+      ],
+      "body": {
+        "app": {
+          "fun": "vstd::std_specs::option::OptionAdditionalFns::arrow_0",
+          "args": [
+            {
+              "var": "option"
+            }
+          ],
+          "typ_args": [
+            "core::option::Option<T>",
+            "T"
+          ]
         }
       }
     }
