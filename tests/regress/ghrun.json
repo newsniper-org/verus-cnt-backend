@@ -1,0 +1,298 @@
+{
+  "format": "verus-cnt-exchange",
+  "version": "2.6",
+  "producer": {
+    "tool": "verus",
+    "flags": [
+      "alloc-check"
+    ]
+  },
+  "crate": "ghrun",
+  "labels": [
+    {
+      "name": "alloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "dealloc",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "stack",
+      "algebra": "MaxPlus",
+      "kind": "max",
+      "lower": "forbidden",
+      "scope": "global"
+    },
+    {
+      "name": "rc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "rc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_dup",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    },
+    {
+      "name": "arc_drop",
+      "algebra": "Nat",
+      "kind": "additive",
+      "lower": "allowed",
+      "scope": "global"
+    }
+  ],
+  "functions": [
+    {
+      "id": "ghrun::D::drop",
+      "rust_path": "<ghrun::D as core::ops::drop::Drop>::drop",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "self",
+          "index": 0,
+          "mode": "exec",
+          "typ": "&mut ghrun::D",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "no_unwind",
+        "cond": null
+      },
+      "site": {
+        "file": "ghrun.rs",
+        "line": 7,
+        "col": 5
+      },
+      "body": {
+        "charge": {
+          "label": "rc_dup",
+          "amount": {
+            "int": "1"
+          },
+          "origin": "clone"
+        }
+      }
+    },
+    {
+      "id": "ghrun::f",
+      "rust_path": "ghrun::f",
+      "kind": "static",
+      "trait_method": null,
+      "mode": "exec",
+      "attrs": {
+        "fip": false,
+        "fip_strict": false,
+        "allocator_runtime": false,
+        "encapsulates_alloc": false,
+        "alloc_checked_crate": true,
+        "alloc_unmodeled_bounds": false,
+        "trusted_only": false,
+        "external_body": false
+      },
+      "params": [
+        {
+          "name": "s",
+          "index": 0,
+          "mode": "exec",
+          "typ": "ghrun::S",
+          "callable": false,
+          "grade": null
+        }
+      ],
+      "row": {
+        "closed": {
+          "alloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "dealloc": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": null
+          },
+          "rc_dup": {
+            "lo": {
+              "int": "0"
+            },
+            "hi": {
+              "int": "0"
+            }
+          }
+        },
+        "stack": {
+          "hi": null
+        },
+        "open_additive": [],
+        "open_max": [],
+        "residual": []
+      },
+      "may": {
+        "alloc": null,
+        "dealloc": null
+      },
+      "terminates": true,
+      "unwind": {
+        "kind": "may",
+        "cond": null
+      },
+      "site": {
+        "file": "ghrun.rs",
+        "line": 16,
+        "col": 1
+      },
+      "body": {
+        "seq": [
+          {
+            "charge": {
+              "label": "dealloc",
+              "amount": {
+                "app": {
+                  "fun": "vstd::alloc_check::drop_deallocations",
+                  "args": [
+                    {
+                      "var": "s"
+                    }
+                  ],
+                  "typ_args": [
+                    "ghrun::S"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "rc_dup",
+              "amount": null,
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "rc_drop",
+              "amount": {
+                "app": {
+                  "fun": "vstd::cnt::drop_rc_drops",
+                  "args": [
+                    {
+                      "var": "s"
+                    }
+                  ],
+                  "typ_args": [
+                    "ghrun::S"
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_dup",
+              "amount": null,
+              "origin": "implicit_drop"
+            }
+          },
+          {
+            "charge": {
+              "label": "arc_drop",
+              "amount": {
+                "app": {
+                  "fun": "vstd::cnt::drop_arc_drops",
+                  "args": [
+                    {
+                      "var": "s"
+                    }
+                  ],
+                  "typ_args": [
+                    "ghrun::S"
+                  ]
+                }
+              },
+              "origin": "implicit_drop"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "external_functions": [],
+  "closures": [],
+  "drop_types": [
+    {
+      "datatype": "ghrun::D",
+      "drop_glue": null
+    },
+    {
+      "datatype": "ghrun::S",
+      "drop_glue": null
+    }
+  ]
+}

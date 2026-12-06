@@ -21,3 +21,10 @@ guard is what keeps the verdict from being `proved`. `crates/cnt-check/tests/ver
   (`eat::h`, rc_drop, refuted).
 - `tp`: callers used a trait method declaration's Rc bound, which an impl breaks (`tp::g`,
   `tp::h`, rc_dup).
+- Review 4 (exports from the fixed exporter; on the old one, and the old checker, each listed
+  verdict was wrong): `m2run`, `flagrun`, `pm1`, `f4_conddrop` (an Rc dropped under a drop flag or
+  a variant condition), `f1_shortcircuit` (`&&`, `||`), `f2_guard` (match guards), `f3_letelse`
+  (`let .. else`), `f5_markers` (two markers of one label), `c12_rcalloc`, `c6_alloc`, `c9_arc`,
+  `alrun` (allocators that are not std's), `ghrun`, `ghrun2` (a `ghost` field with a `Drop`),
+  `bwrun` (`BufWriter<W>`'s drop calls `W::write`), `t2`, `t4`, `t13` (a trait method
+  declaration's bound used for an impl that does not keep it). `tok`: an impl that keeps it.

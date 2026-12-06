@@ -145,6 +145,9 @@ struct Checker<'a> {
     /// The functions and closures whose own rows for a label that Verus does not check (not in
     /// [`LABELS`]) the current verdict used: it holds only where theirs do
     used_rows: RefCell<BTreeSet<String>>,
+    /// While a call uses a trait method declaration's row for an impl or for any impl: the id
+    /// whose verdict that use relies on, noted instead of the declaration's (`note_row`)
+    note_as: RefCell<Option<String>>,
     /// Bounds on parameters that the current function's `requires` state (`x <= c`, ..)
     var_bounds: HashMap<String, (Option<i128>, Option<i128>)>,
     /// Linear facts `l >= 0` that the current function's `requires` state (its comparisons of
@@ -902,7 +905,8 @@ impl<'a> Checker<'a> {
     /// Record that the current verdict uses the row of `id` for `label`
     fn note_row(&self, id: &str, label: &str) {
         if !LABELS.contains(&label) {
-            self.used_rows.borrow_mut().insert(id.to_string());
+            let id = self.note_as.borrow().clone().unwrap_or_else(|| id.to_string());
+            self.used_rows.borrow_mut().insert(id);
         }
     }
 
@@ -1188,15 +1192,25 @@ impl<'a> Checker<'a> {
                     let has_hi = |f: &FunctionRec| {
                         row_terms(&f.row, label).is_some_and(|(_, hi)| hi.is_some())
                     };
-                    let rec = match (imp, decl) {
-                        (Some(i), Some(d)) if !has_hi(i) && has_hi(d) => Some((d, &c.typ_args)),
-                        (Some(i), _) => Some((i, &c.resolved_typ_args)),
-                        (None, d) => d.map(|d| (d, &c.typ_args)),
+                    // (the declaration's row holds of the impl where the impl is shown to keep
+                    // it, `inherit_id`; of any impl, where every impl is, `all_impls_id`; the
+                    // declaration's own verdict is of its default body only)
+                    let (rec, note_as) = match (imp, decl) {
+                        (Some(i), Some(d)) if !has_hi(i) && has_hi(d) => {
+                            (Some((d, &c.typ_args)), Some(inherit_id(i, &d.id, label)))
+                        }
+                        (Some(i), _) => (Some((i, &c.resolved_typ_args)), None),
+                        (None, Some(d)) if d.kind == "trait_method_decl" => {
+                            (Some((d, &c.typ_args)), Some(all_impls_id(&d.id)))
+                        }
+                        (None, d) => (d.map(|d| (d, &c.typ_args)), None),
                     };
                     match rec {
                         Some((rec, typs)) => {
                             self.cur_call_bounds = c.call_bounds.clone();
+                            *self.note_as.borrow_mut() = note_as;
                             let cost = self.call_fun(rec, &c.args, &c.arg_closures, typs, label);
+                            *self.note_as.borrow_mut() = None;
                             self.cur_call_bounds.clear();
                             cost
                         }
@@ -1734,6 +1748,7 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
         app_bounds: app_bounds(ex),
         cur: String::new(),
         used_rows: RefCell::new(BTreeSet::new()),
+        note_as: RefCell::new(None),
     };
     let mut out = Vec::new();
     let mut uses: HashMap<(String, String), BTreeSet<String>> = HashMap::new();
@@ -1770,6 +1785,11 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
                             ));
                         }
                         used.retain(|g| !externals.contains(g.as_str()));
+                        for g in used.iter().filter_map(|g| g.strip_suffix(ALL_IMPLS)) {
+                            checker.trusted.insert(format!(
+                                "{g}: its {l} bound, for the impls of other crates (not checked here)"
+                            ));
+                        }
                         if !used.is_empty() {
                             uses.insert((f.id.clone(), l.to_string()), used);
                         }
@@ -1790,8 +1810,118 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
             skipped,
         });
     }
-    rely_on_proved_rows(&mut out, &uses);
+    // each impl keeps its trait method declaration's bounds on the labels that Verus does not
+    // check: its body is checked against them, where it states no bound of its own as its own
+    // verdict, else as a separate one (`inherit_id`) that calls through the declaration rely on
+    let mut extra: Vec<FunctionResult> = Vec::new();
+    let mut impls_of: HashMap<String, Vec<(String, Vec<String>)>> = HashMap::new();
+    for f in ex.functions.iter() {
+        let Some(d_id) = &f.trait_method else { continue };
+        let Some(d) = checker.funs.get(d_id.as_str()).copied() else { continue };
+        let inherited: Vec<String> = d
+            .row
+            .closed
+            .keys()
+            .filter(|l| !LABELS.contains(&l.as_str()))
+            .cloned()
+            .collect();
+        impls_of.entry(d_id.clone()).or_default().push((f.id.clone(), inherited.clone()));
+        let Some(body) = &f.body else { continue };
+        if f.attrs.external_body || f.attrs.trusted_only {
+            continue;
+        }
+        // (the declaration's parameters are the impl's, by position)
+        let map: HashMap<&str, Term> = d
+            .params
+            .iter()
+            .zip(f.params.iter())
+            .map(|(a, b)| (a.name.as_str(), Term::Var(b.name.clone())))
+            .collect();
+        if d.params.len() != f.params.len() {
+            continue;
+        }
+        for l in inherited.iter() {
+            let iv = &d.row.closed[l];
+            let mut fi = f.clone();
+            fi.row.closed.insert(
+                l.clone(),
+                Interval { lo: subst(&iv.lo, &map), hi: iv.hi.as_ref().map(|h| subst(h, &map)) },
+            );
+            checker.trusted.clear();
+            checker.used_rows.borrow_mut().clear();
+            let verdict = checker.check_label(&fi, body, l);
+            let mut used = std::mem::take(&mut *checker.used_rows.borrow_mut());
+            for g in used.iter().filter(|g| externals.contains(g.as_str())) {
+                checker.trusted.insert(format!(
+                    "{g}: its {l} bound, stated by its crate and not checked here"
+                ));
+            }
+            used.retain(|g| !externals.contains(g.as_str()));
+            let id = inherit_id(f, d_id, l);
+            if !used.is_empty() {
+                uses.insert((id.clone(), l.clone()), used);
+            }
+            let r = LabelResult {
+                label: l.clone(),
+                verdict,
+                trusted: std::mem::take(&mut checker.trusted).into_iter().collect(),
+            };
+            if id == f.id {
+                if let Some(fr) = out.iter_mut().find(|r| r.id == f.id)
+                    && let Some(ls) = fr.labels.as_mut()
+                {
+                    ls.push(r);
+                }
+            } else {
+                extra.push(FunctionResult { id, labels: Some(vec![r]), skipped: None });
+            }
+        }
+    }
+    // a declaration's row holds of any impl where its default body (if any) and every impl
+    // here keep it
+    let mut all_impls: Vec<(String, String, Vec<(String, String)>)> = Vec::new();
+    for (g, _) in uses.iter().flat_map(|(_, us)| us.iter().filter_map(|u| u.strip_suffix(ALL_IMPLS)).map(|g| (g.to_string(), ()))) {
+        let Some(d) = checker.funs.get(g.as_str()).copied() else { continue };
+        for l in d.row.closed.keys().filter(|l| !LABELS.contains(&l.as_str())) {
+            let mut need: Vec<(String, String)> = Vec::new();
+            if ex.functions.iter().any(|f| f.id == g) && d.body.is_some() {
+                need.push((g.clone(), l.clone()));
+            }
+            for (i, _) in impls_of.get(&g).into_iter().flatten() {
+                let ir = checker.funs[i.as_str()];
+                need.push((inherit_id(ir, &g, l), l.clone()));
+            }
+            all_impls.push((all_impls_id(&g), l.clone(), need));
+        }
+    }
+    rely_on_proved_rows(&mut out, &mut extra, &all_impls, &uses);
+    // (listed too: `<impl>@<declaration>`, the impl's body against the declaration's bound)
+    out.extend(extra);
     out
+}
+
+const ALL_IMPLS: &str = "@all-impls";
+
+/// How a reason names the owner of a row that a verdict used (`note_row`)
+fn row_owner(g: &str) -> String {
+    if let Some(d) = g.strip_suffix(ALL_IMPLS) {
+        format!("`{d}` for every impl")
+    } else if let Some((i, d)) = g.split_once('@') {
+        format!("`{d}` for the impl `{i}`")
+    } else {
+        format!("`{g}`")
+    }
+}
+
+/// The id of the verdict that the impl `i` keeps its declaration `d`'s bound on `label`: its own
+/// verdict, where it states no bound on the label, else a separate one
+fn inherit_id(i: &FunctionRec, d: &str, label: &str) -> String {
+    if i.row.closed.contains_key(label) { format!("{}@{d}", i.id) } else { i.id.clone() }
+}
+
+/// The id of the verdict that every impl of the declaration `d` keeps its bound
+fn all_impls_id(d: &str) -> String {
+    format!("{d}{ALL_IMPLS}")
 }
 
 /// A verdict on a label that Verus does not check holds only where the rows of the callees that
@@ -1801,10 +1931,14 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
 /// proved stay proved, by induction on the run), and a `refuted` only where they all are.
 fn rely_on_proved_rows(
     out: &mut [FunctionResult],
+    extra: &mut [FunctionResult],
+    all_impls: &[(String, String, Vec<(String, String)>)],
     uses: &HashMap<(String, String), BTreeSet<String>>,
 ) {
-    let proved = |out: &[FunctionResult]| -> HashSet<(String, String)> {
-        out.iter()
+    let proved = |out: &[FunctionResult], extra: &[FunctionResult]| -> HashSet<(String, String)> {
+        let mut ok: HashSet<(String, String)> = out
+            .iter()
+            .chain(extra.iter())
             .flat_map(|f| {
                 f.labels
                     .iter()
@@ -1812,24 +1946,31 @@ fn rely_on_proved_rows(
                     .filter(|l| matches!(l.verdict, Verdict::Proved))
                     .map(|l| (f.id.clone(), l.label.clone()))
             })
-            .collect()
+            .collect();
+        for (id, l, need) in all_impls.iter() {
+            if need.iter().all(|n| ok.contains(n)) {
+                ok.insert((id.clone(), l.clone()));
+            }
+        }
+        ok
     };
     let unproved = |ok: &HashSet<(String, String)>, id: &str, label: &str| -> Option<String> {
         let used = uses.get(&(id.to_string(), label.to_string()))?;
         used.iter().find(|g| !ok.contains(&((*g).clone(), label.to_string()))).cloned()
     };
     loop {
-        let ok = proved(out);
+        let ok = proved(out, extra);
         let mut changed = false;
-        for f in out.iter_mut() {
+        for f in out.iter_mut().chain(extra.iter_mut()) {
             for l in f.labels.iter_mut().flatten() {
                 if matches!(l.verdict, Verdict::Proved)
                     && let Some(g) = unproved(&ok, &f.id, &l.label)
                 {
                     l.verdict = Verdict::Unknown {
                         reasons: vec![format!(
-                            "{}: it uses the declared bound of `{g}`, which is not proved",
-                            l.label
+                            "{}: it uses the declared bound of {}, which is not proved",
+                            l.label,
+                            row_owner(&g)
                         )],
                     };
                     changed = true;
@@ -1840,7 +1981,7 @@ fn rely_on_proved_rows(
             break;
         }
     }
-    let ok = proved(out);
+    let ok = proved(out, extra);
     for f in out.iter_mut() {
         for l in f.labels.iter_mut().flatten() {
             if matches!(l.verdict, Verdict::Refuted { .. })
@@ -1848,8 +1989,9 @@ fn rely_on_proved_rows(
             {
                 l.verdict = Verdict::Unknown {
                     reasons: vec![format!(
-                        "{}: refuted only if the declared bound of `{g}` holds, which is not proved",
-                        l.label
+                        "{}: refuted only if the declared bound of {} holds, which is not proved",
+                        l.label,
+                        row_owner(&g)
                     )],
                 };
             }

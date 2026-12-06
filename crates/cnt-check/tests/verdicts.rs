@@ -1236,6 +1236,39 @@ fn regressions_are_not_proved() {
         ("eat", "eat::h", "rc_drop", false),
         ("tp", "tp::g", "rc_dup", true),
         ("tp", "tp::h", "rc_dup", true),
+        ("m2run", "m2run::m2", "rc_drop", true),
+        ("m2run", "m2run::m2b", "rc_drop", false),
+        ("flagrun", "flagrun::p", "rc_drop", true),
+        ("flagrun", "flagrun::q5", "rc_drop", false),
+        ("pm1", "pm1::m2", "rc_drop", true),
+        ("pm1", "pm1::m3", "rc_drop", true),
+        ("f1_shortcircuit", "f1_shortcircuit::sc_and", "rc_dup", true),
+        ("f1_shortcircuit", "f1_shortcircuit::sc_or", "rc_dup", true),
+        ("f1_shortcircuit", "f1_shortcircuit::sc_never", "rc_dup", false),
+        ("f2_guard", "f2_guard::guard", "rc_dup", true),
+        ("f2_guard", "f2_guard::guard_always", "rc_dup", false),
+        ("f3_letelse", "f3_letelse::let_else", "rc_dup", true),
+        ("f3_letelse", "f3_letelse::let_else2", "rc_dup", true),
+        ("f3_letelse", "f3_letelse::let_else_ref", "rc_dup", false),
+        ("f4_conddrop", "f4_conddrop::cond_move", "rc_drop", true),
+        ("f4_conddrop", "f4_conddrop::reassign_cond", "rc_drop", true),
+        ("f4_conddrop", "f4_conddrop::moved_x", "rc_drop", false),
+        ("f5_markers", "f5_markers::exactly_one", "rc_dup", true),
+        ("f5_markers", "f5_markers::contradicting", "rc_dup", true),
+        ("c12_rcalloc", "c12_rcalloc::f", "rc_dup", false),
+        ("c12_rcalloc", "c12_rcalloc::h", "rc_dup", true),
+        ("ghrun", "ghrun::f", "rc_dup", true),
+        ("ghrun2", "ghrun2::f", "rc_dup", true),
+        ("bwrun", "bwrun::f", "rc_dup", true),
+        ("alrun", "alrun::f", "rc_dup", true),
+        ("c6_alloc", "c6_alloc::f", "rc_dup", false),
+        ("c9_arc", "c9_arc::f", "arc_dup", false),
+        ("t2", "t2::direct", "rc_dup", true),
+        ("t2", "t2::gen", "rc_dup", true),
+        ("t2", "t2::inst", "rc_dup", true),
+        ("t4", "t4::direct", "rc_dup", false),
+        ("t13", "t13::gen", "rc_dup", true),
+        ("t13", "t13::inst", "rc_dup", true),
     ] {
         let text = std::fs::read_to_string(format!("{dir}/{file}.json")).unwrap();
         let ex = read(&text).unwrap();
@@ -1254,4 +1287,22 @@ fn regressions_are_not_proved() {
         };
         assert!(!wrong, "{file}: {id} {label}: {:?}", l.verdict);
     }
+}
+
+/// An impl that keeps its trait method declaration's Rc bound (checked against it, as it states
+/// none of its own) lets the declaration's bound stand for it, by name and for any impl (the
+/// impls of other crates trusted, and listed)
+#[test]
+fn impls_keep_declared_bounds() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/regress/tok.json");
+    let ex = read(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let r = check(&ex);
+    for id in ["tok::S::m", "tok::direct", "tok::gen"] {
+        let f = r.iter().find(|f| f.id == id).unwrap_or_else(|| panic!("no {id}"));
+        let l = f.labels.iter().flatten().find(|l| l.label == "rc_dup").unwrap();
+        assert!(matches!(l.verdict, Verdict::Proved), "{id}: {:?}", l.verdict);
+    }
+    let g = r.iter().find(|f| f.id == "tok::gen").unwrap();
+    let l = g.labels.iter().flatten().find(|l| l.label == "rc_dup").unwrap();
+    assert!(l.trusted.iter().any(|t| t.contains("other crates")), "{:?}", l.trusted);
 }
