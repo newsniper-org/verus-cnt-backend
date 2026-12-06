@@ -163,6 +163,9 @@ struct Checker<'a> {
     closures: HashMap<&'a str, &'a cnt_exchange::ClosureRec>,
 }
 
+/// At most how many linear facts `implied_nonneg` combines (in pairs)
+const MAX_FACTS: usize = 64;
+
 /// What a call needs of its callee (a function's record or a closure's)
 struct CalleeRow<'r> {
     id: &'r str,
@@ -557,30 +560,48 @@ impl<'a> Checker<'a> {
         if self.nonneg(q) {
             return true;
         }
-        let by = |f: &Lin| q.sub(f).is_some_and(|r| self.nonneg(&r));
-        if self.lin_facts.iter().any(by) {
-            return true;
-        }
-        if self.in_facts.get() {
-            return false;
-        }
-        let env: Vec<(Term, bool)> = self
-            .env
-            .iter()
-            .filter_map(|(k, v)| serde_json::from_str::<Term>(k).ok().map(|t| (t, *v)))
-            .collect();
-        if env
-            .iter()
-            .any(|(t, v)| self.comparison_facts(t, *v).iter().any(by))
-        {
-            return true;
-        }
-        // (the broadcast axioms at the applications in `q`: `len(view(v)) <= cap(v)`)
-        q.atoms.keys().any(|a| {
-            self.axiom_instances(a)
+        // the facts: the requires', the current case's comparisons (not while they are being
+        // read), and the broadcast axioms at the applications in `q` and in those facts
+        let mut facts: Vec<Lin> = self.lin_facts.clone();
+        if !self.in_facts.get() {
+            let env: Vec<(Term, bool)> = self
+                .env
                 .iter()
-                .any(|f| self.comparison_facts(f, true).iter().any(by))
-        })
+                .filter_map(|(k, v)| serde_json::from_str::<Term>(k).ok().map(|t| (t, *v)))
+                .collect();
+            for (t, v) in env.iter() {
+                facts.extend(self.comparison_facts(t, *v));
+            }
+        }
+        let mut atoms: BTreeSet<&Atom> = q.atoms.keys().collect();
+        for f in facts.iter() {
+            atoms.extend(f.atoms.keys());
+        }
+        let mut axiom_facts: Vec<Lin> = Vec::new();
+        for a in atoms {
+            for t in self.axiom_instances(a) {
+                axiom_facts.extend(self.comparison_facts(&t, true));
+            }
+        }
+        facts.extend(axiom_facts);
+        facts.sort();
+        facts.dedup();
+        if facts.len() > MAX_FACTS {
+            facts.truncate(MAX_FACTS);
+        }
+        // `q` is `f + (something not negative)`, or `f1 + f2 + (..)`
+        for (i, f) in facts.iter().enumerate() {
+            let Some(r) = q.sub(f) else { continue };
+            if self.nonneg(&r) {
+                return true;
+            }
+            for g in facts[i + 1..].iter() {
+                if r.sub(g).is_some_and(|r2| self.nonneg(&r2)) {
+                    return true;
+                }
+            }
+        }
+        false
     }
 
     /// The facts of the broadcast axioms whose trigger the application `a` matches
