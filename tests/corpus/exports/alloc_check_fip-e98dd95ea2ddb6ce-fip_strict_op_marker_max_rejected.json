@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -159,6 +159,36 @@
           ],
           "typ_args": [
             "T"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::Ord::max",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::max",
+              "typ_args": [
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_op_marker_max_rejected/test.rs",

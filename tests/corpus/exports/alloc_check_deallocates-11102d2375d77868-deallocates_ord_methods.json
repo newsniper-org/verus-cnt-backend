@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -676,6 +676,36 @@
                   "hi": {
                     "int": "0"
                   }
+                },
+                {
+                  "fun": "core::cmp::PartialOrd::lt",
+                  "typ_args": [
+                    "char",
+                    "char"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a0",
+                    "a1"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::cmp::PartialOrd::lt",
+                  "typ_args": [
+                    "char",
+                    "char"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "a0",
+                    "a1"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
                 }
               ],
               "site": {
@@ -810,18 +840,28 @@
           }
         },
         {
-          "opaque": {
-            "id": 0,
-            "free_vars": [
-              "max",
-              "min"
-            ],
-            "site": {
-              "file": "vstd/std_specs/cmp.rs",
-              "line": 176,
-              "col": 13
+          "ite": [
+            {
+              "opaque": {
+                "id": 0,
+                "free_vars": [
+                  "max",
+                  "min"
+                ],
+                "site": {
+                  "file": "vstd/std_specs/cmp.rs",
+                  "line": 176,
+                  "col": 13
+                }
+              }
+            },
+            {
+              "bool": true
+            },
+            {
+              "bool": false
             }
-          }
+          ]
         }
       ],
       "site": {

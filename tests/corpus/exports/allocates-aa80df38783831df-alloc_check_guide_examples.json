@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1301,17 +1301,7 @@
                               "fun": "vstd::view::View::view",
                               "args": [
                                 {
-                                  "opaque": {
-                                    "id": 7,
-                                    "free_vars": [
-                                      "v"
-                                    ],
-                                    "site": {
-                                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                                      "line": 38,
-                                      "col": 18
-                                    }
-                                  }
+                                  "var": "v"
                                 }
                               ],
                               "typ_args": [
@@ -1334,17 +1324,7 @@
                         "fun": "vstd::std_specs::vec::spec_vec_capacity",
                         "args": [
                           {
-                            "opaque": {
-                              "id": 8,
-                              "free_vars": [
-                                "v"
-                              ],
-                              "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                                "line": 38,
-                                "col": 76
-                              }
-                            }
+                            "var": "v"
                           }
                         ],
                         "typ_args": [
@@ -1407,17 +1387,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 9,
-                  "free_vars": [
-                    "v"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                    "line": 40,
-                    "col": 5
-                  }
-                }
+                "var": "v"
               }
             },
             {
@@ -1492,17 +1462,7 @@
                               "fun": "vstd::view::View::view",
                               "args": [
                                 {
-                                  "opaque": {
-                                    "id": 10,
-                                    "free_vars": [
-                                      "v"
-                                    ],
-                                    "site": {
-                                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                                      "line": 123,
-                                      "col": 18
-                                    }
-                                  }
+                                  "var": "v"
                                 }
                               ],
                               "typ_args": [
@@ -1525,17 +1485,7 @@
                         "fun": "vstd::std_specs::vec::spec_vec_capacity",
                         "args": [
                           {
-                            "opaque": {
-                              "id": 11,
-                              "free_vars": [
-                                "v"
-                              ],
-                              "site": {
-                                "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                                "line": 123,
-                                "col": 54
-                              }
-                            }
+                            "var": "v"
                           }
                         ],
                         "typ_args": [
@@ -1598,17 +1548,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 12,
-                  "free_vars": [
-                    "v"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                    "line": 125,
-                    "col": 5
-                  }
-                }
+                "var": "v"
               }
             },
             {
@@ -1703,17 +1643,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 13,
-                            "free_vars": [
-                              "v"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                              "line": 139,
-                              "col": 9
-                            }
-                          }
+                          "var": "v"
                         }
                       ],
                       "typ_args": [
@@ -1736,17 +1666,7 @@
                 "fun": "vstd::std_specs::vec::spec_vec_capacity",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 14,
-                      "free_vars": [
-                        "v"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                        "line": 139,
-                        "col": 44
-                      }
-                    }
+                    "var": "v"
                   }
                 ],
                 "typ_args": [
@@ -1778,17 +1698,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 15,
-                  "free_vars": [
-                    "v"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_guide_examples/test.rs",
-                    "line": 141,
-                    "col": 5
-                  }
-                }
+                "var": "v"
               }
             },
             {
@@ -1947,7 +1857,7 @@
                     "lt": [
                       {
                         "opaque": {
-                          "id": 16,
+                          "id": 7,
                           "free_vars": [
                             "x"
                           ],
@@ -1967,7 +1877,7 @@
                     "lt": [
                       {
                         "opaque": {
-                          "id": 17,
+                          "id": 8,
                           "free_vars": [
                             "y"
                           ],
@@ -2068,7 +1978,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 18,
+                      "id": 9,
                       "free_vars": [
                         "half"
                       ],
@@ -2332,17 +2242,7 @@
                 "fun": "vstd::std_specs::vec::vec_reserve_cost",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 19,
-                      "free_vars": [
-                        "vec"
-                      ],
-                      "site": {
-                        "file": "vstd/std_specs/vec.rs",
-                        "line": 370,
-                        "col": 26
-                      }
-                    }
+                    "var": "vec"
                   },
                   {
                     "int": "1"
@@ -2366,17 +2266,7 @@
                     "fun": "vstd::std_specs::vec::vec_regrows",
                     "args": [
                       {
-                        "opaque": {
-                          "id": 20,
-                          "free_vars": [
-                            "vec"
-                          ],
-                          "site": {
-                            "file": "vstd/std_specs/vec.rs",
-                            "line": 374,
-                            "col": 25
-                          }
-                        }
+                        "var": "vec"
                       },
                       {
                         "int": "1"
@@ -2412,17 +2302,7 @@
             "fun": "vstd::std_specs::vec::vec_regrows",
             "args": [
               {
-                "opaque": {
-                  "id": 21,
-                  "free_vars": [
-                    "vec"
-                  ],
-                  "site": {
-                    "file": "vstd/std_specs/vec.rs",
-                    "line": 374,
-                    "col": 25
-                  }
-                }
+                "var": "vec"
               },
               {
                 "int": "1"
@@ -2715,7 +2595,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 22,
+                      "id": 10,
                       "free_vars": [
                         "self"
                       ],
@@ -2747,7 +2627,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 23,
+                      "id": 11,
                       "free_vars": [
                         "self"
                       ],
@@ -2790,7 +2670,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 25,
+                      "id": 12,
                       "free_vars": [
                         "self"
                       ],
@@ -2825,17 +2705,7 @@
             "fun": "vstd::std_specs::iter::impl&%12::wf",
             "args": [
               {
-                "opaque": {
-                  "id": 24,
-                  "free_vars": [
-                    "self"
-                  ],
-                  "site": {
-                    "file": "vstd/std_specs/iter.rs",
-                    "line": 1394,
-                    "col": 13
-                  }
-                }
+                "var": "self"
               }
             ],
             "typ_args": [
@@ -2922,7 +2792,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 33,
+          "id": 20,
           "free_vars": [
             "self"
           ],
@@ -2976,7 +2846,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 32,
+          "id": 19,
           "free_vars": [
             "i",
             "pred",
@@ -3004,7 +2874,7 @@
             "and": [
               {
                 "opaque": {
-                  "id": 26,
+                  "id": 13,
                   "free_vars": [
                     "self"
                   ],
@@ -3038,7 +2908,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 27,
+                        "id": 14,
                         "free_vars": [
                           "self"
                         ],
@@ -3067,7 +2937,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 28,
+                                    "id": 15,
                                     "free_vars": [
                                       "self"
                                     ],
@@ -3105,7 +2975,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 29,
+                          "id": 16,
                           "free_vars": [
                             "i",
                             "self"
@@ -3133,7 +3003,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 30,
+                                        "id": 17,
                                         "free_vars": [
                                           "self"
                                         ],
@@ -3171,7 +3041,7 @@
                         },
                         {
                           "opaque": {
-                            "id": 31,
+                            "id": 18,
                             "free_vars": [
                               "p"
                             ],
@@ -3412,6 +3282,85 @@
           },
           {
             "int": "1"
+          }
+        ]
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_capacity",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_capacity",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "le": [
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_capacity",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
           }
         ]
       }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -219,6 +219,36 @@
             "T",
             "U"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",
             "line": 52,
@@ -349,6 +379,36 @@
               "typ_args": [
                 "test_crate::A",
                 "test_crate::C"
+              ],
+              "call_bounds": [
+                {
+                  "fun": "core::convert::Into::into",
+                  "typ_args": [
+                    "test_crate::A",
+                    "test_crate::C"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::convert::Into::into",
+                  "typ_args": [
+                    "test_crate::A",
+                    "test_crate::C"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_into_markers_on_direct_into_impl/test.rs",

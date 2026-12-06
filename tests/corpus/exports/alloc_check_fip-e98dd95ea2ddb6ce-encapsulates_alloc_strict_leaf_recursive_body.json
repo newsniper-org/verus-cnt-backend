@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -225,17 +225,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [
-                    "p"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-encapsulates_alloc_strict_leaf_recursive_body/test.rs",
-                    "line": 41,
-                    "col": 26
-                  }
-                }
+                "var": "p"
               }
             },
             {

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -105,17 +105,7 @@
                 "fun": "test_crate::cost",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [
-                        "f"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_bound_depends_on_formatter/test.rs",
-                        "line": 37,
-                        "col": 24
-                      }
-                    }
+                    "var": "f"
                   }
                 ],
                 "bound": {

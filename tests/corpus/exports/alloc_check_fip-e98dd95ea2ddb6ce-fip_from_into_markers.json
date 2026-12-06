@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -233,6 +233,34 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
@@ -337,6 +365,78 @@
             "T",
             "U"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "v"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 56,
@@ -435,6 +535,36 @@
             "T",
             "U"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 66,
@@ -532,6 +662,36 @@
           "typ_args": [
             "T",
             "U"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -635,6 +795,78 @@
             "T",
             "U"
           ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "v"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
             "line": 71,
@@ -734,6 +966,50 @@
           "resolved_typ_args": [
             "T",
             "U"
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::convert::Into::into",
+              "typ_args": [
+                "T",
+                "U"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::convert::From::from",
+              "typ_args": [
+                "U",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "v"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_from_into_markers/test.rs",
@@ -1419,17 +1695,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 1,
-                "free_vars": [
-                  "a"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/convert.rs",
-                  "line": 76,
-                  "col": 9
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -1439,28 +1705,36 @@
             "hi": {
               "ite": [
                 {
-                  "opaque": {
-                    "id": 2,
-                    "free_vars": [
-                      "a"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/convert.rs",
-                      "line": 78,
-                      "col": 61
+                  "call_bound": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "var": "a"
+                        }
+                      ],
+                      "typ_args": [
+                        "U",
+                        "T"
+                      ]
                     }
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 3,
-                    "free_vars": [
-                      "a"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/convert.rs",
-                      "line": 78,
-                      "col": 26
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "var": "a"
+                        }
+                      ],
+                      "typ_args": [
+                        "U",
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -1474,22 +1748,95 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::convert::From::from",
+              "args": [
+                {
+                  "var": "a"
+                }
+              ],
+              "typ_args": [
+                "U",
+                "T"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "call_bound": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "var": "a"
+                        }
+                      ],
+                      "typ_args": [
+                        "U",
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "var": "a"
+                        }
+                      ],
+                      "typ_args": [
+                        "U",
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
         "dealloc": {
-          "opaque": {
-            "id": 4,
-            "free_vars": [
-              "a"
-            ],
-            "site": {
-              "file": "vstd/std_specs/convert.rs",
-              "line": 78,
-              "col": 61
+          "call_bound": {
+            "label": "dealloc",
+            "row": {
+              "param": "fn:core::convert::From::from",
+              "args": [
+                {
+                  "var": "a"
+                }
+              ],
+              "typ_args": [
+                "U",
+                "T"
+              ]
             }
           }
         }

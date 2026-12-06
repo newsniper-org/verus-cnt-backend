@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -295,17 +295,7 @@
                 "fun": "vstd::std_specs::iter::iter_next_cost",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "self"
-                      ],
-                      "site": {
-                        "file": "vstd/std_specs/iter.rs",
-                        "line": 126,
-                        "col": 35
-                      }
-                    }
+                    "var": "self"
                   }
                 ],
                 "typ_args": [
@@ -327,17 +317,7 @@
                 "fun": "vstd::std_specs::iter::iter_next_deallocations",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 2,
-                      "free_vars": [
-                        "self"
-                      ],
-                      "site": {
-                        "file": "vstd/std_specs/iter.rs",
-                        "line": 127,
-                        "col": 46
-                      }
-                    }
+                    "var": "self"
                   }
                 ],
                 "typ_args": [
@@ -370,17 +350,7 @@
                 "fun": "vstd::std_specs::iter::iter_next_deallocations",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 3,
-                      "free_vars": [
-                        "self"
-                      ],
-                      "site": {
-                        "file": "vstd/std_specs/iter.rs",
-                        "line": 127,
-                        "col": 46
-                      }
-                    }
+                    "var": "self"
                   }
                 ],
                 "typ_args": [

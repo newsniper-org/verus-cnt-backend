@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -385,17 +385,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 2,
-                  "free_vars": [
-                    "v"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_call_runs_destructor/test.rs",
-                    "line": 59,
-                    "col": 5
-                  }
-                }
+                "var": "v"
               }
             }
           ],
@@ -488,17 +478,7 @@
                                   "fun": "vstd::view::View::view",
                                   "args": [
                                     {
-                                      "opaque": {
-                                        "id": 3,
-                                        "free_vars": [
-                                          "vec"
-                                        ],
-                                        "site": {
-                                          "file": "vstd/std_specs/vec.rs",
-                                          "line": 549,
-                                          "col": 13
-                                        }
-                                      }
+                                      "var": "vec"
                                     }
                                   ],
                                   "typ_args": [
@@ -538,17 +518,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 4,
-                                "free_vars": [
-                                  "vec"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/vec.rs",
-                                  "line": 548,
-                                  "col": 63
-                                }
-                              }
+                              "var": "vec"
                             }
                           ],
                           "typ_args": [
@@ -598,17 +568,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 5,
-                                "free_vars": [
-                                  "vec"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/vec.rs",
-                                  "line": 549,
-                                  "col": 13
-                                }
-                              }
+                              "var": "vec"
                             }
                           ],
                           "typ_args": [

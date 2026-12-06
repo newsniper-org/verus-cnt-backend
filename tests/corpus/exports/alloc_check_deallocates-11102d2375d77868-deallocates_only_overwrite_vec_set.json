@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -143,17 +143,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 0,
-                            "free_vars": [
-                              "v"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
-                              "line": 30,
-                              "col": 42
-                            }
-                          }
+                          "var": "v"
                         }
                       ],
                       "typ_args": [
@@ -218,17 +208,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "v"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
-                        "line": 31,
-                        "col": 5
-                      }
-                    }
+                    "var": "v"
                   }
                 },
                 {
@@ -239,7 +219,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 0,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_vec_set/test.rs",
@@ -430,17 +410,7 @@
                             "fun": "vstd::view::View::view",
                             "args": [
                               {
-                                "opaque": {
-                                  "id": 3,
-                                  "free_vars": [
-                                    "self"
-                                  ],
-                                  "site": {
-                                    "file": "vstd/pervasive.rs",
-                                    "line": 418,
-                                    "col": 52
-                                  }
-                                }
+                                "var": "self"
                               }
                             ],
                             "typ_args": [
@@ -496,17 +466,7 @@
                             "fun": "vstd::view::View::view",
                             "args": [
                               {
-                                "opaque": {
-                                  "id": 5,
-                                  "free_vars": [
-                                    "self"
-                                  ],
-                                  "site": {
-                                    "file": "vstd/pervasive.rs",
-                                    "line": 418,
-                                    "col": 52
-                                  }
-                                }
+                                "var": "self"
                               }
                             ],
                             "typ_args": [
@@ -552,17 +512,7 @@
                 "fun": "vstd::std_specs::vec::spec_vec_len",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 4,
-                      "free_vars": [
-                        "self"
-                      ],
-                      "site": {
-                        "file": "vstd/pervasive.rs",
-                        "line": 412,
-                        "col": 17
-                      }
-                    }
+                    "var": "self"
                   }
                 ],
                 "typ_args": [
@@ -613,6 +563,85 @@
             "A"
           ]
         }
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
       }
     }
   ]

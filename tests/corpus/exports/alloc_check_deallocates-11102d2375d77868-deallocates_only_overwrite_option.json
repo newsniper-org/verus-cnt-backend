@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -136,7 +136,31 @@
       "body": {
         "charge": {
           "label": "dealloc",
-          "amount": null,
+          "amount": {
+            "app": {
+              "fun": "vstd::alloc_check::drop_deallocations",
+              "args": [
+                {
+                  "opaque": {
+                    "id": 0,
+                    "free_vars": [],
+                    "site": {
+                      "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_option/test.rs",
+                      "line": 30,
+                      "col": 52
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "core::option::Option<Box<u64, alloc::alloc::Global>>"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "1"
+              }
+            }
+          },
           "origin": "assign_drop"
         }
       }

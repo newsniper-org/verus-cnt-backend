@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -388,24 +388,7 @@
               "int": "0"
             },
             "hi": {
-              "mul": [
-                {
-                  "int": "2"
-                },
-                {
-                  "opaque": {
-                    "id": 0,
-                    "free_vars": [
-                      "self"
-                    ],
-                    "site": {
-                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
-                      "line": 91,
-                      "col": 23
-                    }
-                  }
-                }
-              ]
+              "int": "0"
             }
           },
           "dealloc": {
@@ -418,7 +401,30 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:test_crate::Tr::req",
+              "args": [
+                {
+                  "var": "self"
+                }
+              ],
+              "typ_args": [
+                "Self%"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "2"
+              }
+            }
+          }
+        ],
         "open_max": [],
         "residual": []
       },
@@ -529,17 +535,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 1,
-                "free_vars": [
-                  "x"
-                ],
-                "site": {
-                  "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
-                  "line": 64,
-                  "col": 15
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -552,7 +548,30 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::clone::Clone::clone",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ],
+              "typ_args": [
+                "T"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
         "residual": []
       },
@@ -1239,24 +1258,7 @@
               "int": "0"
             },
             "hi": {
-              "mul": [
-                {
-                  "int": "2"
-                },
-                {
-                  "opaque": {
-                    "id": 2,
-                    "free_vars": [
-                      "self"
-                    ],
-                    "site": {
-                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_call_allocates_generic_and_default/test.rs",
-                      "line": 91,
-                      "col": 23
-                    }
-                  }
-                }
-              ]
+              "int": "0"
             }
           },
           "dealloc": {
@@ -1269,7 +1271,30 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:test_crate::Tr::req",
+              "args": [
+                {
+                  "var": "self"
+                }
+              ],
+              "typ_args": [
+                "test_crate::S"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "2"
+              }
+            }
+          }
+        ],
         "open_max": [],
         "residual": []
       },

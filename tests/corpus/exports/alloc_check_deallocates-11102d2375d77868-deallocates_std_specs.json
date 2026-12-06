@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -426,23 +426,13 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 3,
-                  "free_vars": [
-                    "s"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
-                    "line": 47,
-                    "col": 45
-                  }
-                }
+                "var": "s"
               }
             },
             {
               "term": {
                 "opaque": {
-                  "id": 4,
+                  "id": 3,
                   "free_vars": [],
                   "site": {
                     "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
@@ -748,7 +738,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 4,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_std_specs/test.rs",
@@ -1121,18 +1111,52 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 6,
-                "free_vars": [
-                  "option",
-                  "x"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/option.rs",
-                  "line": 610,
-                  "col": 9
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 5,
+                    "free_vars": [
+                      "option",
+                      "x"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/option.rs",
+                      "line": 610,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "app": {
+                    "fun": "vstd::alloc_check::drop_deallocations",
+                    "args": [
+                      {
+                        "opaque": {
+                          "id": 6,
+                          "free_vars": [
+                            "x"
+                          ],
+                          "site": {
+                            "file": "vstd/std_specs/option.rs",
+                            "line": 611,
+                            "col": 70
+                          }
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
                 }
-              }
+              ]
             }
           }
         },
@@ -1151,18 +1175,52 @@
               "int": "0"
             },
             {
-              "opaque": {
-                "id": 7,
-                "free_vars": [
-                  "option",
-                  "x"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/option.rs",
-                  "line": 610,
-                  "col": 9
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 7,
+                    "free_vars": [
+                      "option",
+                      "x"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/option.rs",
+                      "line": 610,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "app": {
+                    "fun": "vstd::alloc_check::drop_deallocations",
+                    "args": [
+                      {
+                        "opaque": {
+                          "id": 8,
+                          "free_vars": [
+                            "x"
+                          ],
+                          "site": {
+                            "file": "vstd/std_specs/option.rs",
+                            "line": 611,
+                            "col": 70
+                          }
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ],
+                    "bound": {
+                      "lo": "0",
+                      "hi": null
+                    }
+                  }
+                },
+                {
+                  "int": "0"
                 }
-              }
+              ]
             }
           ]
         }
@@ -1422,7 +1480,7 @@
               },
               {
                 "opaque": {
-                  "id": 8,
+                  "id": 9,
                   "free_vars": [],
                   "site": {
                     "file": "vstd/std_specs/atomic.rs",
@@ -1442,7 +1500,7 @@
               },
               {
                 "opaque": {
-                  "id": 9,
+                  "id": 10,
                   "free_vars": [],
                   "site": {
                     "file": "vstd/std_specs/atomic.rs",
@@ -1557,7 +1615,7 @@
               },
               {
                 "opaque": {
-                  "id": 10,
+                  "id": 11,
                   "free_vars": [],
                   "site": {
                     "file": "vstd/std_specs/atomic.rs",
@@ -1577,7 +1635,7 @@
               },
               {
                 "opaque": {
-                  "id": 11,
+                  "id": 12,
                   "free_vars": [],
                   "site": {
                     "file": "vstd/std_specs/atomic.rs",

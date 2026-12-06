@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -415,6 +415,18 @@
           "typ_args": [
             "u64",
             "&test_crate::OneSlot"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::layout::size_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "8",
+                "hi": "8"
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/alloc_check_custom_allocator-b07897e7b5107137-one_slot_allocator_frees_no_cheating/test.rs",

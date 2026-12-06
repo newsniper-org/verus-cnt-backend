@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1432,6 +1432,7 @@
                   }
                 }
               ],
+              "closure": "test_crate::in_closure@<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs:92:13",
               "site": {
                 "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
                 "line": 93,
@@ -2818,17 +2819,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 53,
-                            "free_vars": [
-                              "v"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_match_scrutinee_2024/test.rs",
-                              "line": 79,
-                              "col": 14
-                            }
-                          }
+                          "var": "v"
                         }
                       ],
                       "typ_args": [
@@ -2886,7 +2877,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 54,
+                          "id": 53,
                           "free_vars": [
                             "v"
                           ],
@@ -2932,7 +2923,7 @@
                                 {
                                   "term": {
                                     "opaque": {
-                                      "id": 55,
+                                      "id": 54,
                                       "free_vars": [
                                         "x"
                                       ],
@@ -2967,7 +2958,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 56,
+                                            "id": 55,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -3017,7 +3008,7 @@
                                         "args": [
                                           {
                                             "opaque": {
-                                              "id": 57,
+                                              "id": 56,
                                               "free_vars": [
                                                 "tmp"
                                               ],
@@ -3041,7 +3032,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 58,
+                                            "id": 57,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -3082,7 +3073,7 @@
                                         "args": [
                                           {
                                             "opaque": {
-                                              "id": 59,
+                                              "id": 58,
                                               "free_vars": [
                                                 "tmp"
                                               ],
@@ -3106,7 +3097,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 60,
+                                            "id": 59,
                                             "free_vars": [
                                               "tmp"
                                             ],

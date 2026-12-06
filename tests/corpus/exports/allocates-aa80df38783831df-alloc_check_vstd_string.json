@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -145,17 +145,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [
-                        "s"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
-                        "line": 55,
-                        "col": 5
-                      }
-                    }
+                    "var": "s"
                   }
                 },
                 {
@@ -184,7 +174,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 0,
                       "free_vars": [
                         "s"
                       ],
@@ -199,7 +189,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
@@ -306,17 +296,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 3,
-                      "free_vars": [
-                        "s"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
-                        "line": 35,
-                        "col": 5
-                      }
-                    }
+                    "var": "s"
                   }
                 },
                 {
@@ -345,7 +325,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 2,
                       "free_vars": [
                         "s"
                       ],
@@ -360,7 +340,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 3,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_string/test.rs",
@@ -391,7 +371,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 4,
                       "free_vars": [
                         "s"
                       ],
@@ -424,7 +404,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 5,
                       "free_vars": [
                         "s"
                       ],
@@ -457,7 +437,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 6,
                       "free_vars": [
                         "s"
                       ],

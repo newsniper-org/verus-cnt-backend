@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -317,17 +317,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 2,
-                      "free_vars": [
-                        "m"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
-                        "line": 35,
-                        "col": 13
-                      }
-                    }
+                    "var": "m"
                   }
                 },
                 {
@@ -379,17 +369,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 3,
-                      "free_vars": [
-                        "s"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
-                        "line": 36,
-                        "col": 13
-                      }
-                    }
+                    "var": "s"
                   }
                 },
                 {
@@ -436,7 +416,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 2,
                       "free_vars": [
                         "m"
                       ],
@@ -451,7 +431,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 3,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -513,7 +493,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 4,
                       "free_vars": [
                         "s"
                       ],
@@ -528,7 +508,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 5,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
@@ -657,17 +637,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 8,
-                      "free_vars": [
-                        "m"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_hashmap/test.rs",
-                        "line": 49,
-                        "col": 13
-                      }
-                    }
+                    "var": "m"
                   }
                 },
                 {
@@ -720,7 +690,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 6,
                       "free_vars": [
                         "m"
                       ],
@@ -1141,17 +1111,7 @@
                     "fun": "vstd::std_specs::hash::hash_ops_cost",
                     "args": [
                       {
-                        "opaque": {
-                          "id": 10,
-                          "free_vars": [
-                            "m"
-                          ],
-                          "site": {
-                            "file": "vstd/std_specs/hash.rs",
-                            "line": 946,
-                            "col": 31
-                          }
-                        }
+                        "var": "m"
                       },
                       {
                         "var": "k"
@@ -1365,17 +1325,7 @@
                     "fun": "vstd::std_specs::hash::hash_ops_cost",
                     "args": [
                       {
-                        "opaque": {
-                          "id": 11,
-                          "free_vars": [
-                            "m"
-                          ],
-                          "site": {
-                            "file": "vstd/std_specs/hash.rs",
-                            "line": 1713,
-                            "col": 31
-                          }
-                        }
+                        "var": "m"
                       },
                       {
                         "var": "k"

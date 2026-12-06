@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -146,17 +146,7 @@
                 "fun": "core::slice::impl&%0::returns_clause_autospec%len",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [
-                        "s"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_slice_option_result/test.rs",
-                        "line": 33,
-                        "col": 9
-                      }
-                    }
+                    "var": "s"
                   }
                 ],
                 "typ_args": [
@@ -217,17 +207,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "s"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_slice_option_result/test.rs",
-                        "line": 38,
-                        "col": 5
-                      }
-                    }
+                    "var": "s"
                   }
                 },
                 {
@@ -317,7 +297,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 0,
                       "free_vars": [
                         "s"
                       ],
@@ -345,7 +325,7 @@
             "if": {
               "cond": {
                 "opaque": {
-                  "id": 3,
+                  "id": 1,
                   "free_vars": [
                     "s"
                   ],
@@ -373,7 +353,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 4,
+                              "id": 2,
                               "free_vars": [
                                 "s"
                               ],
@@ -409,7 +389,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 5,
+                              "id": 3,
                               "free_vars": [
                                 "s"
                               ],
@@ -475,7 +455,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 4,
                       "free_vars": [
                         "s"
                       ],
@@ -1307,17 +1287,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 7,
-                            "free_vars": [
-                              "slice"
-                            ],
-                            "site": {
-                              "file": "vstd/std_specs/slice.rs",
-                              "line": 805,
-                              "col": 13
-                            }
-                          }
+                          "var": "slice"
                         }
                       ],
                       "typ_args": [
@@ -1351,17 +1321,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 8,
-                            "free_vars": [
-                              "slice"
-                            ],
-                            "site": {
-                              "file": "vstd/std_specs/slice.rs",
-                              "line": 806,
-                              "col": 13
-                            }
-                          }
+                          "var": "slice"
                         }
                       ],
                       "typ_args": [
@@ -1417,6 +1377,82 @@
             "hi": null
           }
         }
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::slice::axiom_spec_len",
+      "typ_params": [
+        "T"
+      ],
+      "params": [
+        "slice"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::slice::spec_slice_len",
+          "args": [
+            {
+              "var": "slice"
+            }
+          ],
+          "typ_args": [
+            "T"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::slice::spec_slice_len",
+              "args": [
+                {
+                  "var": "slice"
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "slice"
+                      }
+                    ],
+                    "typ_args": [
+                      "[T]"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
       }
     }
   ]

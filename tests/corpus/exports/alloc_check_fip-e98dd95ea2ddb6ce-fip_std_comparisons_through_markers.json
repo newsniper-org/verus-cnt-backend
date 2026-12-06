@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -250,6 +250,50 @@
               }
             }
           ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::Ord::max",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::max",
+              "typ_args": [
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::max",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparisons_through_markers/test.rs",
             "line": 86,
@@ -363,6 +407,17 @@
               ],
               "app_bounds": [
                 {
+                  "fun": "vstd::std_specs::slice::seq_ne_allocates",
+                  "typ_args": [
+                    "T",
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
                   "fun": "vstd::alloc_check::partial_eq_is_fip",
                   "typ_args": [
                     "T",
@@ -371,6 +426,17 @@
                   "bound": {
                     "lo": "1",
                     "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::slice::seq_ne_deallocations",
+                  "typ_args": [
+                    "T",
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
                   }
                 }
               ],
@@ -407,6 +473,17 @@
               ],
               "app_bounds": [
                 {
+                  "fun": "vstd::std_specs::slice::seq_ne_allocates",
+                  "typ_args": [
+                    "T",
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
+                },
+                {
                   "fun": "vstd::alloc_check::partial_eq_is_fip",
                   "typ_args": [
                     "T",
@@ -415,6 +492,17 @@
                   "bound": {
                     "lo": "1",
                     "hi": "1"
+                  }
+                },
+                {
+                  "fun": "vstd::std_specs::slice::seq_ne_deallocations",
+                  "typ_args": [
+                    "T",
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
                   }
                 }
               ],
@@ -707,6 +795,16 @@
                 "lo": "1",
                 "hi": "1"
               }
+            },
+            {
+              "fun": "vstd::std_specs::slice::seq_contains_deallocations",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           ],
           "site": {
@@ -826,6 +924,98 @@
               "bound": {
                 "lo": "1",
                 "hi": "1"
+              }
+            }
+          ],
+          "call_bounds": [
+            {
+              "fun": "core::cmp::PartialOrd::le",
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::le",
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::le",
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::lt",
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::lt",
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialOrd::lt",
+              "typ_args": [
+                "u64",
+                "u64"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
               }
             }
           ],
@@ -958,6 +1148,48 @@
               "fun": "core::cmp::Ord::cmp",
               "typ_args": [
                 "core::option::Option<T>"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::cmp",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::cmp",
+              "typ_args": [
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::cmp",
+              "typ_args": [
+                "T"
               ],
               "label": "alloc",
               "params": [
@@ -1111,6 +1343,21 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "core::option::Option<T>",
+                "core::option::Option<T>"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
@@ -1213,17 +1460,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 0,
-                  "free_vars": [
-                    "v"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparisons_through_markers/test.rs",
-                    "line": 68,
-                    "col": 5
-                  }
-                }
+                "var": "v"
               }
             }
           ],
@@ -1356,17 +1593,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "v"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparisons_through_markers/test.rs",
-                        "line": 91,
-                        "col": 13
-                      }
-                    }
+                    "var": "v"
                   }
                 }
               ],
@@ -1436,7 +1663,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 0,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparisons_through_markers/test.rs",
@@ -1449,7 +1676,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [],
                       "site": {
                         "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_std_comparisons_through_markers/test.rs",
@@ -1672,18 +1899,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 4,
-                "free_vars": [
-                  "a",
-                  "b"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/cmp.rs",
-                  "line": 588,
-                  "col": 9
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -1705,16 +1921,22 @@
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 5,
-                    "free_vars": [
-                      "a",
-                      "b"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/cmp.rs",
-                      "line": 591,
-                      "col": 13
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::PartialEq::eq",
+                      "args": [
+                        {
+                          "var": "a"
+                        },
+                        {
+                          "var": "b"
+                        }
+                      ],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
                     }
                   }
                 },
@@ -1728,9 +1950,79 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::cmp::PartialEq::eq",
+              "args": [
+                {
+                  "var": "a"
+                },
+                {
+                  "var": "b"
+                }
+              ],
+              "typ_args": [
+                "A",
+                "B"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::partial_eq_is_fip",
+                      "args": [],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::PartialEq::eq",
+                      "args": [
+                        {
+                          "var": "a"
+                        },
+                        {
+                          "var": "b"
+                        }
+                      ],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
@@ -1803,18 +2095,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 6,
-                "free_vars": [
-                  "v1",
-                  "v2"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/cmp.rs",
-                  "line": 286,
-                  "col": 9
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -1835,16 +2116,21 @@
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 7,
-                    "free_vars": [
-                      "v1",
-                      "v2"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/cmp.rs",
-                      "line": 289,
-                      "col": 13
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::Ord::max",
+                      "args": [
+                        {
+                          "var": "v1"
+                        },
+                        {
+                          "var": "v2"
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -1858,9 +2144,76 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::cmp::Ord::max",
+              "args": [
+                {
+                  "var": "v1"
+                },
+                {
+                  "var": "v2"
+                }
+              ],
+              "typ_args": [
+                "T"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::ord_is_fip",
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::Ord::max",
+                      "args": [
+                        {
+                          "var": "v1"
+                        },
+                        {
+                          "var": "v2"
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
@@ -1933,36 +2286,7 @@
               "int": "0"
             },
             "hi": {
-              "add": [
-                {
-                  "opaque": {
-                    "id": 8,
-                    "free_vars": [
-                      "i",
-                      "r"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/range.rs",
-                      "line": 149,
-                      "col": 9
-                    }
-                  }
-                },
-                {
-                  "opaque": {
-                    "id": 9,
-                    "free_vars": [
-                      "i",
-                      "r"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/range.rs",
-                      "line": 149,
-                      "col": 71
-                    }
-                  }
-                }
-              ]
+              "int": "0"
             }
           },
           "dealloc": {
@@ -2000,30 +2324,62 @@
                 {
                   "add": [
                     {
-                      "opaque": {
-                        "id": 10,
-                        "free_vars": [
-                          "i",
-                          "r"
-                        ],
-                        "site": {
-                          "file": "vstd/std_specs/range.rs",
-                          "line": 155,
-                          "col": 13
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::cmp::PartialOrd::le",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 4,
+                                "free_vars": [
+                                  "r"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/range.rs",
+                                  "line": 155,
+                                  "col": 62
+                                }
+                              }
+                            },
+                            {
+                              "var": "i"
+                            }
+                          ],
+                          "typ_args": [
+                            "Idx",
+                            "U"
+                          ]
                         }
                       }
                     },
                     {
-                      "opaque": {
-                        "id": 11,
-                        "free_vars": [
-                          "i",
-                          "r"
-                        ],
-                        "site": {
-                          "file": "vstd/std_specs/range.rs",
-                          "line": 155,
-                          "col": 77
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::cmp::PartialOrd::lt",
+                          "args": [
+                            {
+                              "var": "i"
+                            },
+                            {
+                              "opaque": {
+                                "id": 5,
+                                "free_vars": [
+                                  "r"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/range.rs",
+                                  "line": 157,
+                                  "col": 22
+                                }
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "U",
+                            "Idx"
+                          ]
                         }
                       }
                     }
@@ -2039,9 +2395,183 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::cmp::PartialOrd::le",
+              "args": [
+                {
+                  "opaque": {
+                    "id": 2,
+                    "free_vars": [
+                      "r"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/range.rs",
+                      "line": 149,
+                      "col": 56
+                    }
+                  }
+                },
+                {
+                  "var": "i"
+                }
+              ],
+              "typ_args": [
+                "Idx",
+                "U"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          },
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::cmp::PartialOrd::lt",
+              "args": [
+                {
+                  "var": "i"
+                },
+                {
+                  "opaque": {
+                    "id": 3,
+                    "free_vars": [
+                      "r"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/range.rs",
+                      "line": 151,
+                      "col": 18
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "U",
+                "Idx"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "and": [
+                      {
+                        "app": {
+                          "fun": "vstd::alloc_check::partial_ord_is_fip",
+                          "args": [],
+                          "typ_args": [
+                            "Idx",
+                            "U"
+                          ]
+                        }
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::alloc_check::partial_ord_is_fip",
+                          "args": [],
+                          "typ_args": [
+                            "U",
+                            "Idx"
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "add": [
+                    {
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::cmp::PartialOrd::le",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 4,
+                                "free_vars": [
+                                  "r"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/range.rs",
+                                  "line": 155,
+                                  "col": 62
+                                }
+                              }
+                            },
+                            {
+                              "var": "i"
+                            }
+                          ],
+                          "typ_args": [
+                            "Idx",
+                            "U"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::cmp::PartialOrd::lt",
+                          "args": [
+                            {
+                              "var": "i"
+                            },
+                            {
+                              "opaque": {
+                                "id": 5,
+                                "free_vars": [
+                                  "r"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/range.rs",
+                                  "line": 157,
+                                  "col": 22
+                                }
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "U",
+                            "Idx"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
@@ -2160,16 +2690,41 @@
                   ]
                 },
                 {
-                  "opaque": {
-                    "id": 12,
-                    "free_vars": [
-                      "x",
-                      "y"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/option.rs",
-                      "line": 520,
-                      "col": 13
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "fn:core::cmp::Ord::cmp",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 6,
+                            "free_vars": [
+                              "x"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/option.rs",
+                              "line": 520,
+                              "col": 49
+                            }
+                          }
+                        },
+                        {
+                          "opaque": {
+                            "id": 7,
+                            "free_vars": [
+                              "y"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/option.rs",
+                              "line": 520,
+                              "col": 62
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -2229,16 +2784,41 @@
                       ]
                     },
                     {
-                      "opaque": {
-                        "id": 13,
-                        "free_vars": [
-                          "x",
-                          "y"
-                        ],
-                        "site": {
-                          "file": "vstd/std_specs/option.rs",
-                          "line": 527,
-                          "col": 17
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::cmp::Ord::cmp",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 8,
+                                "free_vars": [
+                                  "x"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/option.rs",
+                                  "line": 527,
+                                  "col": 55
+                                }
+                              }
+                            },
+                            {
+                              "opaque": {
+                                "id": 9,
+                                "free_vars": [
+                                  "y"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/option.rs",
+                                  "line": 527,
+                                  "col": 68
+                                }
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "T"
+                          ]
                         }
                       }
                     },
@@ -2259,7 +2839,184 @@
         },
         "open_additive": [],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "alloc",
+            "hi": {
+              "ite": [
+                {
+                  "and": [
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::option::is_some",
+                        "args": [
+                          {
+                            "var": "x"
+                          }
+                        ],
+                        "typ_args": [
+                          "T"
+                        ]
+                      }
+                    },
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::option::is_some",
+                        "args": [
+                          {
+                            "var": "y"
+                          }
+                        ],
+                        "typ_args": [
+                          "T"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "fn:core::cmp::Ord::cmp",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 6,
+                            "free_vars": [
+                              "x"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/option.rs",
+                              "line": 520,
+                              "col": 49
+                            }
+                          }
+                        },
+                        {
+                          "opaque": {
+                            "id": 7,
+                            "free_vars": [
+                              "y"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/option.rs",
+                              "line": 520,
+                              "col": 62
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::ord_is_fip",
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "ite": [
+                    {
+                      "and": [
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::option::is_some",
+                            "args": [
+                              {
+                                "var": "x"
+                              }
+                            ],
+                            "typ_args": [
+                              "T"
+                            ]
+                          }
+                        },
+                        {
+                          "app": {
+                            "fun": "vstd::std_specs::option::is_some",
+                            "args": [
+                              {
+                                "var": "y"
+                              }
+                            ],
+                            "typ_args": [
+                              "T"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::cmp::Ord::cmp",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 8,
+                                "free_vars": [
+                                  "x"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/option.rs",
+                                  "line": 527,
+                                  "col": 55
+                                }
+                              }
+                            },
+                            {
+                              "opaque": {
+                                "id": 9,
+                                "free_vars": [
+                                  "y"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/option.rs",
+                                  "line": 527,
+                                  "col": 68
+                                }
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "T"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
@@ -3294,17 +4051,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 14,
-                                "free_vars": [
-                                  "slice"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/slice.rs",
-                                  "line": 737,
-                                  "col": 47
-                                }
-                              }
+                              "var": "slice"
                             }
                           ],
                           "typ_args": [
@@ -3361,17 +4108,7 @@
                               "fun": "vstd::view::View::view",
                               "args": [
                                 {
-                                  "opaque": {
-                                    "id": 15,
-                                    "free_vars": [
-                                      "slice"
-                                    ],
-                                    "site": {
-                                      "file": "vstd/std_specs/slice.rs",
-                                      "line": 744,
-                                      "col": 51
-                                    }
-                                  }
+                                  "var": "slice"
                                 }
                               ],
                               "typ_args": [
@@ -3989,7 +4726,7 @@
           },
           {
             "opaque": {
-              "id": 16,
+              "id": 10,
               "free_vars": [
                 "x",
                 "y"
@@ -4038,7 +4775,7 @@
           },
           {
             "opaque": {
-              "id": 17,
+              "id": 11,
               "free_vars": [
                 "x",
                 "y"
@@ -4069,7 +4806,7 @@
                     "and": [
                       {
                         "opaque": {
-                          "id": 18,
+                          "id": 12,
                           "free_vars": [
                             "x",
                             "y"
@@ -4083,7 +4820,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 19,
+                          "id": 13,
                           "free_vars": [
                             "x",
                             "y"
@@ -4099,7 +4836,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 20,
+                      "id": 14,
                       "free_vars": [
                         "x",
                         "y",
@@ -4116,7 +4853,7 @@
               },
               {
                 "opaque": {
-                  "id": 21,
+                  "id": 15,
                   "free_vars": [
                     "x",
                     "y",
@@ -4183,7 +4920,7 @@
         "and": [
           {
             "opaque": {
-              "id": 22,
+              "id": 16,
               "free_vars": [
                 "x",
                 "y"
@@ -4197,7 +4934,7 @@
           },
           {
             "opaque": {
-              "id": 23,
+              "id": 17,
               "free_vars": [
                 "x",
                 "y",

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -164,7 +164,9 @@
           {
             "charge": {
               "label": "dealloc",
-              "amount": null,
+              "amount": {
+                "int": "1"
+              },
               "origin": "assign_drop"
             }
           }

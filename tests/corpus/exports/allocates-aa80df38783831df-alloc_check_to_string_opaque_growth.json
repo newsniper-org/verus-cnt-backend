@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -168,6 +168,41 @@
               }
             }
           ],
+          "call_bounds": [
+            {
+              "fun": "core::fmt::Display::fmt",
+              "typ_args": [
+                "u8"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "f"
+              ],
+              "hi": {
+                "call_count": {
+                  "label": "alloc",
+                  "row": {
+                    "param": "fn:core::fmt::Display::fmt",
+                    "args": [
+                      {
+                        "var": "a"
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::fmt::fmt_witness_formatter",
+                          "args": []
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "A"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
             "line": 35,
@@ -271,6 +306,41 @@
               }
             }
           ],
+          "call_bounds": [
+            {
+              "fun": "core::fmt::Display::fmt",
+              "typ_args": [
+                "u8"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "f"
+              ],
+              "hi": {
+                "call_count": {
+                  "label": "alloc",
+                  "row": {
+                    "param": "fn:core::fmt::Display::fmt",
+                    "args": [
+                      {
+                        "var": "a"
+                      },
+                      {
+                        "app": {
+                          "fun": "vstd::std_specs::fmt::fmt_witness_formatter",
+                          "args": []
+                        }
+                      }
+                    ],
+                    "typ_args": [
+                      "A"
+                    ]
+                  }
+                }
+              }
+            }
+          ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_to_string_opaque_growth/test.rs",
             "line": 41,
@@ -318,38 +388,21 @@
               "int": "0"
             },
             "hi": {
-              "add": [
-                {
-                  "opaque": {
-                    "id": 0,
-                    "free_vars": [
-                      "t"
-                    ],
-                    "site": {
-                      "file": "vstd/string.rs",
-                      "line": 234,
-                      "col": 9
-                    }
+              "app": {
+                "fun": "vstd::std_specs::fmt::sink_growth",
+                "args": [
+                  {
+                    "var": "t"
                   }
-                },
-                {
-                  "app": {
-                    "fun": "vstd::std_specs::fmt::sink_growth",
-                    "args": [
-                      {
-                        "var": "t"
-                      }
-                    ],
-                    "typ_args": [
-                      "T"
-                    ],
-                    "bound": {
-                      "lo": "0",
-                      "hi": null
-                    }
-                  }
+                ],
+                "typ_args": [
+                  "T"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
                 }
-              ]
+              }
             }
           },
           "dealloc": {
@@ -362,7 +415,36 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::fmt::Display::fmt",
+              "args": [
+                {
+                  "var": "t"
+                },
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::fmt::fmt_witness_formatter",
+                    "args": []
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
         "residual": []
       },

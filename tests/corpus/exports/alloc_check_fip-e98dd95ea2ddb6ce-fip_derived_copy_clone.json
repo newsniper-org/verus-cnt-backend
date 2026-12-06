@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -294,6 +294,16 @@
                 "lo": "1",
                 "hi": "1"
               }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           ],
           "site": {
@@ -396,6 +406,32 @@
               "label": "alloc",
               "params": [
                 "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::D"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::D"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
               ],
               "hi": {
                 "int": "0"
@@ -504,6 +540,32 @@
               "label": "alloc",
               "params": [
                 "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::D"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::D"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
               ],
               "hi": {
                 "int": "0"
@@ -661,6 +723,16 @@
               "bound": {
                 "lo": "1",
                 "hi": "1"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "test_crate::D"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
               }
             }
           ],

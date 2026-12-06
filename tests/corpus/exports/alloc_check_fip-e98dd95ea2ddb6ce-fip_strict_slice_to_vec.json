@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -230,6 +230,16 @@
                     "lo": "1",
                     "hi": "1"
                   }
+                },
+                {
+                  "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+                  "typ_args": [
+                    "T"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": "0"
+                  }
                 }
               ],
               "site": {
@@ -443,6 +453,16 @@
               "bound": {
                 "lo": "1",
                 "hi": "1"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
               }
             }
           ],

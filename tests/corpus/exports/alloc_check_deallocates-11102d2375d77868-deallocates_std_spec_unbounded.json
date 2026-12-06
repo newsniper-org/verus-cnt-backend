@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -262,17 +262,7 @@
                     "fun": "vstd::std_specs::hash::hash_ops_cost",
                     "args": [
                       {
-                        "opaque": {
-                          "id": 1,
-                          "free_vars": [
-                            "m"
-                          ],
-                          "site": {
-                            "file": "vstd/std_specs/hash.rs",
-                            "line": 946,
-                            "col": 31
-                          }
-                        }
+                        "var": "m"
                       },
                       {
                         "var": "k"

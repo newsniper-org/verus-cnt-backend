@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -462,7 +462,7 @@
                           },
                           {
                             "opaque": {
-                              "id": 5,
+                              "id": 4,
                               "free_vars": [
                                 "unknown"
                               ],

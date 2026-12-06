@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -375,23 +375,13 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 7,
-                      "free_vars": [
-                        "f"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_primitives/test.rs",
-                        "line": 37,
-                        "col": 16
-                      }
-                    }
+                    "var": "f"
                   }
                 },
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 7,
                       "free_vars": [
                         "args",
                         "self",

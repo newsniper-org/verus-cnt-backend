@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -580,7 +580,7 @@
                                       },
                                       {
                                         "opaque": {
-                                          "id": 7,
+                                          "id": 8,
                                           "free_vars": [
                                             "unknown"
                                           ],
@@ -690,7 +690,7 @@
                           },
                           {
                             "opaque": {
-                              "id": 14,
+                              "id": 13,
                               "free_vars": [
                                 "unknown"
                               ],
@@ -1273,7 +1273,7 @@
                           },
                           {
                             "opaque": {
-                              "id": 23,
+                              "id": 22,
                               "free_vars": [
                                 "unknown"
                               ],
@@ -3229,7 +3229,7 @@
                           },
                           {
                             "opaque": {
-                              "id": 61,
+                              "id": 60,
                               "free_vars": [
                                 "unknown"
                               ],
@@ -4105,17 +4105,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 71,
-                            "free_vars": [
-                              "v"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_edition_2021/test.rs",
-                              "line": 77,
-                              "col": 14
-                            }
-                          }
+                          "var": "v"
                         }
                       ],
                       "typ_args": [
@@ -4173,7 +4163,7 @@
                     {
                       "term": {
                         "opaque": {
-                          "id": 72,
+                          "id": 71,
                           "free_vars": [
                             "v"
                           ],
@@ -4217,7 +4207,7 @@
                             {
                               "term": {
                                 "opaque": {
-                                  "id": 73,
+                                  "id": 72,
                                   "free_vars": [
                                     "x"
                                   ],
@@ -4257,7 +4247,7 @@
                                         "args": [
                                           {
                                             "opaque": {
-                                              "id": 74,
+                                              "id": 73,
                                               "free_vars": [
                                                 "tmp"
                                               ],
@@ -4281,7 +4271,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 75,
+                                            "id": 74,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -4322,7 +4312,7 @@
                                         "args": [
                                           {
                                             "opaque": {
-                                              "id": 76,
+                                              "id": 75,
                                               "free_vars": [
                                                 "tmp"
                                               ],
@@ -4346,7 +4336,7 @@
                                       "args": [
                                         {
                                           "opaque": {
-                                            "id": 77,
+                                            "id": 76,
                                             "free_vars": [
                                               "tmp"
                                             ],
@@ -4398,7 +4388,7 @@
                           "args": [
                             {
                               "opaque": {
-                                "id": 78,
+                                "id": 77,
                                 "free_vars": [
                                   "tmp"
                                 ],
@@ -4863,7 +4853,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 79,
+                      "id": 78,
                       "free_vars": [
                         "self"
                       ],
@@ -4895,7 +4885,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 80,
+                      "id": 79,
                       "free_vars": [
                         "self"
                       ],
@@ -4938,7 +4928,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 82,
+                      "id": 80,
                       "free_vars": [
                         "self"
                       ],
@@ -4973,17 +4963,7 @@
             "fun": "vstd::std_specs::iter::impl&%12::wf",
             "args": [
               {
-                "opaque": {
-                  "id": 81,
-                  "free_vars": [
-                    "self"
-                  ],
-                  "site": {
-                    "file": "vstd/std_specs/iter.rs",
-                    "line": 1394,
-                    "col": 13
-                  }
-                }
+                "var": "self"
               }
             ],
             "typ_args": [
@@ -5132,7 +5112,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 90,
+          "id": 88,
           "free_vars": [
             "self"
           ],
@@ -5186,7 +5166,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 89,
+          "id": 87,
           "free_vars": [
             "i",
             "pred",
@@ -5214,7 +5194,7 @@
             "and": [
               {
                 "opaque": {
-                  "id": 83,
+                  "id": 81,
                   "free_vars": [
                     "self"
                   ],
@@ -5248,7 +5228,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 84,
+                        "id": 82,
                         "free_vars": [
                           "self"
                         ],
@@ -5277,7 +5257,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 85,
+                                    "id": 83,
                                     "free_vars": [
                                       "self"
                                     ],
@@ -5315,7 +5295,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 86,
+                          "id": 84,
                           "free_vars": [
                             "i",
                             "self"
@@ -5343,7 +5323,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 87,
+                                        "id": 85,
                                         "free_vars": [
                                           "self"
                                         ],
@@ -5381,7 +5361,7 @@
                         },
                         {
                           "opaque": {
-                            "id": 88,
+                            "id": 86,
                             "free_vars": [
                               "p"
                             ],

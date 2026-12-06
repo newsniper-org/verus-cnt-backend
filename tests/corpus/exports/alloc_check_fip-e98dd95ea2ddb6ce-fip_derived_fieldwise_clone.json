@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -240,6 +240,32 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
@@ -360,6 +386,32 @@
                   "hi": {
                     "int": "0"
                   }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "u32"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "u32"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
                 }
               ],
               "site": {
@@ -407,6 +459,32 @@
                   "label": "alloc",
                   "params": [
                     "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "bool"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "bool"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "a0"
                   ],
                   "hi": {
                     "int": "0"
@@ -462,6 +540,32 @@
                   "hi": {
                     "int": "0"
                   }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "test_crate::C"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "test_crate::C"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
                 }
               ],
               "site": {
@@ -509,6 +613,32 @@
                   "label": "alloc",
                   "params": [
                     "a"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "f64"
+                  ],
+                  "label": "alloc",
+                  "params": [
+                    "a0"
+                  ],
+                  "hi": {
+                    "int": "0"
+                  }
+                },
+                {
+                  "fun": "core::clone::Clone::clone",
+                  "typ_args": [
+                    "f64"
+                  ],
+                  "label": "dealloc",
+                  "params": [
+                    "a0"
                   ],
                   "hi": {
                     "int": "0"
@@ -892,6 +1022,16 @@
                 "lo": "1",
                 "hi": "1"
               }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "test_crate::P"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
+              }
             }
           ],
           "site": {
@@ -996,6 +1136,32 @@
               "label": "alloc",
               "params": [
                 "a"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::P"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::clone::Clone::clone",
+              "typ_args": [
+                "test_crate::P"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0"
               ],
               "hi": {
                 "int": "0"

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -261,17 +261,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 0,
-                            "free_vars": [
-                              "d"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
-                              "line": 33,
-                              "col": 14
-                            }
-                          }
+                          "var": "d"
                         }
                       ],
                       "typ_args": [
@@ -310,17 +300,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "d"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_vstd_vecdeque_hashmap/test.rs",
-                        "line": 36,
-                        "col": 5
-                      }
-                    }
+                    "var": "d"
                   }
                 },
                 {
@@ -353,7 +333,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 0,
                       "free_vars": [
                         "d"
                       ],
@@ -395,7 +375,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [
                         "d"
                       ],
@@ -432,7 +412,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 2,
                       "free_vars": [
                         "d"
                       ],

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -174,6 +174,34 @@
               "hi": {
                 "int": "0"
               }
+            },
+            {
+              "fun": "core::cmp::Ord::cmp",
+              "typ_args": [
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::Ord::cmp",
+              "typ_args": [
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
             }
           ],
           "site": {
@@ -309,6 +337,81 @@
               "typ_args": [
                 "&T",
                 "&T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a",
+                "b"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "&T",
+                "&T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "&T",
+                "&T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "T",
+                "T"
+              ],
+              "label": "alloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "T",
+                "T"
+              ],
+              "label": "dealloc",
+              "params": [
+                "a0",
+                "a1"
+              ],
+              "hi": {
+                "int": "0"
+              }
+            },
+            {
+              "fun": "core::cmp::PartialEq::eq",
+              "typ_args": [
+                "T",
+                "T"
               ],
               "label": "alloc",
               "params": [
@@ -683,18 +786,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 4,
-                "free_vars": [
-                  "a",
-                  "b"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/cmp.rs",
-                  "line": 588,
-                  "col": 9
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -716,16 +808,22 @@
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 5,
-                    "free_vars": [
-                      "a",
-                      "b"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/cmp.rs",
-                      "line": 591,
-                      "col": 13
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::PartialEq::eq",
+                      "args": [
+                        {
+                          "var": "a"
+                        },
+                        {
+                          "var": "b"
+                        }
+                      ],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
                     }
                   }
                 },
@@ -739,9 +837,79 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::cmp::PartialEq::eq",
+              "args": [
+                {
+                  "var": "a"
+                },
+                {
+                  "var": "b"
+                }
+              ],
+              "typ_args": [
+                "A",
+                "B"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::partial_eq_is_fip",
+                      "args": [],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::PartialEq::eq",
+                      "args": [
+                        {
+                          "var": "a"
+                        },
+                        {
+                          "var": "b"
+                        }
+                      ],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -327,23 +327,13 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 3,
-                      "free_vars": [
-                        "f"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
-                        "line": 70,
-                        "col": 16
-                      }
-                    }
+                    "var": "f"
                   }
                 },
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 3,
                       "free_vars": [
                         "args",
                         "tmp"
@@ -454,7 +444,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 5,
+                      "id": 4,
                       "free_vars": [
                         "args"
                       ],
@@ -490,7 +480,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 5,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -503,7 +493,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 6,
                       "free_vars": [
                         "args"
                       ],
@@ -539,23 +529,13 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 8,
-                      "free_vars": [
-                        "f"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
-                        "line": 81,
-                        "col": 16
-                      }
-                    }
+                    "var": "f"
                   }
                 },
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 7,
                       "free_vars": [
                         "args",
                         "tmp"
@@ -624,18 +604,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 10,
-                "free_vars": [
-                  "f",
-                  "self"
-                ],
-                "site": {
-                  "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
-                  "line": 57,
-                  "col": 19
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -648,7 +617,53 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::fmt::Display::fmt",
+              "args": [
+                {
+                  "opaque": {
+                    "id": 8,
+                    "free_vars": [
+                      "self"
+                    ],
+                    "site": {
+                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
+                      "line": 57,
+                      "col": 59
+                    }
+                  }
+                },
+                {
+                  "opaque": {
+                    "id": 9,
+                    "free_vars": [
+                      "f"
+                    ],
+                    "site": {
+                      "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
+                      "line": 57,
+                      "col": 67
+                    }
+                  }
+                }
+              ],
+              "typ_args": [
+                "U"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
         "residual": []
       },
@@ -680,7 +695,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 10,
                       "free_vars": [
                         "args"
                       ],
@@ -716,7 +731,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 12,
+                      "id": 11,
                       "free_vars": [],
                       "site": {
                         "file": "/rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/macros/mod.rs",
@@ -729,7 +744,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 13,
+                      "id": 12,
                       "free_vars": [
                         "args"
                       ],
@@ -765,23 +780,13 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 14,
-                      "free_vars": [
-                        "f"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_fmt_forwarding/test.rs",
-                        "line": 59,
-                        "col": 16
-                      }
-                    }
+                    "var": "f"
                   }
                 },
                 {
                   "term": {
                     "opaque": {
-                      "id": 15,
+                      "id": 13,
                       "free_vars": [
                         "args",
                         "self",

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -163,17 +163,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 0,
-                "free_vars": [
-                  "x"
-                ],
-                "site": {
-                  "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-                  "line": 45,
-                  "col": 15
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -183,28 +173,28 @@
             "hi": {
               "ite": [
                 {
-                  "opaque": {
-                    "id": 1,
-                    "free_vars": [
-                      "x"
-                    ],
-                    "site": {
-                      "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-                      "line": 45,
-                      "col": 89
+                  "call_bound": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::inner",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
                     }
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 2,
-                    "free_vars": [
-                      "x"
-                    ],
-                    "site": {
-                      "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-                      "line": 45,
-                      "col": 65
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::inner",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
                     }
                   }
                 },
@@ -218,22 +208,79 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:test_crate::inner",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "call_bound": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::inner",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::inner",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
         "dealloc": {
-          "opaque": {
-            "id": 3,
-            "free_vars": [
-              "x"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-              "line": 45,
-              "col": 89
+          "call_bound": {
+            "label": "dealloc",
+            "row": {
+              "param": "fn:test_crate::inner",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
             }
           }
         }
@@ -283,17 +330,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 4,
-                "free_vars": [
-                  "x"
-                ],
-                "site": {
-                  "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-                  "line": 52,
-                  "col": 15
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -303,28 +340,28 @@
             "hi": {
               "ite": [
                 {
-                  "opaque": {
-                    "id": 5,
-                    "free_vars": [
-                      "x"
-                    ],
-                    "site": {
-                      "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-                      "line": 52,
-                      "col": 105
+                  "call_bound": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::shrink_if_big",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
                     }
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 6,
-                    "free_vars": [
-                      "x"
-                    ],
-                    "site": {
-                      "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-                      "line": 52,
-                      "col": 73
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::shrink_if_big",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
                     }
                   }
                 },
@@ -338,22 +375,79 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:test_crate::shrink_if_big",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "call_bound": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::shrink_if_big",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:test_crate::shrink_if_big",
+                      "args": [
+                        {
+                          "var": "x"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
         "dealloc": {
-          "opaque": {
-            "id": 7,
-            "free_vars": [
-              "x"
-            ],
-            "site": {
-              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_call_deallocates_forwarding/test.rs",
-              "line": 52,
-              "col": 105
+          "call_bound": {
+            "label": "dealloc",
+            "row": {
+              "param": "fn:test_crate::shrink_if_big",
+              "args": [
+                {
+                  "var": "x"
+                }
+              ]
             }
           }
         }

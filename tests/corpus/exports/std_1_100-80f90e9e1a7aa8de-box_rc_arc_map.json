@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -251,6 +251,26 @@
             "FnDef(test_crate::double)"
           ],
           "app_bounds": [
+            {
+              "fun": "vstd::layout::size_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "8",
+                "hi": "8"
+              }
+            },
+            {
+              "fun": "vstd::layout::align_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": null
+              }
+            },
             {
               "fun": "vstd::alloc_check::drop_deallocations",
               "typ_args": [
@@ -588,6 +608,46 @@
           ],
           "app_bounds": [
             {
+              "fun": "vstd::layout::size_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "8",
+                "hi": "8"
+              }
+            },
+            {
+              "fun": "vstd::layout::size_of",
+              "typ_args": [
+                "u128"
+              ],
+              "bound": {
+                "lo": "16",
+                "hi": "16"
+              }
+            },
+            {
+              "fun": "vstd::layout::align_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": null
+              }
+            },
+            {
+              "fun": "vstd::layout::align_of",
+              "typ_args": [
+                "u128"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": null
+              }
+            },
+            {
               "fun": "vstd::alloc_check::drop_deallocations",
               "typ_args": [
                 "FnDef(test_crate::widen)"
@@ -815,6 +875,26 @@
           ],
           "app_bounds": [
             {
+              "fun": "vstd::layout::size_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "8",
+                "hi": "8"
+              }
+            },
+            {
+              "fun": "vstd::layout::align_of",
+              "typ_args": [
+                "u64"
+              ],
+              "bound": {
+                "lo": "1",
+                "hi": null
+              }
+            },
+            {
               "fun": "vstd::alloc_check::drop_deallocations",
               "typ_args": [
                 "FnDef(test_crate::double)"
@@ -998,7 +1078,7 @@
                               "T"
                             ],
                             "bound": {
-                              "lo": "0",
+                              "lo": "1",
                               "hi": null
                             }
                           }
@@ -1011,7 +1091,7 @@
                               "U"
                             ],
                             "bound": {
-                              "lo": "0",
+                              "lo": "1",
                               "hi": null
                             }
                           }
@@ -1079,7 +1159,7 @@
                                   "T"
                                 ],
                                 "bound": {
-                                  "lo": "0",
+                                  "lo": "1",
                                   "hi": null
                                 }
                               }
@@ -1092,7 +1172,7 @@
                                   "U"
                                 ],
                                 "bound": {
-                                  "lo": "0",
+                                  "lo": "1",
                                   "hi": null
                                 }
                               }
@@ -1229,7 +1309,7 @@
                                   "T"
                                 ],
                                 "bound": {
-                                  "lo": "0",
+                                  "lo": "1",
                                   "hi": null
                                 }
                               }
@@ -1242,7 +1322,7 @@
                                   "U"
                                 ],
                                 "bound": {
-                                  "lo": "0",
+                                  "lo": "1",
                                   "hi": null
                                 }
                               }

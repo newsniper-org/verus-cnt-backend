@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -162,17 +162,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 0,
-                            "free_vars": [
-                              "xs"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
-                              "line": 32,
-                              "col": 25
-                            }
-                          }
+                          "var": "xs"
                         }
                       ],
                       "typ_args": [
@@ -211,17 +201,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "xs"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
-                        "line": 36,
-                        "col": 40
-                      }
-                    }
+                    "var": "xs"
                   }
                 },
                 {
@@ -253,7 +233,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 0,
                       "free_vars": [
                         "a",
                         "i"
@@ -269,7 +249,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 3,
+                      "id": 1,
                       "free_vars": [
                         "b"
                       ],
@@ -380,17 +360,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 4,
-                            "free_vars": [
-                              "xs"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
-                              "line": 42,
-                              "col": 14
-                            }
-                          }
+                          "var": "xs"
                         }
                       ],
                       "typ_args": [
@@ -424,17 +394,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 5,
-                            "free_vars": [
-                              "v"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_slice_views/test.rs",
-                              "line": 42,
-                              "col": 35
-                            }
-                          }
+                          "var": "v"
                         }
                       ],
                       "typ_args": [
@@ -474,7 +434,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 6,
+                      "id": 2,
                       "free_vars": [
                         "xs"
                       ],
@@ -510,7 +470,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 7,
+                      "id": 3,
                       "free_vars": [
                         "v"
                       ],
@@ -552,7 +512,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 8,
+                      "id": 4,
                       "free_vars": [
                         "v"
                       ],
@@ -594,7 +554,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 9,
+                      "id": 5,
                       "free_vars": [
                         "xs"
                       ],
@@ -640,7 +600,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 10,
+                      "id": 6,
                       "free_vars": [
                         "xs"
                       ],
@@ -676,7 +636,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 11,
+                      "id": 7,
                       "free_vars": [
                         "xs"
                       ],
@@ -712,7 +672,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 12,
+                      "id": 8,
                       "free_vars": [
                         "xs"
                       ],
@@ -748,7 +708,7 @@
                   },
                   "taken": {
                     "opaque": {
-                      "id": 13,
+                      "id": 9,
                       "free_vars": [
                         "match_arm"
                       ],
@@ -770,7 +730,7 @@
                   "taken": {
                     "not": {
                       "opaque": {
-                        "id": 13,
+                        "id": 9,
                         "free_vars": [
                           "match_arm"
                         ],
@@ -798,7 +758,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 14,
+                      "id": 10,
                       "free_vars": [
                         "xs"
                       ],
@@ -846,7 +806,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 15,
+                              "id": 11,
                               "free_vars": [
                                 "p"
                               ],
@@ -861,7 +821,7 @@
                         {
                           "term": {
                             "opaque": {
-                              "id": 16,
+                              "id": 12,
                               "free_vars": [
                                 "q"
                               ],
@@ -887,7 +847,7 @@
                   },
                   "taken": {
                     "opaque": {
-                      "id": 17,
+                      "id": 13,
                       "free_vars": [
                         "match_arm"
                       ],
@@ -909,7 +869,7 @@
                   "taken": {
                     "not": {
                       "opaque": {
-                        "id": 17,
+                        "id": 13,
                         "free_vars": [
                           "match_arm"
                         ],
@@ -937,7 +897,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 18,
+                      "id": 14,
                       "free_vars": [
                         "xs"
                       ],
@@ -1415,7 +1375,7 @@
       "requires": [
         {
           "opaque": {
-            "id": 19,
+            "id": 15,
             "free_vars": [
               "mid",
               "slice"
@@ -1787,17 +1747,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 20,
-                            "free_vars": [
-                              "slice"
-                            ],
-                            "site": {
-                              "file": "vstd/std_specs/slice.rs",
-                              "line": 805,
-                              "col": 13
-                            }
-                          }
+                          "var": "slice"
                         }
                       ],
                       "typ_args": [
@@ -1831,17 +1781,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 21,
-                            "free_vars": [
-                              "slice"
-                            ],
-                            "site": {
-                              "file": "vstd/std_specs/slice.rs",
-                              "line": 806,
-                              "col": 13
-                            }
-                          }
+                          "var": "slice"
                         }
                       ],
                       "typ_args": [
@@ -2091,17 +2031,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 22,
-                            "free_vars": [
-                              "vec"
-                            ],
-                            "site": {
-                              "file": "vstd/std_specs/vec.rs",
-                              "line": 80,
-                              "col": 13
-                            }
-                          }
+                          "var": "vec"
                         }
                       ],
                       "typ_args": [

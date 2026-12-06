@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -408,6 +408,30 @@
               "line": 49,
               "col": 9
             }
+          }
+        }
+      ],
+      "method_bounds": [
+        {
+          "fun": "param:g",
+          "typ_args": [],
+          "label": "dealloc",
+          "params": [
+            "y"
+          ],
+          "hi": {
+            "int": "0"
+          }
+        },
+        {
+          "fun": "param:g",
+          "typ_args": [],
+          "label": "alloc",
+          "params": [
+            "y"
+          ],
+          "hi": {
+            "int": "0"
           }
         }
       ],

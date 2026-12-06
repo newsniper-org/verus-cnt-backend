@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -143,17 +143,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 0,
-                            "free_vars": [
-                              "v"
-                            ],
-                            "site": {
-                              "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_only_overwrite_index_rejected/test.rs",
-                              "line": 30,
-                              "col": 42
-                            }
-                          }
+                          "var": "v"
                         }
                       ],
                       "typ_args": [
@@ -193,7 +183,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 1,
+                      "id": 0,
                       "free_vars": [
                         "v"
                       ],
@@ -252,7 +242,9 @@
           {
             "charge": {
               "label": "dealloc",
-              "amount": null,
+              "amount": {
+                "int": "1"
+              },
               "origin": "assign_drop"
             }
           }
@@ -438,17 +430,7 @@
                       "fun": "vstd::view::View::view",
                       "args": [
                         {
-                          "opaque": {
-                            "id": 2,
-                            "free_vars": [
-                              "vec"
-                            ],
-                            "site": {
-                              "file": "vstd/std_specs/vec.rs",
-                              "line": 80,
-                              "col": 13
-                            }
-                          }
+                          "var": "vec"
                         }
                       ],
                       "typ_args": [

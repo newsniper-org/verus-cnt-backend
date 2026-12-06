@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -1355,18 +1355,7 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 2,
-                "free_vars": [
-                  "a",
-                  "b"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/cmp.rs",
-                  "line": 588,
-                  "col": 9
-                }
-              }
+              "int": "0"
             }
           },
           "dealloc": {
@@ -1388,16 +1377,22 @@
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 3,
-                    "free_vars": [
-                      "a",
-                      "b"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/cmp.rs",
-                      "line": 591,
-                      "col": 13
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::PartialEq::eq",
+                      "args": [
+                        {
+                          "var": "a"
+                        },
+                        {
+                          "var": "b"
+                        }
+                      ],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
                     }
                   }
                 },
@@ -1411,9 +1406,79 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::cmp::PartialEq::eq",
+              "args": [
+                {
+                  "var": "a"
+                },
+                {
+                  "var": "b"
+                }
+              ],
+              "typ_args": [
+                "A",
+                "B"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::partial_eq_is_fip",
+                      "args": [],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::cmp::PartialEq::eq",
+                      "args": [
+                        {
+                          "var": "a"
+                        },
+                        {
+                          "var": "b"
+                        }
+                      ],
+                      "typ_args": [
+                        "A",
+                        "B"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
@@ -1739,17 +1804,51 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 4,
-                "free_vars": [
-                  "e"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/control_flow.rs",
-                  "line": 280,
-                  "col": 9
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 2,
+                    "free_vars": [
+                      "e"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/control_flow.rs",
+                      "line": 280,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 3,
+                            "free_vars": [
+                              "e"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/control_flow.rs",
+                              "line": 281,
+                              "col": 50
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "F",
+                        "E"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
                 }
-              }
+              ]
             }
           },
           "dealloc": {
@@ -1757,17 +1856,51 @@
               "int": "0"
             },
             "hi": {
-              "opaque": {
-                "id": 5,
-                "free_vars": [
-                  "e"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/control_flow.rs",
-                  "line": 285,
-                  "col": 9
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 4,
+                    "free_vars": [
+                      "e"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/control_flow.rs",
+                      "line": 285,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 5,
+                            "free_vars": [
+                              "e"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/control_flow.rs",
+                              "line": 286,
+                              "col": 52
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "F",
+                        "E"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
                 }
-              }
+              ]
             }
           }
         },
@@ -1776,7 +1909,108 @@
         },
         "open_additive": [],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "alloc",
+            "hi": {
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 2,
+                    "free_vars": [
+                      "e"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/control_flow.rs",
+                      "line": 280,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 3,
+                            "free_vars": [
+                              "e"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/control_flow.rs",
+                              "line": 281,
+                              "col": 50
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "F",
+                        "E"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 4,
+                    "free_vars": [
+                      "e"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/control_flow.rs",
+                      "line": 285,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 5,
+                            "free_vars": [
+                              "e"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/control_flow.rs",
+                              "line": 286,
+                              "col": 52
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "F",
+                        "E"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,
@@ -1786,17 +2020,51 @@
               "int": "0"
             },
             {
-              "opaque": {
-                "id": 6,
-                "free_vars": [
-                  "e"
-                ],
-                "site": {
-                  "file": "vstd/std_specs/control_flow.rs",
-                  "line": 285,
-                  "col": 9
+              "ite": [
+                {
+                  "opaque": {
+                    "id": 6,
+                    "free_vars": [
+                      "e"
+                    ],
+                    "site": {
+                      "file": "vstd/std_specs/control_flow.rs",
+                      "line": 285,
+                      "col": 9
+                    }
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "dealloc",
+                    "row": {
+                      "param": "fn:core::convert::From::from",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 7,
+                            "free_vars": [
+                              "e"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/control_flow.rs",
+                              "line": 286,
+                              "col": 52
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "F",
+                        "E"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
                 }
-              }
+              ]
             }
           ]
         }

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -403,17 +403,7 @@
                               "fun": "vstd::view::View::view",
                               "args": [
                                 {
-                                  "opaque": {
-                                    "id": 0,
-                                    "free_vars": [
-                                      "src"
-                                    ],
-                                    "site": {
-                                      "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_vec_from_slice/test.rs",
-                                      "line": 68,
-                                      "col": 12
-                                    }
-                                  }
+                                  "var": "src"
                                 }
                               ],
                               "typ_args": [
@@ -486,17 +476,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 1,
-                  "free_vars": [
-                    "src"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_vec_from_slice/test.rs",
-                    "line": 70,
-                    "col": 15
-                  }
-                }
+                "var": "src"
               }
             }
           ],
@@ -656,7 +636,7 @@
       "requires": [
         {
           "opaque": {
-            "id": 2,
+            "id": 0,
             "free_vars": [
               "a",
               "b"
@@ -715,6 +695,16 @@
               "bound": {
                 "lo": "1",
                 "hi": "1"
+              }
+            },
+            {
+              "fun": "vstd::std_specs::clone::seq_clone_deallocations",
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": "0"
               }
             }
           ],
@@ -1188,17 +1178,7 @@
                                   "fun": "vstd::view::View::view",
                                   "args": [
                                     {
-                                      "opaque": {
-                                        "id": 3,
-                                        "free_vars": [
-                                          "s"
-                                        ],
-                                        "site": {
-                                          "file": "vstd/std_specs/vec.rs",
-                                          "line": 701,
-                                          "col": 13
-                                        }
-                                      }
+                                      "var": "s"
                                     }
                                   ],
                                   "typ_args": [
@@ -1238,17 +1218,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 4,
-                                "free_vars": [
-                                  "s"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/vec.rs",
-                                  "line": 705,
-                                  "col": 38
-                                }
-                              }
+                              "var": "s"
                             }
                           ],
                           "typ_args": [
@@ -1265,17 +1235,7 @@
                                 "fun": "vstd::view::View::view",
                                 "args": [
                                   {
-                                    "opaque": {
-                                      "id": 5,
-                                      "free_vars": [
-                                        "s"
-                                      ],
-                                      "site": {
-                                        "file": "vstd/std_specs/vec.rs",
-                                        "line": 705,
-                                        "col": 47
-                                      }
-                                    }
+                                    "var": "s"
                                   }
                                 ],
                                 "typ_args": [
@@ -1328,17 +1288,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 6,
-                                "free_vars": [
-                                  "s"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/vec.rs",
-                                  "line": 708,
-                                  "col": 37
-                                }
-                              }
+                              "var": "s"
                             }
                           ],
                           "typ_args": [
@@ -1355,17 +1305,7 @@
                                 "fun": "vstd::view::View::view",
                                 "args": [
                                   {
-                                    "opaque": {
-                                      "id": 7,
-                                      "free_vars": [
-                                        "s"
-                                      ],
-                                      "site": {
-                                        "file": "vstd/std_specs/vec.rs",
-                                        "line": 708,
-                                        "col": 46
-                                      }
-                                    }
+                                    "var": "s"
                                   }
                                 ],
                                 "typ_args": [

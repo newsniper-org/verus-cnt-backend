@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -274,15 +274,28 @@
                   }
                 },
                 {
-                  "opaque": {
-                    "id": 0,
-                    "free_vars": [
-                      "opt"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/option.rs",
-                      "line": 407,
-                      "col": 13
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "fn:core::clone::Clone::clone",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "opt"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/option.rs",
+                              "line": 407,
+                              "col": 42
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ]
                     }
                   }
                 },
@@ -325,15 +338,28 @@
                       }
                     },
                     {
-                      "opaque": {
-                        "id": 1,
-                        "free_vars": [
-                          "opt"
-                        ],
-                        "site": {
-                          "file": "vstd/std_specs/option.rs",
-                          "line": 414,
-                          "col": 17
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::clone::Clone::clone",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 1,
+                                "free_vars": [
+                                  "opt"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/option.rs",
+                                  "line": 414,
+                                  "col": 48
+                                }
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "T"
+                          ]
                         }
                       }
                     },
@@ -354,7 +380,124 @@
         },
         "open_additive": [],
         "open_max": [],
-        "residual": []
+        "residual": [
+          {
+            "label": "alloc",
+            "hi": {
+              "ite": [
+                {
+                  "app": {
+                    "fun": "vstd::std_specs::option::is_some",
+                    "args": [
+                      {
+                        "var": "opt"
+                      }
+                    ],
+                    "typ_args": [
+                      "T"
+                    ]
+                  }
+                },
+                {
+                  "call_count": {
+                    "label": "alloc",
+                    "row": {
+                      "param": "fn:core::clone::Clone::clone",
+                      "args": [
+                        {
+                          "opaque": {
+                            "id": 0,
+                            "free_vars": [
+                              "opt"
+                            ],
+                            "site": {
+                              "file": "vstd/std_specs/option.rs",
+                              "line": 407,
+                              "col": 42
+                            }
+                          }
+                        }
+                      ],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          },
+          {
+            "label": "dealloc",
+            "hi": {
+              "ite": [
+                {
+                  "not": {
+                    "app": {
+                      "fun": "vstd::alloc_check::clone_is_fip",
+                      "args": [],
+                      "typ_args": [
+                        "T"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "ite": [
+                    {
+                      "app": {
+                        "fun": "vstd::std_specs::option::is_some",
+                        "args": [
+                          {
+                            "var": "opt"
+                          }
+                        ],
+                        "typ_args": [
+                          "T"
+                        ]
+                      }
+                    },
+                    {
+                      "call_count": {
+                        "label": "dealloc",
+                        "row": {
+                          "param": "fn:core::clone::Clone::clone",
+                          "args": [
+                            {
+                              "opaque": {
+                                "id": 1,
+                                "free_vars": [
+                                  "opt"
+                                ],
+                                "site": {
+                                  "file": "vstd/std_specs/option.rs",
+                                  "line": 414,
+                                  "col": 48
+                                }
+                              }
+                            }
+                          ],
+                          "typ_args": [
+                            "T"
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "int": "0"
+                    }
+                  ]
+                },
+                {
+                  "int": "0"
+                }
+              ]
+            }
+          }
+        ]
       },
       "may": {
         "alloc": null,

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -283,17 +283,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "p"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_counts_d/test.rs",
-                        "line": 34,
-                        "col": 36
-                      }
-                    }
+                    "var": "p"
                   }
                 }
               ],
@@ -317,7 +307,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 2,
+                      "id": 1,
                       "free_vars": [
                         "p"
                       ],
@@ -427,17 +417,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 3,
-                      "free_vars": [
-                        "p"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/alloc_check_deallocates-11102d2375d77868-deallocates_encapsulates_counts_d/test.rs",
-                        "line": 35,
-                        "col": 36
-                      }
-                    }
+                    "var": "p"
                   }
                 }
               ],
@@ -461,7 +441,7 @@
                 {
                   "term": {
                     "opaque": {
-                      "id": 4,
+                      "id": 2,
                       "free_vars": [
                         "p"
                       ],

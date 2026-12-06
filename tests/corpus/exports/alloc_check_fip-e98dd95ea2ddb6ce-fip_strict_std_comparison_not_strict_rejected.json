@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -151,17 +151,7 @@
           "args": [
             {
               "term": {
-                "opaque": {
-                  "id": 0,
-                  "free_vars": [
-                    "v"
-                  ],
-                  "site": {
-                    "file": "<test_inputs>/alloc_check_fip-e98dd95ea2ddb6ce-fip_strict_std_comparison_not_strict_rejected/test.rs",
-                    "line": 36,
-                    "col": 5
-                  }
-                }
+                "var": "v"
               }
             }
           ],
@@ -259,17 +249,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 1,
-                                "free_vars": [
-                                  "slice"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/slice.rs",
-                                  "line": 737,
-                                  "col": 47
-                                }
-                              }
+                              "var": "slice"
                             }
                           ],
                           "typ_args": [
@@ -326,17 +306,7 @@
                               "fun": "vstd::view::View::view",
                               "args": [
                                 {
-                                  "opaque": {
-                                    "id": 2,
-                                    "free_vars": [
-                                      "slice"
-                                    ],
-                                    "site": {
-                                      "file": "vstd/std_specs/slice.rs",
-                                      "line": 744,
-                                      "col": 51
-                                    }
-                                  }
+                                  "var": "slice"
                                 }
                               ],
                               "typ_args": [
@@ -485,7 +455,7 @@
           },
           {
             "opaque": {
-              "id": 3,
+              "id": 0,
               "free_vars": [
                 "x",
                 "y"
@@ -534,7 +504,7 @@
           },
           {
             "opaque": {
-              "id": 4,
+              "id": 1,
               "free_vars": [
                 "x",
                 "y"
@@ -565,7 +535,7 @@
                     "and": [
                       {
                         "opaque": {
-                          "id": 5,
+                          "id": 2,
                           "free_vars": [
                             "x",
                             "y"
@@ -579,7 +549,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 6,
+                          "id": 3,
                           "free_vars": [
                             "x",
                             "y"
@@ -595,7 +565,7 @@
                   },
                   {
                     "opaque": {
-                      "id": 7,
+                      "id": 4,
                       "free_vars": [
                         "x",
                         "y",
@@ -612,7 +582,7 @@
               },
               {
                 "opaque": {
-                  "id": 8,
+                  "id": 5,
                   "free_vars": [
                     "x",
                     "y",
@@ -679,7 +649,7 @@
         "and": [
           {
             "opaque": {
-              "id": 9,
+              "id": 6,
               "free_vars": [
                 "x",
                 "y"
@@ -693,7 +663,7 @@
           },
           {
             "opaque": {
-              "id": 10,
+              "id": 7,
               "free_vars": [
                 "x",
                 "y",

@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -97,17 +97,7 @@
                 "fun": "vstd::std_specs::vec::spec_vec_len",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 0,
-                      "free_vars": [
-                        "v"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bound_through_mut_ref_is_pre_state/test.rs",
-                        "line": 41,
-                        "col": 15
-                      }
-                    }
+                    "var": "v"
                   }
                 ],
                 "typ_args": [
@@ -155,17 +145,7 @@
                 "fun": "vstd::std_specs::vec::spec_vec_len",
                 "args": [
                   {
-                    "opaque": {
-                      "id": 1,
-                      "free_vars": [
-                        "v"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bound_through_mut_ref_is_pre_state/test.rs",
-                        "line": 40,
-                        "col": 14
-                      }
-                    }
+                    "var": "v"
                   }
                 ],
                 "typ_args": [
@@ -222,17 +202,7 @@
               "args": [
                 {
                   "term": {
-                    "opaque": {
-                      "id": 2,
-                      "free_vars": [
-                        "v"
-                      ],
-                      "site": {
-                        "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_bound_through_mut_ref_is_pre_state/test.rs",
-                        "line": 44,
-                        "col": 5
-                      }
-                    }
+                    "var": "v"
                   }
                 }
               ],
@@ -393,17 +363,7 @@
                                   "fun": "vstd::view::View::view",
                                   "args": [
                                     {
-                                      "opaque": {
-                                        "id": 3,
-                                        "free_vars": [
-                                          "vec"
-                                        ],
-                                        "site": {
-                                          "file": "vstd/std_specs/vec.rs",
-                                          "line": 549,
-                                          "col": 13
-                                        }
-                                      }
+                                      "var": "vec"
                                     }
                                   ],
                                   "typ_args": [
@@ -443,17 +403,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 4,
-                                "free_vars": [
-                                  "vec"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/vec.rs",
-                                  "line": 548,
-                                  "col": 63
-                                }
-                              }
+                              "var": "vec"
                             }
                           ],
                           "typ_args": [
@@ -503,17 +453,7 @@
                           "fun": "vstd::view::View::view",
                           "args": [
                             {
-                              "opaque": {
-                                "id": 5,
-                                "free_vars": [
-                                  "vec"
-                                ],
-                                "site": {
-                                  "file": "vstd/std_specs/vec.rs",
-                                  "line": 549,
-                                  "col": 13
-                                }
-                              }
+                              "var": "vec"
                             }
                           ],
                           "typ_args": [
@@ -602,6 +542,85 @@
             "hi": null
           }
         }
+      }
+    }
+  ],
+  "lin_axioms": [
+    {
+      "id": "vstd::std_specs::vec::axiom_spec_len",
+      "typ_params": [
+        "T",
+        "A"
+      ],
+      "params": [
+        "v"
+      ],
+      "trigger": {
+        "app": {
+          "fun": "vstd::std_specs::vec::spec_vec_len",
+          "args": [
+            {
+              "var": "v"
+            }
+          ],
+          "typ_args": [
+            "T",
+            "A"
+          ],
+          "bound": {
+            "lo": "0",
+            "hi": null
+          }
+        }
+      },
+      "fact": {
+        "eq": [
+          {
+            "app": {
+              "fun": "vstd::std_specs::vec::spec_vec_len",
+              "args": [
+                {
+                  "var": "v"
+                }
+              ],
+              "typ_args": [
+                "T",
+                "A"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          },
+          {
+            "app": {
+              "fun": "vstd::seq::Seq::len",
+              "args": [
+                {
+                  "app": {
+                    "fun": "vstd::view::View::view",
+                    "args": [
+                      {
+                        "var": "v"
+                      }
+                    ],
+                    "typ_args": [
+                      "alloc::vec::Vec<T, A>"
+                    ]
+                  }
+                }
+              ],
+              "typ_args": [
+                "T"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
+          }
+        ]
       }
     }
   ]

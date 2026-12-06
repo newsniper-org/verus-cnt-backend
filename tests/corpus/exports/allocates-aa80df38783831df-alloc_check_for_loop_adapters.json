@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -238,6 +238,18 @@
               "typ_args": [
                 "core::slice::iter::Iter<u8>",
                 "crate::anonymous_closure%14"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u8>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
               ],
               "arg_closures": [
                 null,
@@ -624,6 +636,18 @@
                 "u8",
                 "crate::anonymous_closure%11"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u8>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              ],
               "arg_closures": [
                 null,
                 "test_crate::mapped@<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs:59:33"
@@ -994,6 +1018,18 @@
               "typ_args": [
                 "core::slice::iter::Iter<u8>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u8>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 47,
@@ -1035,6 +1071,18 @@
               "typ_args": [
                 "core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
                 "line": 47,
@@ -1070,6 +1118,18 @@
               ],
               "typ_args": [
                 "core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::iter::adapters::take::Take<core::iter::adapters::skip::Skip<core::slice::iter::Iter<u8>>>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -1521,6 +1581,18 @@
               "typ_args": [
                 "core::slice::iter::Iter<u8>",
                 "core::slice::iter::Iter<u8>"
+              ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u8>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
               ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_for_loop_adapters/test.rs",
@@ -2003,7 +2075,11 @@
                 "args": [],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2180,7 +2256,11 @@
                 "args": [],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2322,7 +2402,11 @@
                 "args": [],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2405,7 +2489,11 @@
                 "args": [],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2488,7 +2576,11 @@
                 "args": [],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
@@ -2567,30 +2659,17 @@
               "int": "0"
             },
             "hi": {
-              "add": [
-                {
-                  "app": {
-                    "fun": "vstd::std_specs::iter::iter_adapter_cost",
-                    "args": [],
-                    "typ_args": [
-                      "Self%"
-                    ]
-                  }
-                },
-                {
-                  "opaque": {
-                    "id": 30,
-                    "free_vars": [
-                      "other"
-                    ],
-                    "site": {
-                      "file": "vstd/std_specs/iter.rs",
-                      "line": 492,
-                      "col": 49
-                    }
-                  }
+              "app": {
+                "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                "args": [],
+                "typ_args": [
+                  "Self%"
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
                 }
-              ]
+              }
             }
           },
           "dealloc": {
@@ -2603,7 +2682,30 @@
         "stack": {
           "hi": null
         },
-        "open_additive": [],
+        "open_additive": [
+          {
+            "label": "alloc",
+            "var": {
+              "param": "fn:core::iter::traits::collect::IntoIterator::into_iter",
+              "args": [
+                {
+                  "var": "other"
+                }
+              ],
+              "typ_args": [
+                "U"
+              ]
+            },
+            "coeff": {
+              "lo": {
+                "int": "0"
+              },
+              "hi": {
+                "int": "1"
+              }
+            }
+          }
+        ],
         "open_max": [],
         "residual": []
       },
@@ -2891,7 +2993,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 31,
+                      "id": 30,
                       "free_vars": [
                         "self"
                       ],
@@ -2923,7 +3025,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 32,
+                      "id": 31,
                       "free_vars": [
                         "self"
                       ],
@@ -2966,7 +3068,7 @@
                 "args": [
                   {
                     "opaque": {
-                      "id": 34,
+                      "id": 32,
                       "free_vars": [
                         "self"
                       ],
@@ -3001,17 +3103,7 @@
             "fun": "vstd::std_specs::iter::impl&%12::wf",
             "args": [
               {
-                "opaque": {
-                  "id": 33,
-                  "free_vars": [
-                    "self"
-                  ],
-                  "site": {
-                    "file": "vstd/std_specs/iter.rs",
-                    "line": 1394,
-                    "col": 13
-                  }
-                }
+                "var": "self"
               }
             ],
             "typ_args": [
@@ -3131,7 +3223,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 42,
+          "id": 40,
           "free_vars": [
             "self"
           ],
@@ -3185,7 +3277,7 @@
       ],
       "body": {
         "opaque": {
-          "id": 41,
+          "id": 39,
           "free_vars": [
             "i",
             "pred",
@@ -3213,7 +3305,7 @@
             "and": [
               {
                 "opaque": {
-                  "id": 35,
+                  "id": 33,
                   "free_vars": [
                     "self"
                   ],
@@ -3247,7 +3339,7 @@
                   "args": [
                     {
                       "opaque": {
-                        "id": 36,
+                        "id": 34,
                         "free_vars": [
                           "self"
                         ],
@@ -3276,7 +3368,7 @@
                               "args": [
                                 {
                                   "opaque": {
-                                    "id": 37,
+                                    "id": 35,
                                     "free_vars": [
                                       "self"
                                     ],
@@ -3314,7 +3406,7 @@
                       },
                       {
                         "opaque": {
-                          "id": 38,
+                          "id": 36,
                           "free_vars": [
                             "i",
                             "self"
@@ -3342,7 +3434,7 @@
                                   "args": [
                                     {
                                       "opaque": {
-                                        "id": 39,
+                                        "id": 37,
                                         "free_vars": [
                                           "self"
                                         ],
@@ -3380,7 +3472,7 @@
                         },
                         {
                           "opaque": {
-                            "id": 40,
+                            "id": 38,
                             "free_vars": [
                               "p"
                             ],

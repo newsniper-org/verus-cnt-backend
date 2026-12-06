@@ -1,6 +1,6 @@
 {
   "format": "verus-cnt-exchange",
-  "version": "2.5",
+  "version": "2.6",
   "producer": {
     "tool": "verus",
     "flags": [
@@ -144,6 +144,18 @@
           ],
           "typ_args": [
             "I"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::iter::iter_adapter_cost",
+              "typ_args": [
+                "I"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
@@ -314,6 +326,18 @@
               "typ_args": [
                 "core::slice::iter::Iter<u8>"
               ],
+              "app_bounds": [
+                {
+                  "fun": "vstd::std_specs::iter::iter_adapter_cost",
+                  "typ_args": [
+                    "core::slice::iter::Iter<u8>"
+                  ],
+                  "bound": {
+                    "lo": "0",
+                    "hi": null
+                  }
+                }
+              ],
               "site": {
                 "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
                 "line": 39,
@@ -420,6 +444,18 @@
           ],
           "typ_args": [
             "I"
+          ],
+          "app_bounds": [
+            {
+              "fun": "vstd::std_specs::iter::iter_adapter_cost",
+              "typ_args": [
+                "I"
+              ],
+              "bound": {
+                "lo": "0",
+                "hi": null
+              }
+            }
           ],
           "site": {
             "file": "<test_inputs>/allocates-aa80df38783831df-alloc_check_iterator_provided_methods_per_impl/test.rs",
@@ -554,7 +590,11 @@
                 "args": [],
                 "typ_args": [
                   "Self%"
-                ]
+                ],
+                "bound": {
+                  "lo": "0",
+                  "hi": null
+                }
               }
             }
           },
