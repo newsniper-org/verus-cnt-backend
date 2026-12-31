@@ -37,6 +37,10 @@ fn has_row_var(t: &Term) -> bool {
         .is_ok_and(|s| s.contains("\"call_count\"") || s.contains("\"call_bound\""))
 }
 
+/// The id of "every impl of a declaration keeps its row" (`all_impls_id`), the label, and the
+/// verdicts (id, label) that it needs
+type AllImpls = (String, String, Vec<(String, String)>);
+
 /// The labels that V2 checks
 pub const LABELS: [&str; 2] = ["alloc", "dealloc"];
 
@@ -1529,21 +1533,20 @@ impl<'a> Checker<'a> {
         let mut lo: Option<Lower> = None;
         let mut hi: Option<Upper> = None;
         for e in l.exit_bounds.iter().filter(|e| e.label == label) {
-            if let Some(t) = &e.hi {
-                if let Some((_, u)) = self.bounds(t, "a loop's exit bound") {
-                    if u != Upper::Inf {
-                        hi = Some(match hi {
-                            // (both hold: either is a bound)
-                            Some(h) if h.is_zero() => h,
-                            _ => u,
-                        });
-                    }
-                }
+            if let Some(t) = &e.hi
+                && let Some((_, u)) = self.bounds(t, "a loop's exit bound")
+                && u != Upper::Inf
+            {
+                hi = Some(match hi {
+                    // (both hold: either is a bound)
+                    Some(h) if h.is_zero() => h,
+                    _ => u,
+                });
             }
-            if let Some(t) = &e.lo {
-                if let Some((l, _)) = self.bounds(t, "a loop's exit bound") {
-                    lo = Some(l);
-                }
+            if let Some(t) = &e.lo
+                && let Some((l, _)) = self.bounds(t, "a loop's exit bound")
+            {
+                lo = Some(l);
             }
         }
         if lo.is_none() && hi.is_none() {
@@ -2190,8 +2193,8 @@ pub fn check_with(ex: &Exchange, decls: &[decls::Decl]) -> Vec<FunctionResult> {
     }
     // a declaration's row holds of any impl where its default body (if any) and every impl
     // here keep it
-    let mut all_impls: Vec<(String, String, Vec<(String, String)>)> = Vec::new();
-    for (g, _) in uses.iter().flat_map(|(_, us)| {
+    let mut all_impls: Vec<AllImpls> = Vec::new();
+    for (g, _) in uses.values().flat_map(|us| {
         us.iter()
             .filter_map(|u| u.strip_suffix(ALL_IMPLS))
             .map(|g| (g.to_string(), ()))
@@ -2258,7 +2261,7 @@ fn all_impls_id(d: &str) -> String {
 fn rely_on_proved_rows(
     out: &mut [FunctionResult],
     extra: &mut [FunctionResult],
-    all_impls: &[(String, String, Vec<(String, String)>)],
+    all_impls: &[AllImpls],
     uses: &HashMap<(String, String), BTreeSet<String>>,
 ) {
     let proved = |out: &[FunctionResult], extra: &[FunctionResult]| -> HashSet<(String, String)> {
