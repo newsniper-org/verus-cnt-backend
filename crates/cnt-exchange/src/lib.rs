@@ -281,7 +281,7 @@ pub enum Body {
         arms: Vec<Arm>,
     },
     Loop(Box<LoopRec>),
-    Call(CallRec),
+    Call(Box<CallRec>),
     Charge {
         label: String,
         amount: Option<Term>,
